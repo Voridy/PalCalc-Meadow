@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
 using System.Collections.Generic;
@@ -51,6 +51,10 @@ namespace PalCalc.Model
         /// <remarks>Equality uses this value with the game key within a single loaded save.</remarks>
         public string ExternalStorageContainerId { get; init; }
 
+        // Null means we don't have a current save record. Zero is a real rank.
+        public int[] SoulRanks { get; set; }
+        public bool? IsAlpha { get; set; }
+        public Dictionary<WorkType, int> WorkBonuses { get; set; }
         public string NickName { get; set; }
         public int Level { get; set; }
 

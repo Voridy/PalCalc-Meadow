@@ -33,6 +33,10 @@ namespace PalCalc.UI.ViewModel.Solver
         // (dispatcher.HasShutdownStarted checks added in case a job fails, causes UI shutdown, and remaining
         // jobs continue due to Dispose but throw more errors due to UI env. shutdown)
         private Dispatcher dispatcher;
+        internal static readonly MeadowSearchSession Session = new();
+        internal static SearchStyle SearchMode = SearchStyle.Full;
+        internal static ComputeMode Compute = ComputeMode.Cpu;
+        internal static ThreadPriority SearchPriority = ThreadPriority.BelowNormal;
         private BreedingSolver solver = new();
         private BreedingSolverRequest solverRequest;
         private CancellationTokenSource tokenSource;
@@ -133,7 +137,7 @@ namespace PalCalc.UI.ViewModel.Solver
             tokenSource = new CancellationTokenSource();
             solverController = new SolverStateController(
                 tokenSource.Token
-            );
+            ) { WorkerPriority = SearchPriority, Style = SearchMode, Compute = Compute };
 
             solver.StatusUpdated += Solver_StatusUpdated;
 
@@ -147,7 +151,7 @@ namespace PalCalc.UI.ViewModel.Solver
             {
                 thread = new Thread(RunSolver);
 
-                thread.Priority = ThreadPriority.BelowNormal;
+                thread.Priority = solverController.WorkerPriority;
                 thread.Start();
             }
 
@@ -195,9 +199,10 @@ namespace PalCalc.UI.ViewModel.Solver
                 IReadOnlyList<IPalReference> results;
                 try
                 {
-                    results = solver
-                        .Solve(solverRequest, solverController)
-                        .Results;
+                    sw = Stopwatch.StartNew();
+                    solver.StatusUpdateInterval = TimeSpan.FromMilliseconds(400);
+                    results = Session.Run(solver, solverRequest, solverController).Results;
+                    totalWorkProcessedCount = Session.Stats.Pairs;
                 }
                 catch (OperationCanceledException)
                 {

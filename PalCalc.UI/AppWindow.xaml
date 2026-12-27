@@ -16,7 +16,7 @@
                              Width="1280" Height="720"
                              MinWidth="480" MinHeight="360"
                              behaviors:WindowPlacementBehavior.Key="MainWindow"
-                             IconVisibility="Collapsed">
+                             Icon="Meadow/Meadow.ico" IconVisibility="Visible">
     <Window.Resources>
         <vmc:ValueVisibilityConverter x:Key="VVC" />
     </Window.Resources>

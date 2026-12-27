@@ -94,7 +94,16 @@ internal sealed class ResultPostProcessor(
             .Results
             .SelectMany(EnforceRequiredGender)
             .Where(target.IsSatisfiedBy)
+            // An already-reserved worker is still a valid parent. It can't
+            // count as a second worker, even after surgery on that same Pal.
+            .Where(r => !settings.RequireNewCopy || IsNewCopy(r))
             .ToList();
+
+        static bool IsNewCopy(IPalReference r)
+        {
+            while (r is SurgeryTablePalReference surgery) r = surgery.Input;
+            return r is not OwnedPalReference;
+        }
         logger.Debug("Prepared {CandidateCount} finalization candidates in {ElapsedMs} ms", candidates.Count, stageTimer.ElapsedMilliseconds);
 
         if (attackTargets?.HasRequiredAttacks != true)

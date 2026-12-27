@@ -117,12 +117,25 @@ public class ParentCombosToolTests
         tool.Child = Pal("Faleris Aqua");
 
         var card = tool.Groups.Single(g => g.NumOwnedParents == 1).Cards.Single();
-        Assert.AreEqual("Catch only", card.Parent1.Hint.Value);
+        // Faleris has a non-self pairing in v29. This roster can't supply it.
+        Assert.AreEqual("Faleris", card.Parent1.Pal.Name.Value);
+        Assert.AreEqual("Not breedable from your Pals", card.Parent1.Hint.Value);
         Assert.IsNull(card.Parent1.IVs);
         Assert.IsTrue(card.Parent2.IsOwned);
         Assert.IsNull(card.Parent2.Hint);
         Assert.IsNull(card.IVs);
         Assert.AreEqual(80, card.SortIVs!.Value.HP.Min);
+    }
+
+    [TestMethod]
+    public void Child_SelfOnlyParentHasCatchOnlyHint()
+    {
+        var tool = Run(Owned("Jetragon", PalGender.MALE));
+        tool.Child = Pal("Jetragon");
+        var card = tool.Groups.Single(g => g.NumOwnedParents == 1).Cards.Single();
+        var missing = new[] { card.Parent1, card.Parent2 }.Single(parent => !parent.IsOwned);
+        Assert.AreEqual("Catch only", missing.Hint.Value);
+        Assert.IsNull(missing.IVs);
     }
 
     [TestMethod]

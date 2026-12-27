@@ -24,7 +24,7 @@ internal readonly record struct ParallelBatchExecutionResult(
 /// </summary>
 internal sealed class ParallelBatchExecutor(
     SolverRunContext context,
-    TimeSpan progressUpdateInterval
+    TimeSpan progressUpdateInterval, ReversePlan plan=null, int budget=int.MaxValue
 )
 {
     public ParallelBatchExecutionResult Execute(
@@ -38,8 +38,10 @@ internal sealed class ParallelBatchExecutor(
         var preserveAttackAndCakeOptions = expansionContext.PreFilter.PreservesAttackAndCakeOptions;
         var progressEntries = new List<WorkBatchProgress>();
         var results = new ConcurrentBag<List<IPalReference>>();
-        var chunksEnumerator = work
-            .Chunks(work.Count.PreferredParallelBatchSize())
+        var screen=plan==null ? null : new ScreenedPairs(plan,new PairLimits(
+            plan.Width,budget,Math.Min(budget,settings.MaxSolverIterations)-expansionContext.StepIndex-1,
+            settings.MaxWildPals,settings.MaxSurgeryCost,settings.UseGenderReversers),settings.MaxThreads);
+        var chunksEnumerator = (screen?.Chunks(work) ?? work.Chunks(work.Count.PreferredParallelBatchSize()))
             .TakeUntilCancelled(controller.CancellationToken)
             .GetEnumerator();
 
@@ -48,7 +50,7 @@ internal sealed class ParallelBatchExecutor(
         long ProcessedCount()
         {
             lock (progressEntries)
-                return progressEntries.Sum(entry => entry.NumProcessed);
+                return progressEntries.Sum(entry => entry.NumProcessed) + (screen==null?0:Interlocked.Read(ref screen.Rejected));
         }
 
         var progressLock = new object();
@@ -93,6 +95,9 @@ internal sealed class ParallelBatchExecutor(
                     expansionContext.AttackTargets
                 );
 
+                // One cumulative entry per worker, even with millions of batches.
+                var progress = new WorkBatchProgress();
+                lock (progressEntries) progressEntries.Add(progress);
                 while (Volatile.Read(ref workerFailure) == null)
                 {
                     IEnumerable<(IPalReference, IPalReference)> batch;
@@ -108,10 +113,6 @@ internal sealed class ParallelBatchExecutor(
 
                         batch = chunksEnumerator.Current;
                     }
-
-                    var progress = new WorkBatchProgress();
-                    lock (progressEntries)
-                        progressEntries.Add(progress);
 
                     var expanded = expander.ExpandBatch(
                         batch,
@@ -154,7 +155,7 @@ internal sealed class ParallelBatchExecutor(
             .Range(0, settings.MaxThreads)
             .Select(_ => new Thread(RunWorker)
             {
-                Priority = ThreadPriority.BelowNormal,
+                Priority = context.Controller.WorkerPriority,
             })
             .ToList();
         var startedThreads = new List<Thread>(workThreads.Count);

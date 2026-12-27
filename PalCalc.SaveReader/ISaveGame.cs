@@ -1,4 +1,4 @@
-﻿using PalCalc.Model;
+using PalCalc.Model;
 using PalCalc.SaveReader.SaveFile;
 using PalCalc.SaveReader.SaveFile.Virtual;
 using PalCalc.SaveReader.SaveFile.Xbox;
@@ -162,7 +162,11 @@ namespace PalCalc.SaveReader
 
         private string playersPath;
         private object playersLock = new object();
-        private List<string> playersFileNames;
+        private (string Name,long Size,long Ticks)[] playerSnapshot;
+        private bool retryIncomplete;
+        public void InvalidatePlayerDiscovery(){
+            lock(playersLock)playerSnapshot=null;
+        }
         private List<PlayersSaveFile> players;
 
         // player files can appear after the save is first found (a new player joins, or a player's first use of
@@ -177,10 +181,18 @@ namespace PalCalc.SaveReader
                         ? Directory.EnumerateFiles(playersPath, "*.sav").Order().ToList()
                         : [];
 
-                    if (players == null || !fileNames.SequenceEqual(playersFileNames))
+                    var snapshot=fileNames.Select(path=>{
+                        var file=new FileInfo(path);
+                        return (path,file.Length,file.LastWriteTimeUtc.Ticks);
+                    }).ToArray();
+                    // A new player may first be visible before its GVAS header is complete.
+                    // Retry rejected files even when a sync utility preserved their timestamps.
+                    if (players == null || retryIncomplete || playerSnapshot==null || !snapshot.SequenceEqual(playerSnapshot))
                     {
-                        playersFileNames = fileNames;
-                        players = ReadPlayers(fileNames);
+                        var valid=ReadPlayers(fileNames);
+                        retryIncomplete=valid.Count!=fileNames.Count(p=>!Path.GetFileNameWithoutExtension(p).EndsWith("_dps",StringComparison.OrdinalIgnoreCase));
+                        players=valid;
+                        playerSnapshot=snapshot;
                     }
 
                     return players;
@@ -190,7 +202,7 @@ namespace PalCalc.SaveReader
 
         private List<PlayersSaveFile> ReadPlayers(List<string> fileNames) =>
             fileNames
-                .Where(f => !Path.GetFileNameWithoutExtension(f).EndsWith("_dps"))
+                .Where(f => !Path.GetFileNameWithoutExtension(f).EndsWith("_dps",StringComparison.OrdinalIgnoreCase))
                 .Select(f =>
                 {
                     var baseName = Path.GetFileNameWithoutExtension(f);
@@ -200,7 +212,7 @@ namespace PalCalc.SaveReader
                 })
                 .Where(psf =>
                 {
-                    if (!psf.IsValid)
+                    if (!psf.IsValid && !retryIncomplete)
                     {
                         // some software, namely the "SaveSync" app on Steam, will store extra data in the Players
                         // folder which is not valid GVAS. skip these
@@ -274,7 +286,7 @@ namespace PalCalc.SaveReader
 
             var playersFiles = filesByType.GetValueOrElse("Players", new List<XboxWgsEntry>());
             Players = playersFiles
-                .Where(f => !f.FileName.EndsWith("_dps"))
+                .Where(f => !f.FileName.EndsWith("_dps",StringComparison.OrdinalIgnoreCase))
                 .Select(f =>
                 {
                     var mainSource = new XboxGameFileSource(wgsFolder, saveId, nameWithoutSaveId => f.FileName == $"{saveId}-{nameWithoutSaveId}");

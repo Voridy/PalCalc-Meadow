@@ -67,7 +67,16 @@ namespace PalCalc.Solver.Processing.Search
             }
         }
 
+        internal IReadOnlyList<T> Left=>listA;
+        internal IReadOnlyList<T> Right=>listB;
+        internal bool Triangular=>unorderedSameList;
         public IEnumerable<IEnumerable<(T, T)>> Chunks(int chunkSize)
+        {
+            foreach(var tile in Tiles(chunkSize))
+                yield return TileAt(tile.A,tile.EndA,tile.B,tile.EndB);
+        }
+
+        internal IEnumerable<(int A,int EndA,int B,int EndB)> Tiles(int chunkSize)
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(chunkSize);
 
@@ -108,7 +117,7 @@ namespace PalCalc.Solver.Processing.Search
                     int aEnd = Math.Min(aStart + tileASize, listA.Count);
                     int bEnd = Math.Min(bStart + tileBSize, listB.Count);
                     if (!unorderedSameList || bEnd > aStart)
-                        yield return TileAt(aStart, aEnd, bStart, bEnd);
+                        yield return (aStart, aEnd, bStart, bEnd);
                 }
             }
         }

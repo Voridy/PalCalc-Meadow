@@ -76,32 +76,7 @@ namespace PalCalc.UI.Persistence
 
     internal static class StorageFile
     {
-        public static void WriteAtomic(string path, string contents)
-        {
-            var directory = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(directory))
-                Directory.CreateDirectory(directory);
-
-            var tempPath = path + $".tmp-{Guid.NewGuid():N}";
-
-            try
-            {
-                using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                using (var writer = new StreamWriter(stream, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false)))
-                {
-                    writer.Write(contents);
-                    writer.Flush();
-                    stream.Flush(flushToDisk: true);
-                }
-
-                File.Move(tempPath, path, overwrite: true);
-            }
-            finally
-            {
-                if (File.Exists(tempPath))
-                    File.Delete(tempPath);
-            }
-        }
+        public static void WriteAtomic(string path, string contents) => Meadow.DiskBudget.Write(path, contents);
     }
 
     internal static class StorageMigrationRunner

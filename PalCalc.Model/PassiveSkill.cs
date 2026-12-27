@@ -9,10 +9,18 @@ namespace PalCalc.Model
 {
     public class PassiveSkill
     {
+        // Numeric identities for solver set comparisons. Equal ordinal names share
+        // an ID, including all random placeholders. They are never persisted.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string,int> codes =
+            new(StringComparer.Ordinal);
+        private static int nextCode;
+        [JsonIgnore] internal int SetCode { get; }
+
         public PassiveSkill(string name, string internalName, int rank)
         {
             Name = name;
             InternalName = internalName;
+            SetCode = internalName == null ? 0 : codes.GetOrAdd(internalName, static _ => Interlocked.Increment(ref nextCode));
             Rank = rank;
         }
 

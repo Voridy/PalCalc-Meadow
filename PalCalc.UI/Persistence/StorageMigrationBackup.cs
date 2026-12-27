@@ -110,7 +110,7 @@ namespace PalCalc.UI.Persistence
                 if (entry is DirectoryInfo directory)
                     CopyDirectory(directory, copyPath);
                 else
-                    File.Copy(entry.FullName, copyPath);
+                    Meadow.DiskBudget.Copy(entry.FullName, copyPath);
             }
         }
 

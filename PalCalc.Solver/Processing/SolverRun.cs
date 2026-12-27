@@ -12,7 +12,9 @@ namespace PalCalc.Solver.Processing
     internal sealed class SolverRun(
         SolverRunContext context,
         Action<SolverStatus> stateUpdated,
-        TimeSpan stateUpdateInterval
+        TimeSpan stateUpdateInterval,
+        ReversePlan plan=null,
+        int budget=int.MaxValue
     )
     {
         private static readonly ILogger logger = Log.ForContext<SolverRun>();
@@ -54,12 +56,14 @@ namespace PalCalc.Solver.Processing
                 context.SelectionPolicy
             );
             surgeryFinalists?.Observe(frontier.CurrentContent);
-            var batchExecutor = new ParallelBatchExecutor(context, stateUpdateInterval);
+            var batchExecutor = new ParallelBatchExecutor(context, stateUpdateInterval,plan,budget);
 
             // Repeatedly breed newly useful parent pairs. Each pass only
             // schedules combinations introduced by the previous frontier change.
 
-            for (int s = 0; s < settings.MaxSolverIterations; s++)
+            int iterations=plan==null ? settings.MaxSolverIterations : Math.Min(budget,settings.MaxSolverIterations);
+            if(plan!=null && (plan.Minimum==ReversePlan.Infinity || plan.Minimum>budget))iterations=0;
+            for (int s = 0; s < iterations; s++)
             {
                 if (controller.CancellationToken.IsCancellationRequested) break;
 

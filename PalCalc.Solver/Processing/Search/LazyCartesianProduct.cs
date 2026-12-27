@@ -96,6 +96,7 @@ namespace PalCalc.Solver.Processing.Search
             innerProducts = products.ToList();
         }
 
+        internal IEnumerable<ILazyCartesianProduct<T>> Parts => innerProducts;
         public long Count => innerProducts.Sum(p => p.Count);
 
         public IEnumerable<IEnumerable<(T, T)>> Chunks(int chunkSize)

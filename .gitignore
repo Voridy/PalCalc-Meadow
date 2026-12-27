@@ -12,7 +12,7 @@ cache/
 !/docres/research/palworld-misc/assessments/*/evidence.md
 /output/
 __pycache__/
-data/
+/data/
 publish/
 Level.sav.json
 
@@ -21,3 +21,10 @@ character*.json
 
 .claude/
 .vscode/
+
+!/Meadow.Portable/Data/
+!/Meadow.Portable/Data/**
+*.sav
+*.dmp
+*.pfx
+*.pem

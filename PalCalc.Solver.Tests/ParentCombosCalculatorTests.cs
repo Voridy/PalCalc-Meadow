@@ -113,10 +113,21 @@ public class ParentCombosCalculatorTests
     [TestMethod]
     public void Calculate_ParentOnlyBredFromItselfIsCatchOnly()
     {
+        var self = Combo(Calculate(true, "Jetragon", Male("Jetragon")), "Jetragon", "Jetragon");
+        Assert.AreEqual(1, self.NumOwnedParents);
+        CollectionAssert.Contains(Availabilities(self), ParentAvailability.CatchOnly);
+        Assert.IsNull(self.IVs);
+    }
+
+    [TestMethod]
+    public void FalerisHasAnotherRecipeInVersion29()
+    {
+        // The original test used Faleris as a self-only species. The bundled database
+        // now includes SnowPeafowl + RedArmorBird, which this collection cannot supply.
         var combo = Combo(Calculate(true, "Faleris Aqua", Male("Jormuntide")), "Faleris", "Jormuntide");
 
         Assert.AreEqual(1, combo.NumOwnedParents);
-        Assert.AreEqual(ParentAvailability.CatchOnly, AvailabilityFor(combo, "Faleris"));
+        Assert.AreEqual(ParentAvailability.NotBreedable, AvailabilityFor(combo, "Faleris"));
         Assert.IsNull(combo.IVs);
     }
 

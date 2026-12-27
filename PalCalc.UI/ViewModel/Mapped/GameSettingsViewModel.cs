@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Newtonsoft.Json;
 using PalCalc.Model;
 using PalCalc.SaveReader;
@@ -138,7 +138,7 @@ namespace PalCalc.UI.ViewModel.Mapped
             if (Storage.DEBUG_DisableStorage) return;
 
             var json = ToJson();
-            File.WriteAllText(Storage.GameSettingsPath(forSave), json);
+            Meadow.DiskBudget.TrySave(Storage.GameSettingsPath(forSave), json);
         }
 
         public static GameSettingsViewModel Load(ISaveGame forSave)

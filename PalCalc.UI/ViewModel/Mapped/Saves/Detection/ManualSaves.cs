@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using Microsoft.Xaml.Behaviors.Core;
 using PalCalc.SaveReader;
@@ -29,7 +29,7 @@ namespace PalCalc.UI.ViewModel.Mapped.Saves.Detection
         public static SavesCollectionViewModel CollectAll(AppSettings sourceSettings, ISavesService savesService)
         {
             return FromList(
-                sourceSettings.ExtraSaveLocations.Select(saveFolder => new StandardSaveGame(saveFolder)),
+                sourceSettings.ExtraSaveLocations.Where(Directory.Exists).Select(saveFolder => new StandardSaveGame(saveFolder)),
                 savesService
             );
         }

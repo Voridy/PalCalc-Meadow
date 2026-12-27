@@ -101,7 +101,7 @@ namespace PalCalc.UI.Persistence
             Directory.CreateDirectory(targetsPath);
 
             var indexJson = TargetJsonSerializer.ToJson(TargetJsonSerializer.ToDto(list, db, gameSettings));
-            File.WriteAllText(Path.Combine(dataPath, IndexFileName), indexJson);
+            Meadow.DiskBudget.TrySave(Path.Combine(dataPath, IndexFileName), indexJson);
 
             foreach (var target in list.Targets.Where(target => !target.IsReadOnly && target.IsValid))
                 SaveTarget(target, save, db, gameSettings);
@@ -115,7 +115,7 @@ namespace PalCalc.UI.Persistence
             var targetsPath = Storage.SaveFileTargetsDataPath(save.Value);
             Directory.CreateDirectory(targetsPath);
             var targetJson = TargetJsonSerializer.ToJson(TargetJsonSerializer.ToDto(target, db, gameSettings));
-            File.WriteAllText(Path.Combine(targetsPath, TargetFileName(target.Id)), targetJson);
+            Meadow.DiskBudget.TrySave(Path.Combine(targetsPath, TargetFileName(target.Id)), targetJson);
         }
 
         public static void DeleteTarget(PalSpecifierViewModel target, SaveGameViewModel save)

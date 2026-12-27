@@ -300,7 +300,7 @@ namespace PalCalc.UI.ViewModel.Solver
                 maxInputIrrelevantPassives: MaxInputIrrelevantPassives,
                 maxBredIrrelevantPassives: MaxBredIrrelevantPassives,
                 maxEffort: TimeSpan.MaxValue,
-                maxThreads: MaxThreads,
+                maxThreads: Meadow.PerformanceOptions.Current.Workers(MaxThreads),
 
                 maxSurgeryCost: MaxGoldCost,
                 allowedSurgeryPassives: PalDB.LoadEmbedded().SurgeryPassiveSkills.Except(BannedSurgeryPassives).ToList(),

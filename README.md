@@ -1,113 +1,43 @@
-# PalCalc
+# Meadow 9.6
 
-## Automatic Palworld Breeding Tree Calculator
+Meadow is an unofficial Windows x64 companion for Palworld and a fork of **[PalCalc by Tyler Camp and contributors](https://github.com/tylercamp/palcalc)**. It brings breeding plans, your save’s roster, base staffing, upgrades and combat comparisons into one desktop app.
 
-**The definitive breeding solver for Palworld.** Spend less time planning and more time playing!
+**AI authorship** — OpenAI’s ChatGPT and Codex wrote **all Meadow-specific code and changes**. No human wrote or edited that code by hand. Voridy directed the work through prompts, tested early builds and reported problems. AI also wrote Meadow’s documentation, tests and build workflow. This disclosure covers Meadow’s additions. Tyler Camp and the other PalCalc contributors deserve credit for the original application, and third-party work belongs to its respective authors.
 
-Load your save, choose exactly what you want, and PalCalc automatically builds complete breeding trees from the Pals you already own. It compares paths using breeding and inheritance probabilities - not just the number of steps - while accurately accounting for passive skills, attack skills, and IVs.
+[Changes in 9.6](Notices/Changes-9.6.txt) · [Windows builds](https://github.com/Voridy/PalCalc-Meadow/actions/workflows/meadow.yml) · [Build from source](Meadow.Portable/README.md) · [Credits](CREDITS.txt) · [Licenses](LICENSE.txt)
 
-PalCalc is free and open source for Windows. It runs locally and reads your save files directly.
+## Try a test build
 
-- **[Download the standalone EXE (recommended)](https://github.com/tylercamp/palcalc/releases/latest/download/PalCalc.UI.exe)**
-- **[Download the ZIP package](https://github.com/tylercamp/palcalc/releases/latest/download/PalCalc-NoBundle.zip)** - try this if antivirus software interferes with the standalone EXE
+Meadow 9.6 is in testing. The Windows package is unsigned. Live save imports, GPU behavior and some game-specific estimates still need verification. Treat automated results separately from manual playtesting and independent code review.
 
-[Latest release notes and all downloads](https://github.com/tylercamp/palcalc/releases/latest) · [Wiki](https://github.com/tylercamp/palcalc/wiki)
+1. Sign in to GitHub, open [Actions](https://github.com/Voridy/PalCalc-Meadow/actions/workflows/meadow.yml) and select a successful **Meadow Windows verification** run on `main`. Check the commit shown on the run.
+2. Download the artifact named `Meadow-9.6-<commit>`. Extract it, then extract `PalCalc-Meadow-9.6.zip` into a **new writable folder**. Keep the old installation.
+3. For an upgrade, close Meadow and copy your old `App\data` folder and any `App\meadow.defaults` and `App\meadow.order` files into the new `App` directory. Keep your original files backed up.
+4. Start the top-level `Meadow.exe`. Choose **Explore offline** first or select a copy of your world and its matching player files.
 
-## How it works
+## Trace a download to the code
 
-1. Load an auto-detected Steam or Xbox save, add a downloaded server save, or enter your Pals manually
-2. Choose a target Pal, passive skills, attack skills, and IVs
-3. Let PalCalc calculate and compare complete multi-generation breeding trees
+The [Windows build](.github/workflows/meadow.yml) runs from a clean checkout. It compiles the app, runs automated checks and launches the extracted package before uploading it. Each successful run keeps its artifacts for 14 days. The workflow has read-only access to repository contents and publishes no releases.
 
-Every breeding step shows where to find the required Pals and estimates how long the step will take.
+To check your download, run this command in the folder with the inner ZIP and its `.sha256` file.
 
-Xbox saves must first sync to your PC by installing Palworld through the [Xbox app](https://apps.microsoft.com/detail/9mv0b5hzvk9z) and running the game at least once.
+~~~powershell
+(Get-FileHash -Algorithm SHA256 .\PalCalc-Meadow-9.6.zip).Hash -eq ((Get-Content .\PalCalc-Meadow-9.6.zip.sha256 -Raw) -split '\s+')[0]
+~~~
 
-https://github.com/user-attachments/assets/2ededad9-4f0a-47b1-a460-b553be46bdd4
+Expect `True`. Match the hash to the run summary as well. Inside the package, `Test-results.txt` identifies the commit and run. `Source.zip` contains the build inputs, `SHA256SUMS.txt` lists the packaged files and `Reports` contains detailed results. This process helps you check where a build came from. It cannot establish that the code is free of defects.
 
-_v1.12.1 recording_
+## Explore the changes
 
-## Download and run
+| Task | Where to look |
+| --- | --- |
+| Find a Pal and plan a breeding route | [Finder](PalCalc.UI/Meadow/Finder.cs) · [Solver](PalCalc.Solver/BreedingSolver.cs) |
+| Compare workers and choose a crew | [Scoring](PalCalc.UI/Meadow/WorkEngine.cs) · [Crew selection](PalCalc.UI/Meadow/Workforce.cs) · [Model assumptions](Notices/Changes-9.5.txt) |
+| Plan upgrades and combat builds | [Soul costs](PalCalc.UI/Meadow/SoulMath.cs) · [Build search](PalCalc.UI/Meadow/BattleSearch.cs) · [Passive eligibility](PalCalc.UI/Meadow/PassiveAccess.cs) |
+| Review recovery and refresh behavior | [Profile recovery](PalCalc.UI/Meadow/ProfileGuard.cs) · [Save refresh](PalCalc.UI/Meadow/RefreshCore.cs) · [Regression tests](Meadow.Audit/Stability.cs) |
 
-### Standalone EXE - recommended
+## Where Meadow started
 
-Download `PalCalc.UI.exe`, place it in its own folder, and run it. When run for the first time, Windows may ask you to install [.NET 9 from Microsoft](https://dotnet.microsoft.com/download/dotnet/9.0).
+The original comparison base was [PalCalc v1.23.2](https://github.com/tylercamp/palcalc/tree/e83083f33d8cb03bcf23ccfc617a97f569af2883). This fork keeps the [PalCalc history through 04cd126](https://github.com/tylercamp/palcalc/tree/04cd12622d9150ab80f1556cafcfdef898ddec17), including fixes for surgery costs, CSV exports and crash reports. PalCalc’s save reader, breeding solver, data model and desktop infrastructure make Meadow possible. See the [original documentation](PALCALC.md), [PalCalc MIT notice](Notices/Libraries/PalCalc-MIT.txt) and [data sources](REFERENCES.txt). The bundled maps, game assets, data and libraries have separate terms.
 
-### ZIP package - antivirus fallback
-
-If antivirus software interferes with the standalone EXE, download `PalCalc-NoBundle.zip` instead. Extract the full contents into their own folder and run the included `PalCalc.UI.exe`. When updating, close PalCalc and replace the app files in that folder.
-
-PalCalc does not require administrator access. If it unexpectedly asks for elevated permissions, do not continue and [report the problem](https://github.com/tylercamp/palcalc/issues).
-
-### Return to an older release after a data migration
-
-When a PalCalc update needs to migrate your data, PalCalc first copies the entire `data` folder into `data-backups` beside the original `data` folder. Backup folders are named `backup-pre-{App.Version}`, for example `backup-pre-v1.23.0__1` for a backup made by PalCalc v1.23.0, just before migrating the data. Backups are never deleted by PalCalc. You may delete them manually.
-
-To restore one of these backups and run an older PalCalc version:
-
-1. Close all running PalCalc windows.
-2. Delete, rename, or move the existing `data` folder next to the PalCalc EXE.
-3. In the `data-backups` folder, find the backup from before the update. Copy that folder next to the PalCalc EXE and rename it to `data`.
-4. Replace the PalCalc program files with the older version, using the standard installation steps.
-5. Run the PalCalc EXE. This restores the settings, targets, and other PalCalc data from the time of the backup.
-
-_The auto-backup feature was added in PalCalc v1.23.0 and is not available in earlier versions._
-
-## Features
-
-- **Start with the Pals you actually have**
-  - Load a local Steam or Xbox save, add a downloaded server save, or build a virtual collection by hand
-  - Find routes from your owned Pals, with wild Pals included only when you allow them
-  - Focus the search on a specific guild or player
-- **Ask for exactly the Pal you want**
-  - Choose the species, passive skills, attack skills, and IVs you care about
-  - Combine those requirements in a single search instead of solving each one separately
-  - Save presets for passive combinations you use often
-- **Get a complete plan with realistic estimates**
-  - PalCalc compares multi-generation trees by their chances of success, not just their number of steps
-  - Time estimates account for gender odds and the chances of inheriting desired passives, attacks, and IVs
-  - Gender Reversers, Surgery Table options, and Special Cakes are included when enabled
-  - You control the limits for breeding steps, wild Pals, and unwanted passives
-- **Easily find your Pals**
-  - Pals used in the breeding tree are linked back to their Palbox, base, viewing cage, or other source
-  - Use the minimap and coordinates to find Pals at bases and viewing cages
-  - Search your collection by Pal, skill, or IV with the Save Inspector
-- **Available in multiple languages**
-  - Pal and skill names come directly from Palworld's localized game data
-  - Community translations cover the rest of the interface, and the [translation guide](./PalCalc.UI/Localization/README.md) walks through adding or improving one
-
-Curious how PalCalc reaches its answers? Start with the [Palworld breeding mechanics and probabilities](./PALWORLD-BREEDING-MECHANICS.md). For more detail, read about the [full solver process](./PalCalc.Solver/README.md) or follow the example [step-by-step passive inheritance calculation](./PalCalc.Solver/README-BREED-ESTIMATE.md).
-
-PalCalc's save support is based on [palworld-save-tools by cheahjs](https://github.com/cheahjs/palworld-save-tools). Its breeding-effort calculations were first built on community research into [passive inheritance mechanics](https://www.reddit.com/r/Palworld/comments/1af9in7/passive_skill_inheritance_mechanics_in_breeding/).
-
-## For contributors
-
-PalCalc targets .NET 9 and Windows x64. Visual Studio Community 2022 or a compatible .NET SDK can build the solution.
-
-```powershell
-dotnet build PalCalc.sln
-dotnet test PalCalc.Solver.Tests
-dotnet run --project PalCalc.UI
-```
-
-The solution is divided into four main projects:
-
-- [`PalCalc.Model`](./PalCalc.Model/) contains game data and shared domain models
-- [`PalCalc.SaveReader`](./PalCalc.SaveReader/) reads Palworld save files
-- [`PalCalc.Solver`](./PalCalc.Solver/) calculates and compares breeding paths
-- [`PalCalc.UI`](./PalCalc.UI/) is the Windows WPF application
-
-To update Palworld game data, use [`PalCalc.GenDB`](./PalCalc.GenDB/). It rebuilds `PalCalc.Model/db.json` from locally installed game files; do not edit that file manually. See the [database-generation guide](./PalCalc.GenDB/README.md) for setup instructions.
-
-For mechanics research, use the [research introduction](docres/research/palworld-breeding/README.md)
-to choose a starting point:
-
-- [Review existing findings](docres/research/palworld-breeding/README.md#review-existing-findings)
-- [Investigate another mechanic](docres/research/palworld-breeding/README.md#run-an-assessment-yourself)
-- [Check a new game version](docres/research/palworld-breeding/README.md#check-a-game-update)
-
-Bug reports, research contributions, and pull requests are welcome in [GitHub Issues](https://github.com/tylercamp/palcalc/issues).
-
-## License
-
-PalCalc is available under the [MIT License](./LICENSE.txt).
+Voridy maintains Meadow independently. Keep personal saves and profiles out of public reports.

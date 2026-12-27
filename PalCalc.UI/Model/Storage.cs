@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using PalCalc.Model;
 using PalCalc.SaveReader;
 using PalCalc.UI.Persistence;
@@ -120,7 +120,7 @@ namespace PalCalc.UI.Model
             Init();
             var dto = AppSettingsJsonSerializer.ToDto(settings);
             var json = AppSettingsJsonSerializer.ToJson(dto);
-            File.WriteAllText(AppSettingsPath, json);
+            Meadow.DiskBudget.TrySave(AppSettingsPath, json);
         }
 
         public static void ClearForSave(ISaveGame save)
@@ -176,7 +176,7 @@ namespace PalCalc.UI.Model
             if (DEBUG_DisableStorage) return;
 
             var json = CustomizationsJsonSerializer.ToJson(CustomizationsJsonSerializer.ToDto(custom));
-            File.WriteAllText(CustomContainerPath(forSaveGame), json);
+            Meadow.DiskBudget.TrySave(CustomContainerPath(forSaveGame), json);
         }
 
         #region Cached Game Save Files
@@ -278,7 +278,7 @@ namespace PalCalc.UI.Model
                         CrashSupport.ReferencedCachedSave(res);
 
                         if (!DEBUG_DisableStorage)
-                            File.WriteAllText(path, res.ToJson(db));
+                            Meadow.DiskBudget.TrySave(path, res.ToJson(db), quiet: true);
                     }
 
                     // Keep failed loads as null entries. SaveGameViewModel.CachedValue is used
