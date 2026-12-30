@@ -39,12 +39,12 @@ for code,other in [('chickenpal_gold','chickenpal'),('plantslime_flower','plants
     special['Number']=regular['Number']+' (special)'
     special['Links']=[regular['Name']]
     regular['Links']=[special['Name']]
-pals['chickenpal_gold'].update(Partner='Lucky Chikipi',Note='Assign this mutation to a Ranch for Golden Eggs. A regular Chikipi produces ordinary Eggs. Look for the gold model when checking a Radiant Mutated hatch.',Links=['Golden Egg','Chikipi','Eggs and unusual variants','Large Radiant Mutated Egg'])
+pals['chickenpal_gold'].update(Partner='Lucky Chikipi',Note='Assign Golden Chikipi to a Ranch for Golden Eggs. For regular Eggs, use an ordinary Chikipi. Look for the gold feathers when you hatch a Radiant Mutated Egg.',Links=['Golden Egg','Chikipi','Eggs and unusual variants','Large Radiant Mutated Egg'])
 pals['flowerdoll_fire']['Drops']=['Beautiful Flower','Flame Organ']
 pals['elecsnail_ground']['Drops']=['Electric Organ','High Quality Pal Oil']
 pals['plantslime_flower']['Drops']=pals['plantslime']['Drops']+['Beautiful Flower']
 pals['chickenpal_gold']['Links'].extend(['Golden Egg','Golden Eggs and storage'])
-pals['plantslime_flower'].update(Partner='Logging Assistance',Note='The flower marks a special Gumoss. Use the regular Gumoss page for its habitat areas. The flowers are not marked as separate encounters in the map data.')
+pals['plantslime_flower'].update(Partner='Logging Assistance',Note='Look for a Gumoss with a flower on its head. The regular Gumoss page shows where to search. The map doesn’t mark Flower Gumoss separately.')
 pals['worldtreedragon'].update(Group='Elementless',Note='The End of the World side mission awards an Astralym Egg. Astralym has no element. Its transformed state changes its attacks.',Links=['Astralym Egg'])
 trait={p['Name'].replace('’',"'").casefold():p for p in base['PassiveSkills'] if p['IsStandardPassiveSkill'] and p.get('Name')}
 ability=[]
@@ -66,11 +66,11 @@ for g in read('items')['groups']:
         fact.update({'Weight':str(g.get('weight','—')),'Stack limit':str(g.get('maxStack','—'))})
         items[id]=dict(Id=id,Name=v.get('name') or g['displayName'],Group=human(g['category']).title(),Note=v.get('description') or g.get('description') or '',Rarity=v['rarity'],Facts=fact)
 items['Egg_Gold'].update(Links=['Golden Chikipi','Ranch','Golden Eggs and storage'])
-items['Egg_Gold']['Note']+=' Ranch product of Golden Chikipi. Merchant payout can differ from the base value.'
+items['Egg_Gold']['Note']+=' Golden Chikipi lays these at the Ranch. Merchants may pay a different price from the value shown.'
 canonical={k.lower():k for k in items}
 def item(i,n):
     i=canonical.setdefault(i.lower(),i)
-    if i not in items:items[i]=dict(Id=i,Name=n,Group='Recipe reference',Note='Recorded in a recipe without an item card.')
+    if i not in items:items[i]=dict(Id=i,Name=n,Group='Recipe reference',Note='Meadow lists this ingredient in a recipe but has no further details yet.')
     return i
 recipes=[]
 for r in read('rec')['recipes']:
@@ -121,7 +121,7 @@ for pt in places:
     if pt['Kind']=='Alpha Pals' and name in ('Alpha Lyleen Noct','Alpha Splatterina'):pt['Window']=2
     if pt['Kind']=='Chest':
         pt['Tables']=[groups[i] for i in pools(pt)]
-        if pt['Tables']:pt['Note']='Regional loot candidates   ·   '+' / '.join(pt['Tables'])
+        if pt['Tables']:pt['Note']='Possible loot in this region   ·   '+' / '.join(pt['Tables'])
 # An ID is also a local bookmark key. Preserve duplicate source records in order.
 seen=collections.Counter()
 for pt in places:

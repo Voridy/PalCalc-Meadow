@@ -24,9 +24,14 @@
         <Style TargetType="Window" BasedOn="{StaticResource {x:Type Window}}" />
     </Window.Style>
     <DockPanel>
-        <Grid DockPanel.Dock="Top"
-              Visibility="{Binding ShowToolbar, Converter={StaticResource VVC}}">
-            <v:AppToolbar DataContext="{Binding ToolbarVM}" />
+        <Grid DockPanel.Dock="Top" Background="{DynamicResource Meadow.Side}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <v:AppToolbar Visibility="{Binding DataContext.ShowToolbar, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VVC}}"
+                          DataContext="{Binding ToolbarVM}" VerticalAlignment="Center"/>
+            <Grid Grid.Column="1" x:Name="PaletteHost"/>
         </Grid>
 
         <ContentControl Content="{Binding Content}" />

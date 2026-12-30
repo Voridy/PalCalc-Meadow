@@ -42,6 +42,13 @@ namespace PalCalc.UI.ViewModel.Solver
         private CancellationTokenSource tokenSource;
         private SolverStateController solverController;
 
+        // Status is job-local. Other queued searches can overwrite the shared cache meter.
+        internal volatile SolverStatus LatestStatus;
+        internal volatile MeadowSearchSession.Statistics SearchStats;
+        internal SearchPreview Preview => solverController.Preview;
+        internal string TargetId => solverRequest.CapturedTarget.Pal.InternalName;
+        internal bool Cancelling => solverController.CancellationToken.IsCancellationRequested;
+        internal TimeSpan SearchElapsed => sw?.Elapsed ?? TimeSpan.Zero;
         public PalSpecifierViewModel Specifier { get; }
 
         private int lastStepIndex = -1;
@@ -137,7 +144,7 @@ namespace PalCalc.UI.ViewModel.Solver
             tokenSource = new CancellationTokenSource();
             solverController = new SolverStateController(
                 tokenSource.Token
-            ) { WorkerPriority = SearchPriority, Style = SearchMode, Compute = Compute };
+            ) { WorkerPriority = SearchPriority, Style = SearchMode, Compute = Compute, Preview = new() };
 
             solver.StatusUpdated += Solver_StatusUpdated;
 
@@ -201,8 +208,8 @@ namespace PalCalc.UI.ViewModel.Solver
                 {
                     sw = Stopwatch.StartNew();
                     solver.StatusUpdateInterval = TimeSpan.FromMilliseconds(400);
-                    results = Session.Run(solver, solverRequest, solverController).Results;
-                    totalWorkProcessedCount = Session.Stats.Pairs;
+                    results = Session.Run(solver, solverRequest, solverController, sample => SearchStats = sample).Results;
+                    totalWorkProcessedCount = SearchStats.Pairs;
                 }
                 catch (OperationCanceledException)
                 {
@@ -212,6 +219,7 @@ namespace PalCalc.UI.ViewModel.Solver
                 if (dispatcher.HasShutdownStarted) return;
 
                 var simplified = SimplifyResults(results, tokenSource.Token);
+                sw?.Stop();
 
                 dispatcher.Invoke(() =>
                 {
@@ -294,10 +302,13 @@ namespace PalCalc.UI.ViewModel.Solver
             return res;
         }
 
+        private int pendingProgress;
+
         private void Solver_StatusUpdated(SolverStatus obj)
         {
             if (dispatcher.HasShutdownStarted) return;
 
+            LatestStatus = obj;
             // The solver finishes before we've simplified and published the display results.
             if (obj.CurrentPhase == SolverPhase.Finished)
             {
@@ -310,12 +321,17 @@ namespace PalCalc.UI.ViewModel.Solver
             if (sw == null)
                 sw = Stopwatch.StartNew();
 
+            // A long solve can report new work faster than WPF can format it.
+            // Keep one pending update and let input and composition go first.
+            if (Interlocked.Exchange(ref pendingProgress, 1) != 0) return;
             dispatcher.BeginInvoke(() =>
             {
-                if (!obj.IsCanceled)
-                    CurrentState = obj.IsPaused
-                        ? SolverState.Paused
-                        : SolverState.Running;
+                Interlocked.Exchange(ref pendingProgress, 0);
+                obj = LatestStatus;
+                if (obj.CurrentPhase == SolverPhase.Finished) return;
+                // Run/Pause own this state. A queued sample from before a pause,
+                // resume or completion must never undo the command.
+                if (!IsActive || Cancelling || obj.IsCanceled) return;
 
                 var numTotalSteps = (double)(1 + obj.TargetSteps);
                 int overallStep = 0;
@@ -340,7 +356,7 @@ namespace PalCalc.UI.ViewModel.Solver
                         );
                         overallStep = 1 + obj.CurrentStepIndex;
 
-                        StepProgress = 100 * (obj.WorkProcessedCount / (double)obj.CurrentWorkSize);
+                        StepProgress = obj.CurrentWorkSize <= 0 ? 0 : Math.Clamp(100 * obj.WorkProcessedCount / (double)obj.CurrentWorkSize, 0, 100);
                         StepStatusMessage = LocalizationCodes.LC_SOLVER_STEP_STATUS_BREEDING.Bind(
                             new { NumProcessed = FormatNum(obj.WorkProcessedCount), WorkSize = FormatNum(obj.CurrentWorkSize) }
                         );
@@ -360,7 +376,7 @@ namespace PalCalc.UI.ViewModel.Solver
                 }
 
                 SolverProgress = 100 * overallStep / numTotalSteps;
-            }, DispatcherPriority.Send);
+            }, DispatcherPriority.Background);
         }
     }
 }

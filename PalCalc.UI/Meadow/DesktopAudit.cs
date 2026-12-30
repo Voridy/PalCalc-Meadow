@@ -28,9 +28,9 @@ internal partial class Planner {
         var offset=panel.VerticalOffset;
         var oldCard=WikiControls(views[Dex]).OfType<TextBlock>().First(t=>t.Text=="Wistella"&&t.FontSize==29);
         var strip=tabControls[Dex].Button;
-        SelectPage(Items);host.UpdateLayout();SelectPage(Dex);host.UpdateLayout();
+        SelectPage(Wiki);host.UpdateLayout();SelectPage(Dex);host.UpdateLayout();
         check(offset>0&&panel.VerticalOffset==offset&&WikiControls(views[Dex]).Contains(oldCard),"Returning to Palpedia preserves position and controls");
-        check(strip==tabControls[Dex].Button&&tabControls[Dex].Icon.Foreground==B(Mint)&&tabControls[Items].Icon.Foreground==B(Dim),"Tab selection updates the correct icon in place");
+        check(strip==tabControls[Dex].Button&&tabControls[Dex].Icon.Foreground==B(Mint)&&tabControls[Wiki].Icon.Foreground==B(Dim),"Tab selection updates the correct icon in place");
         Open(atlas.Species["MimicDog"]);host.UpdateLayout();
         check(panel.VerticalOffset==0&&!WikiControls(views[Dex]).Contains(oldCard),"A different species starts at the top");
         SelectPage(Items);browserRevision++;SelectPage(Dex);host.UpdateLayout();

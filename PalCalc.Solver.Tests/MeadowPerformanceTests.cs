@@ -16,6 +16,55 @@ public class MeadowPerformanceTests
         var setup=SolverTestScenario.Solver([mother,father],maxBreedingSteps:1,maxSolverIterations:1);
         return (new BreedingSolverRequest(new PalSpecifier{Pal="Wixen Noct".ToPal(DB)},setup.Settings),mother);
     }
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(1)]
+    [DataRow(2)]
+    public void PreviewSamplesRealPairsWithoutChangingResults(int mode)
+    {
+        var (req,_)=Job();
+        var session=new MeadowSearchSession{LimitMiB=64};
+        var preview=new SearchPreview();
+        var controller=new SolverStateController{Style=(SearchStyle)mode,Preview=preview};
+        var expected=new BreedingSolver().Solve(req,new(){Style=(SearchStyle)mode});
+        var samples=new List<MeadowSearchSession.Statistics>();
+        var actual=session.Run(new(),req,controller,samples.Add);
+        CollectionAssert.AreEquivalent(Signatures(expected.Results).ToList(),Signatures(actual.Results).ToList());
+        Assert.IsTrue(actual.Results.Count>0);
+        var parents=req.Settings.OwnedPals.Select(p=>p.Pal.InternalName).ToList();
+        Assert.IsNotNull(preview.Pair);
+        CollectionAssert.AreEquivalent(parents,new[]{preview.Pair.Left,preview.Pair.Right});
+        Assert.IsNotNull(preview.Best);
+        Assert.AreEqual(1,preview.Best.Steps);
+        Assert.IsNotNull(preview.Best.Parents);
+        Assert.IsTrue(samples.Count>1 && samples.Last().Pairs>0);
+        Assert.IsTrue(samples.All(s=>s.Pairs>=0 && s.WorkingSet>=0 && s.CpuPercent is >=0 and <=100));
+        Assert.IsTrue(samples.Select(s=>s.Pairs).SequenceEqual(samples.Select(s=>s.Pairs).Order()));
+        Assert.AreEqual(session.Stats,samples.Last());
+        samples.Clear();
+        var hit=session.Run(new(),req,controller,samples.Add);
+        Assert.AreSame(actual,hit);
+        Assert.IsTrue(samples.Last().Hit);
+        Assert.AreEqual(0L,samples.Last().Pairs);
+        Assert.IsNull(preview.Pair);
+        Assert.IsNull(preview.Best);
+    }
+    [TestMethod] public void PreviewStopsWhenCancelledWhilePaused()
+    {
+        var (req,_)=Job();
+        using var source=new CancellationTokenSource();
+        var controller=new SolverStateController(source.Token){Preview=new()};
+        var session=new MeadowSearchSession{LimitMiB=64};
+        controller.Pause();
+        source.Cancel();
+        try{session.Run(new(),req,controller);Assert.Fail("Must cancel");}
+        catch(OperationCanceledException){}
+        Assert.IsTrue(session.Stats.Cancelled);
+        Assert.IsFalse(session.Stats.Running);
+        Assert.IsNull(controller.Preview.Best);
+        Assert.AreEqual(0,session.Cache.Count);
+    }
+
     [TestMethod] public void AllIVPatternsMatchOriginal()
     {
         var m=DB.BreedingMechanics;

@@ -71,11 +71,11 @@ internal partial class Planner
     readonly PerformanceOptions perf=PerformanceOptions.Current;
     readonly DispatcherTimer meterTimer=new(){Interval=TimeSpan.FromMilliseconds(600)};
     readonly TextBlock meter=T("",12,Mint,true);
-    TextBlock detailsText,compactStats;
+    TextBlock detailsText;
     Button perfButton,compareButton;
     TextBlock compareText;
     bool testingGpu;
-    string comparison="Compares filters and complete Wixen Noct searches with 32 sample parents. Allow up to a minute. Your roster stays untouched.";
+    string comparison="Compare search speeds using 32 sample parents and Wixen Noct as the target. This can take a minute and won’t change your Pals.";
     string ModeLabel=>perf.Mode switch{SearchStyle.Full=>"Full",SearchStyle.Shortest=>"Shortest",_=>"Classic"};
     string WorkerLabel=>controls.MaxThreads==0?"All CPUs":$"{controls.MaxThreads} workers";
 
@@ -119,25 +119,24 @@ internal partial class Planner
         if(disk.Issue!=null)all+="\n"+disk.Issue;
         meter.ToolTip=all;
         if(detailsText!=null && detailsText.IsLoaded)detailsText.Text=all;
-        if(compactStats!=null && compactStats.IsLoaded)compactStats.Text=detailed;
     }
 
     async Task CompareGpu()
     {
         if(testingGpu)return;
-        if(solverInUse){compareText.Text="Wait for the current search to finish before comparing.";return;}
+        if(solverInUse){compareText.Text="Let the current search finish before starting the comparison.";return;}
         int n=perf.Workers(controls.MaxThreads);
         n=n<=0?Environment.ProcessorCount:Math.Clamp(n,1,Environment.ProcessorCount);
         testingGpu=true;
         compareButton.IsEnabled=false;
-        comparison="Comparing filters and complete searches…";compareText.Text=comparison;
+        comparison="Testing how long it takes to filter pairs and find paths…";compareText.Text=comparison;
         try
         {
             var result=await Task.Run(()=>MeadowTrial.Compare(n,closing.Token));
             comparison=$"{n} workers  ·  "+result;
         }
-        catch(OperationCanceledException){comparison="Trial stopped. CPU filtering is available.";}
-        catch(Exception){comparison="Could not verify the GPU. CPU filtering is available.";}
+        catch(OperationCanceledException){comparison="Test stopped. You can still search using your CPU.";}
+        catch(Exception){comparison="Meadow couldn’t verify the GPU results. You can still use your CPU.";}
         finally
         {
             testingGpu=false;compareButton.IsEnabled=true;
@@ -165,9 +164,9 @@ internal partial class Planner
             Paint();
         }
         Options("Search mode",new[]{("Full",SearchStyle.Full),("Shortest",SearchStyle.Shortest),("Classic",SearchStyle.Reference)},()=>perf.Mode,m=>perf.Mode=m);
-        pane.Add(T("Full checks all permitted lengths using reverse recipe bounds. Shortest stops at the first successful step count. Classic runs the Phase 3 solver.",12,Dim,false,true).Sp(0,0,0,6));
+        pane.Add(T("Full looks for paths up to your step limit. Shortest stops as soon as it finds paths with the fewest steps. Classic uses PalCalc’s original search.",12,Dim,false,true).Sp(0,0,0,6));
         Options("Pair filtering",new[]{("CPU",ComputeMode.Cpu),("Auto",ComputeMode.Auto),("GPU prototype",ComputeMode.Gpu)},()=>perf.Compute,m=>perf.Compute=m);
-        pane.Add(T("Auto requires matching filters and a speedup over 5%. If you run the full comparison, it must also win that test for these workers this session. GPU prototype skips the speed threshold. Classic runs on CPU.",12,Dim,false,true).Sp(0,0,0,7));
+        pane.Add(T("Auto uses the GPU when it matches the CPU results and filters pairs over 5% faster. If you also run the full test, the GPU must win with this worker count while Meadow is open. GPU prototype skips the speed check. Classic always uses the CPU.",12,Dim,false,true).Sp(0,0,0,7));
         compareButton=pane.Add(Btn("Compare CPU and GPU",()=>_=CompareGpu(),Bg,Line,12,33));
         compareButton.IsEnabled=!testingGpu;
         compareText=pane.Add(T(comparison,12,Mint,false,true).Sp(0,7,0,12));
@@ -186,11 +185,11 @@ internal partial class Planner
         void SetCustom(){if(int.TryParse(custom.Text,out int n) && n>=0)Select(n);else custom.Text=controls.MaxThreads.ToString();}
         custom.KeyDown+=(s,e)=>{if(e.Key==Key.Enter){SetCustom();e.Handled=true;}};
         pane.Add(Row(custom,Btn("Set workers",SetCustom,Bg,Line,10,32).Sp(7),T("0 uses all",12,Dim).Sp(9)).Sp(0,1,0,9));
-        var lower=pane.Add(new CheckBox{Content=T("Lowest priority for search workers",13),IsChecked=perf.LowPriority,VerticalContentAlignment=VerticalAlignment.Center}.Sp(0,4,0,8));
+        var lower=pane.Add(new CheckBox{Content=T("Give searches the lowest CPU priority",13),IsChecked=perf.LowPriority,VerticalContentAlignment=VerticalAlignment.Center}.Sp(0,4,0,8));
         lower.Click+=(s,e)=>{perf.LowPriority=lower.IsChecked==true;perf.Apply();};
-        var game=pane.Add(new CheckBox{Content=T("Limit to 8 workers when Palworld is open",13),IsChecked=perf.GamingWhenPlaying,VerticalContentAlignment=VerticalAlignment.Center}.Sp(0,4,0,10));
+        var game=pane.Add(new CheckBox{Content=T("Use up to 8 workers while Palworld is open",13),IsChecked=perf.GamingWhenPlaying,VerticalContentAlignment=VerticalAlignment.Center}.Sp(0,4,0,10));
         game.Click+=(s,e)=>{perf.GamingWhenPlaying=game.IsChecked==true;perf.Apply();};
-        pane.Add(T("New jobs use these settings. Each worker runs a search thread. CPU and memory figures cover the whole app during the solver run.",12,Dim,false,true).Sp(0,0,0,13));
+        pane.Add(T("Changes apply to your next search. Each worker uses one CPU thread. The CPU and memory totals include everything Meadow does during the search.",12,Dim,false,true).Sp(0,0,0,13));
         pane.Add(T("RAM for completed searches",14,Ink,true).Sp(0,0,0,7));
         var amounts=pane.Add(new WrapPanel());
         foreach(int size in new[]{0,256,1024,4096,8192,16384,32768})
@@ -199,9 +198,9 @@ internal partial class Planner
             amounts.Add(Btn(text,()=>{perf.RamMiB=size;perf.Apply();UpdateMeter();},Bg,Line,10,31).Sp(0,0,5,5));
         }
         pane.Add(Btn("Clear RAM cache",()=>{SolverJobViewModel.Session.Clear();UpdateMeter();},Bg,Line,10,33).Sp(0,3,0,9));
-        pane.Add(T("The cache grows on demand. Oldest unused results leave first. The budget estimates stored routes only. Working memory for an active search is separate. Opening a new import clears the RAM cache.",12,Dim,false,true));
+        pane.Add(T("Meadow saves results as you search and drops the least recently used ones first. This limit covers saved results. A running search needs extra memory. Opening another save clears the results held in RAM.",12,Dim,false,true));
         Options("Local disk cache",new[]{("Off",0),("128 MiB",128),("512 MiB",512),("1 GiB",1024),("2 GiB",2048)},()=>perf.DiskMiB,n=>perf.DiskMiB=n);
-        pane.Add(T("Reuse completed searches across launches. Place Meadow on an SSD for faster reads. Off stops reads and writes. Clear removes only cached routes.",12,Dim,false,true).Sp(0,2,0,8));
+        pane.Add(T("Keep search results on disk for the next time you open Meadow. An SSD loads them faster. Off stops Meadow from reading or saving these results. Clear removes only cached paths.",12,Dim,false,true).Sp(0,2,0,8));
         pane.Add(Btn("Clear disk cache",()=>{SolverJobViewModel.Session.Disk.Clear();UpdateMeter();},Bg,Line,12,33));
         Select(controls.MaxThreads);
         detailsText.Text=meter.ToolTip as string;

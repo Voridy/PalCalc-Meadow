@@ -1,0 +1,85 @@
+Meadow 10.0    /    The offline encyclopedia
+29 December 2026    ·    Windows x64    ·    Testing build
+
+Try it offline
+
+Choose Explore offline, then Library → Encyclopedia. You can also open an
+entry from Palpedia or Items. Search for Beautiful Flower to see routes by
+stage, shop offers and reported drops. Open a route to check its stops or
+choose a different start in Routes. When a source omits the odds, Meadow
+leaves them unknown.
+
+The home page groups entries into Palpedia, Equipment, Resources, Base
+building, Combat, Merchants, Technology, Exploration, Mechanics and Guides.
+You can keep eight articles open. Use the list beside the tabs to switch
+between them. Pins, collections, notes and the last 80 articles stay in
+your local profile. Compare opens two entries side by side.
+
+With a save
+
+Open Cake to check the stock needed for one batch. Choose a different
+recipe where available. Use Farm missing materials to find direct sources
+or Plan crafting to work through the full recipe. Check the active player
+and storage selection first. Unknown means there is no usable storage
+scan. A missing item means the scan did not find it in those containers.
+A full materials bar alone does not confirm that you can craft something.
+
+Equipment pages separate scanned schematics from technology unlocks.
+A base item's unlock may differ from a particular variant's requirements.
+Pal pages show the highest combined IV total in your selection. Stars and
+level break ties. The list of missing passives uses your active targets.
+
+Reading and colors
+
+Open Reading settings from Home or use the gear beside the article tabs.
+Control the article text size, hover previews, name links, initial section
+expansion and colors. Choose the standard palette or a preset for
+deuteranopia, protanopia or tritanopia. Rarity, elements, work levels,
+passive effects, progression and supply status have distinct colors.
+You can disable the colors and keep the labels, values and symbols.
+
+Updating from 9.9
+
+Close Meadow. Extract the entire package to a separate writable folder.
+Copy App\data and, if present, App\meadow.defaults and App\meadow.order
+from the old folder to the new App folder. Keep your original copy.
+Start the top-level Meadow.exe.
+
+The first launch creates App\data\encyclopedia.sqlite with the system
+SQLite library. Meadow imports existing articles from data\wiki.json
+once and leaves the original file in place. Older articles were saved as
+plain text. Reimport the export or choose Update article on a page to
+recover its headings, tables and links. A copy of the same revision can
+restore missing markup. Older revisions cannot replace newer revisions.
+
+Adding wiki articles
+
+The included catalog and guides work offline. The complete external wiki
+is not included. Choose Import to open Data Center. You can import an
+English XML or XML.GZ export, download one article or resume a larger
+download. Online wiki requests send the public wiki.gg username you enter.
+You can use a local export without an account. Bulk downloads checkpoint
+every ten batches. A stopped update keeps the last committed checkpoint.
+
+New articles preserve the original markup and readable text. Use Contents
+to jump to a section or a table heading to sort. Some templates and complex
+table layouts are simplified. Use Original wiki markup or the source link
+for details. History keeps up to five earlier copies per article within a
+48 MB shared text budget. Current pages have a combined 128 MB limit for
+markup and readable text. The search index and database also use disk space.
+
+Artwork is optional. Use Artwork to select a local PNG or JPEG or, for a
+supported file link, request a picture from wiki.gg. No bulk image download
+runs in the background. The default cache limit is 96 MB. Reading settings
+lets you turn it off, choose up to 512 MB or clear cached copies. Pictures
+and original wiki text remain subject to their respective source licenses.
+
+Testing
+
+See Test-results.txt for this build. The database checks use temporary
+files. Windows desktop interaction, live downloads, real save coverage and
+in-game route conditions require separate verification.
+
+Based on PalCalc by Tyler Camp and contributors. See CREDITS.txt,
+LICENSE.txt and REFERENCES.txt for attribution, sources and licensing.
+OpenAI ChatGPT and Codex wrote Meadow's changes, tests and documentation.

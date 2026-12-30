@@ -133,7 +133,7 @@ internal partial class Planner {
             work.SelectedIndex=4;shot("sekhmet");
             check(Elements(views[activeTab]).OfType<TextBlock>().Any(x=>x.Text.Contains("#1   Alpha Sekhmet")),"Handiwork shows Alpha Sekhmet separately");
             work.SelectedIndex=7;shot("alpha-mine");
-            var toggle=Elements(views[activeTab]).OfType<CheckBox>().First(t=>t.Content is TextBlock label&&label.Text.Contains("beyond workshops"));
+            var toggle=Elements(views[activeTab]).OfType<CheckBox>().First(t=>t.Content is TextBlock label&&label.Text=="4★ Alpha outside workshops");
             toggle.IsChecked=false;toggle.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
             check(Elements(views[activeTab]).OfType<TextBlock>().Any(x=>x.Text.Contains("#1   Anubis")),"Mining toggle refreshes the ranking without a stale cached leader");
             toggle.IsChecked=true;toggle.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));

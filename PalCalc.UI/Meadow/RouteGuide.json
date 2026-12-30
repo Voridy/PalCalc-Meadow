@@ -1,0 +1,3494 @@
+{
+  "Statues": {
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE8A801_1668953671": [
+      "FTPoint4",
+      "Ancient Civilization Ruins"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1616224130": [
+      "FTPoint31",
+      "Ancient Ritual Site"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1252475119": [
+      "FTPoint25",
+      "Ascetic Falls"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE8A801_2054824674": [
+      "FTPoint7",
+      "Beach of Everlasting Summer"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52D39C301_1479263228": [
+      "FTPoint61",
+      "Bridge of the Twin Knights"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_50EBF656371DB29001_2096041963": [
+      "FTPoint41",
+      "Cinnamoth Forest"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE9A801_2065426625": [
+      "FTPoint14",
+      "Cold Shore"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_50EBF656371DE89001_1533658766": [
+      "FTPoint43",
+      "Deep Bamboo Thicket"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE9A801_1492110856": [
+      "FTPoint13",
+      "Deep Sand Dunes"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D887C01_1599776333": [
+      "FTPoint22",
+      "Desolate Church"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE9A801_1416783855": [
+      "FTPoint12",
+      "Duneshelter"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD7BA01_1172323148": [
+      "FTPoint57",
+      "Eastern Wild Island"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE7A801_2088356726": [
+      "FTPoint3",
+      "Brothers of the Eternal Pyre Tower Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE8A801_1764282672": [
+      "FTPoint5",
+      "Fisherman's Point"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1272818120": [
+      "FTPoint26",
+      "Foot of the Volcano"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06FB9DF02_1674067635": [
+      "FootOfWorldTree",
+      "Foot of the World Tree"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD5BA01_2001569788": [
+      "FTPoint49",
+      "Isle of Silence"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E8BC01_2096433521": [
+      "FTPoint59",
+      "Isle of Silence Church Ruins"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52DFF6801_1320904960": [
+      "FTPoint28",
+      "Fort Ruins"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1936322139": [
+      "FTPoint37",
+      "Frostbound Mountains Summit"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_2060462143": [
+      "FTPoint40",
+      "Gobfin's Turf"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D726801_1329951125": [
+      "FTPoint21",
+      "Grassy Behemoth Hills"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F56BA02_1895651634": [
+      "FTPoint100",
+      "Verdant Stream"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F03BA02_1375350839": [
+      "FTPoint101",
+      "Desiccated Coast"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F03BA02_1985912840": [
+      "FTPoint102",
+      "Thirst's End"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F04BA02_1141371017": [
+      "FTPoint103",
+      "Desert Backbone"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F04BA02_1237817018": [
+      "FTPoint104",
+      "Sandbar of Solitude"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F05BA02_2018897192": [
+      "FTPoint105",
+      "The Furthest Flats"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F05BA02_2121228193": [
+      "FTPoint106",
+      "Seaward Passage"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F06BA02_1185163370": [
+      "FTPoint107",
+      "Frozen Dune Cape"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F06BA02_1332902371": [
+      "FTPoint108",
+      "Windwatch Outlook"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F55BA02_1985806131": [
+      "FTPoint109",
+      "Mount Obsidian - Second Ascent"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F55BA02_2120539132": [
+      "FTPoint110",
+      "Mount Obsidian Trail"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F56BA02_1146094309": [
+      "FTPoint111",
+      "Dry Dunes"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F31BC02_1453525380": [
+      "FTPoint112",
+      "Heatwave Gate"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F06BA02_1620825777": [
+      "FTPoint113",
+      "Thawtide Cape"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F06BA02_1804705778": [
+      "FTPoint114",
+      "Garden Beneath the Astral Mountains"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F06BA02_1895251779": [
+      "FTPoint115",
+      "Garden Beneath the Cliffs"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F06BA02_2140362174": [
+      "FTPoint116",
+      "Sakurajima - West Coast"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_1290224042": [
+      "FTPoint117",
+      "Crimson Cliffs"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_1335385043": [
+      "FTPoint118",
+      "Hill Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_1490911044": [
+      "FTPoint119",
+      "Curved Redrock"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_1668138046": [
+      "FTPoint120",
+      "Scarlet Outlook"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_1749641047": [
+      "FTPoint121",
+      "Crimson Labyrinth"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_1841502048": [
+      "FTPoint122",
+      "Crystallized Great Tree"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_1924872049": [
+      "FTPoint123",
+      "Wildlands Floodgate"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_2002364050": [
+      "FTPoint124",
+      "Oilfield Overlook"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_2067299051": [
+      "FTPoint125",
+      "Shady Mushroom Cliffs"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F57BA02_2125098052": [
+      "FTPoint126",
+      "Silent Lake"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F58BA02_1133393229": [
+      "FTPoint127",
+      "Azure Cliffs"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F58BA02_1184106230": [
+      "FTPoint128",
+      "Amethyst Outcrop"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F58BA02_1234448231": [
+      "FTPoint129",
+      "Exile's Cape"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1306855121": [
+      "FTPoint29",
+      "Sealed Realm of the Swordmaster"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD6BA01_1235741966": [
+      "FTPoint51",
+      "Kelpsea Hill"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA3649F501_1435821824": [
+      "FTPoint63",
+      "Arena Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36CFF501_2017393421": [
+      "FTPoint64",
+      "Sakurajima - Mushroom Wetlands"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36CFF501_2122325422": [
+      "FTPoint65",
+      "Sakurajima - Southern Sandbar"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36D0F501_1495151600": [
+      "FTPoint67",
+      "Moonflower Tower Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36D0F501_1658165601": [
+      "FTPoint68",
+      "Cherry Blossom Crossroads"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36D0F501_1740846602": [
+      "FTPoint69",
+      "Sakurajima - Northern Rock Field"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36D0F501_1847312603": [
+      "FTPoint70",
+      "Secluded Cemetery"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1096837686": [
+      "FTPoint71",
+      "Scorched Ashland"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1141585687": [
+      "FTPoint72",
+      "Stone Pillar Cave Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1174492688": [
+      "FTPoint73",
+      "Loess Plains"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1215714689": [
+      "FTPoint74",
+      "Hidden Passage to the Oculus Gate"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1261081690": [
+      "FTPoint75",
+      "The Oculus Gate, Tower in Sight"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1326976691": [
+      "FTPoint76",
+      "Feybreak Tower Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1431553693": [
+      "FTPoint78",
+      "Scorched Hill"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E22102_1476619694": [
+      "FTPoint79",
+      "Deserted Ash Plateau"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E33102_1410550187": [
+      "FTPoint80",
+      "Emberstone Plateau"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E33102_2021052188": [
+      "FTPoint81",
+      "Shield Dragon Tunnel"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA360D3502_2001428747": [
+      "FTPoint83",
+      "Feybreak Shipwreck"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36F86702_1859355374": [
+      "FTPoint84",
+      "Sunlit Isle"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36F86702_1820164372": [
+      "FTPoint85",
+      "Oasis Isle"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36F86702_1768779371": [
+      "FTPoint86",
+      "Isle of the Glacial Core"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36F86702_1883637375": [
+      "FTPoint87",
+      "Frostbitten Isle"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36F86702_1944038377": [
+      "FTPoint88",
+      "Phantom Isle"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36F86702_1844957373": [
+      "FTPoint89",
+      "Isle of Decayed Treasures"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36F86702_1906808376": [
+      "FTPoint90",
+      "Sealed Realm of Terraria"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F07BA02_1204740599": [
+      "FTPoint91",
+      "Isle of Murmurs Beach"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F07BA02_1298789600": [
+      "FTPoint92",
+      "Anubis Dunes"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F55BA02_1248983009": [
+      "FTPoint93",
+      "Whisperwind Cliffs"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F55BA02_1347865010": [
+      "FTPoint94",
+      "Whisperwind Hill"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F55BA02_1463021011": [
+      "FTPoint95",
+      "Windscream Valley"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F55BA02_1698073193": [
+      "FTPoint96",
+      "Sea Breeze Coast"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F56BA02_1478098630": [
+      "FTPoint97",
+      "Dustview Coast"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F56BA02_1533358631": [
+      "FTPoint98",
+      "Altar of the Windcaller"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F56BA02_1736911633": [
+      "FTPoint99",
+      "Mossanda Inner Coast"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1812498135": [
+      "FTPoint34",
+      "Hypocrite Hill"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD5BA01_2066550789": [
+      "FTPoint50",
+      "Isle of Murmurs"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DEAA801_1281328803": [
+      "FTPoint16",
+      "Icy Weasel Hill"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1442879124": [
+      "FTPoint30",
+      "Investigator's Fork"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD6BA01_2132356970": [
+      "FTPoint55",
+      "Islandhopper Coast"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371D32C702_1562022462": [
+      "Boss_KingWhale",
+      "Deserted Islet"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1800146134": [
+      "FTPoint33",
+      "Lake Center"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DEAA801_1729680573": [
+      "FTPoint18",
+      "Land of Absolute Zero"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371D34C702_1829807546": [
+      "Boss_Forest",
+      "Free Pal Alliance Tower Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD7BA01_1113181147": [
+      "FTPoint56",
+      "Marsh Island"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222FCA36E9BC01_1142429698": [
+      "FTPoint60",
+      "Marsh Island Church Ruins"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1993050141": [
+      "FTPoint39",
+      "Mossanda Forest"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1758613133": [
+      "FTPoint32",
+      "Mount Flopie Summit"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE8A801_1832629673": [
+      "FTPoint6",
+      "Mount Obsidian - Anubis Statue"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE7A801_1771267724": [
+      "FTPoint1",
+      "Mount Obsidian - Midpoint"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD7BA01_1227808149": [
+      "FTPoint58",
+      "Natural Bridge"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DEAA801_1113943802": [
+      "FTPoint15",
+      "No Man's Trail"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DEBA801_1128416751": [
+      "FTPoint20",
+      "PAL Genetic Research Unit Tower Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE9A801_1226891852": [
+      "FTPoint9",
+      "PIDF Tower Entrance"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52DC67801_1789850724": [
+      "FTPoint23",
+      "Hill of Beginnings"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52D39C301_1622712229": [
+      "FTPoint62",
+      "Ravine Entrance"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D4D9101_1444430077": [
+      "FTPoint45",
+      "Rayne Syndicate Tower Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222ECF19A7D602_2067863158": [
+      "FTPoint8",
+      "Ruined Fortress City"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DE9A801_1338186854": [
+      "FTPoint11",
+      "Sand Dunes Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD6BA01_1986355967": [
+      "FTPoint52",
+      "Sea Breeze Archipelago - Castaway Beach"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD6BA01_2024423968": [
+      "FTPoint53",
+      "Sea Breeze Archipelago Church"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52DFF6801_1308841959": [
+      "FTPoint27",
+      "Sealed Realm of the Frozen Wings"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1880225137": [
+      "FTPoint35",
+      "Sealed Realm of the Mystic"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1967078140": [
+      "FTPoint38",
+      "Sealed Realm of the Swift"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_50EBF656371DB59001_1187721193": [
+      "FTPoint42",
+      "Sealed Realm of the Ardent"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_50EBF656371DE89001_1800382507": [
+      "FTPoint44",
+      "Sealed Realm of the Myriad Flames"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222ECF1954AE02_1612353151": [
+      "SkyIsland_A",
+      "Enchanted Firmament"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222ECF199BAA02_1580032477": [
+      "SkyIsland_B",
+      "Crystalline Archipelago"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222ECF1905C702_1774855068": [
+      "SkyIsland_BOSS",
+      "Azure Covenant Tower Entrance"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222ECF199BAA02_1713103479": [
+      "SkyIsland_C",
+      "Waterlily Gorge"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222ECF190FC502_1950660325": [
+      "SkyIsland_D",
+      "The Azure Tapestry"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_5811222ECF199BAA02_1526005476": [
+      "SkyIsland_E",
+      "Farcry Marsh"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_FC349764B52DD6BA01_2069938969": [
+      "FTPoint54",
+      "Small Cove"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F10DF02_1841193425": [
+      "New_SmallIsland01",
+      "Islet of Circular Ruins"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F10DF02_1530196423": [
+      "New_SmallIsland02",
+      "Flamepulse Islet"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F12DF02_1388696779": [
+      "New_SmallIsland03",
+      "Scouring Islet"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F12DF02_1619410781": [
+      "New_SmallIsland04",
+      "Bicornis Islet"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F12DF02_1817360783": [
+      "New_SmallIsland05",
+      "Glacial Memento Islet"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F12DF02_2047104785": [
+      "New_SmallIsland06",
+      "Sandstone Gate Islet"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_9C6B0079B06F13DF02_1098703963": [
+      "New_SmallIsland07",
+      "Suncrest Islet"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52DFE6801_1848483771": [
+      "FTPoint24",
+      "Small Settlement"
+    ],
+    "BP_MapObject_TowerFastTravelPoint_C_UAID_FC349764B52D3B7D01_1903714138": [
+      "FTPoint36",
+      "Snowy Mountain Crossroads"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_50EBF656371DEAA801_1423774804": [
+      "FTPoint17",
+      "Unthawable Lake"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1300234842": [
+      "WorldTree_A",
+      "The Verdant Rootpath"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EBFC502_2122046503": [
+      "WorldTree_B",
+      "Whimsical Wisteria Grove"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EBFC502_1803344502": [
+      "WorldTree_C_1",
+      "Dusty Ravine"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1744355924": [
+      "WorldTree_C_2",
+      "Remnant Riverside"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1696976923": [
+      "WorldTree_D",
+      "Corroded Hollow"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1533421919": [
+      "WorldTree_E",
+      "Alluvion Lakefront"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1810330925": [
+      "WorldTree_I",
+      "Boreal Summit"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1945041929": [
+      "WorldTree_L",
+      "Spore Cloister"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1839468926": [
+      "WorldTree_lab",
+      "Abandoned Laboratory"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1909416928": [
+      "WorldTree_LastBoss",
+      "Sealed Sanctum"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1985047930": [
+      "WorldTree_M",
+      "Lacrymal Shoal"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4E72E302_2144750690": [
+      "WorldTree_MiddleBoss_1",
+      "Rotmist Root"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4E73E302_2129612868": [
+      "WorldTree_MiddleBoss_2",
+      "Shinespore Root"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4E73E302_2059132867": [
+      "WorldTree_MiddleBoss_3",
+      "Forbidden Laboratory"
+    ],
+    "BP_LevelObject_TowerFastTravelPoint_C_UAID_345A605CEA4EA9AB02_1877316927": [
+      "WorldTree_N",
+      "Gilded City Ruins"
+    ]
+  },
+  "Pins": {
+    "guide-M1-1": {
+      "Name": "Summit turn",
+      "East": -1828.0,
+      "North": 1588.0
+    },
+    "guide-M1-2": {
+      "Name": "Lab ridge turn",
+      "East": -1894.0,
+      "North": 1625.0
+    },
+    "guide-M2-1": {
+      "Name": "South turn",
+      "East": -1935.0,
+      "North": 1277.0
+    },
+    "guide-M2-2": {
+      "Name": "North turn",
+      "East": -1902.0,
+      "North": 1407.0
+    },
+    "guide-F1-1": {
+      "Name": "NW survey",
+      "East": 26.0,
+      "North": -666.0
+    },
+    "guide-F1-2": {
+      "Name": "East survey",
+      "East": 97.0,
+      "North": -675.0
+    },
+    "guide-F1-3": {
+      "Name": "Southern survey",
+      "East": 80.0,
+      "North": -715.0
+    },
+    "guide-F2-1": {
+      "Name": "West survey",
+      "East": -665.0,
+      "North": -124.0
+    },
+    "guide-A1-3": {
+      "Name": "Aura check",
+      "East": -1985.52,
+      "North": 1626.477
+    },
+    "guide-A1-1": {
+      "Name": "Aura check",
+      "East": -1894.575,
+      "North": 1625.682
+    },
+    "guide-A1-2": {
+      "Name": "Aura check",
+      "East": -1954.826,
+      "North": 1494.832
+    },
+    "guide-A2-2": {
+      "Name": "Aura check",
+      "East": -1835.959,
+      "North": 1400.802
+    },
+    "guide-A2-6": {
+      "Name": "Aura check",
+      "East": -1900.741,
+      "North": 1426.325
+    },
+    "guide-A2-4": {
+      "Name": "Aura check",
+      "East": -1955.251,
+      "North": 1376.292
+    },
+    "guide-A2-3": {
+      "Name": "Aura check",
+      "East": -1931.264,
+      "North": 1319.821
+    },
+    "guide-A2-5": {
+      "Name": "Aura check",
+      "East": -1882.026,
+      "North": 1230.42
+    },
+    "guide-A2-1": {
+      "Name": "Aura check",
+      "East": -1954.227,
+      "North": 1211.946
+    },
+    "guide-A3-7": {
+      "Name": "Aura check",
+      "East": -1714.597,
+      "North": 1543.983
+    },
+    "guide-A3-5": {
+      "Name": "Aura check",
+      "East": -1658.911,
+      "North": 1605.497
+    },
+    "guide-A3-1": {
+      "Name": "Aura check",
+      "East": -1632.366,
+      "North": 1576.174
+    },
+    "guide-A3-8": {
+      "Name": "Aura check",
+      "East": -1640.458,
+      "North": 1498.449
+    },
+    "guide-A3-2": {
+      "Name": "Aura check",
+      "East": -1614.88,
+      "North": 1446.281
+    },
+    "guide-A3-3": {
+      "Name": "Aura check",
+      "East": -1626.917,
+      "North": 1384.059
+    },
+    "guide-A3-4": {
+      "Name": "Aura check",
+      "East": -1687.56,
+      "North": 1324.484
+    },
+    "guide-A3-6": {
+      "Name": "Aura check",
+      "East": -1726.383,
+      "North": 1369.898
+    },
+    "guide-A4-1": {
+      "Name": "Aura check",
+      "East": -1534.51,
+      "North": 1408.885
+    },
+    "guide-A4-3": {
+      "Name": "Aura check",
+      "East": -1507.756,
+      "North": 1375.791
+    },
+    "guide-A4-2": {
+      "Name": "Aura check",
+      "East": -1529.866,
+      "North": 1370.26
+    },
+    "guide-A4-4": {
+      "Name": "Aura check",
+      "East": -1550.741,
+      "North": 1362.153
+    },
+    "guide-L1-2": {
+      "Name": "East outpost",
+      "East": -606.0,
+      "North": 216.0
+    },
+    "guide-L1-1": {
+      "Name": "West outpost",
+      "East": -691.0,
+      "North": 184.0
+    },
+    "guide-L2-2": {
+      "Name": "Southeast",
+      "East": -987.0,
+      "North": -1668.0
+    },
+    "guide-L2-3": {
+      "Name": "Southwest",
+      "East": -1495.0,
+      "North": -1752.0
+    },
+    "guide-L2-1": {
+      "Name": "Northwest",
+      "East": -1461.0,
+      "North": -881.0
+    },
+    "guide-V1-1": {
+      "Name": "Starter grassland",
+      "East": 232.0,
+      "North": -484.0
+    },
+    "guide-V4-1": {
+      "Name": "Marsh church woods",
+      "East": 398.0,
+      "North": -315.0
+    },
+    "guide-S1-v101-1": {
+      "Name": "Waterlily Gorge",
+      "East": -531,
+      "North": -1477
+    },
+    "guide-S1-v101-2": {
+      "Name": "Azure Tapestry",
+      "East": -461,
+      "North": -1388
+    },
+    "guide-S1-v101-3": {
+      "Name": "Southern archipelago",
+      "East": -463,
+      "North": -1542
+    },
+    "guide-S1-v101-4": {
+      "Name": "Eastern archipelago",
+      "East": -363,
+      "North": -1485
+    },
+    "guide-S2-v101-1": {
+      "Name": "Corroded Hollow",
+      "East": -1661,
+      "North": 1541
+    },
+    "guide-S2-v101-2": {
+      "Name": "Riverside ridge",
+      "East": -1721,
+      "North": 1531
+    },
+    "guide-S2-v101-3": {
+      "Name": "Riverside slope",
+      "East": -1693,
+      "North": 1541
+    },
+    "guide-S2-v101-4": {
+      "Name": "Eastern shelf",
+      "East": -1635,
+      "North": 1553
+    },
+    "guide-S3-v101-1": {
+      "Name": "Southern shoal",
+      "East": -1940,
+      "North": 1277
+    },
+    "guide-S3-v101-2": {
+      "Name": "Western shore",
+      "East": -1949,
+      "North": 1320
+    },
+    "guide-S3-v101-3": {
+      "Name": "Inner shore",
+      "East": -1930,
+      "North": 1352
+    },
+    "guide-S3-v101-4": {
+      "Name": "Northern shoal",
+      "East": -1901,
+      "North": 1365
+    },
+    "guide-S4-v101-1": {
+      "Name": "Oculus tower slopes",
+      "East": -1039,
+      "North": -1447
+    },
+    "guide-S4-v101-2": {
+      "Name": "Loess Plains",
+      "East": -905,
+      "North": -1449
+    },
+    "guide-S4-v101-3": {
+      "Name": "Silent Lake",
+      "East": -1187,
+      "North": -1522
+    },
+    "guide-S5-v101-1": {
+      "Name": "Wildlands cave",
+      "East": -912,
+      "North": -1318
+    },
+    "guide-S5-v101-2": {
+      "Name": "Oculus cave",
+      "East": -1038,
+      "North": -1196
+    }
+  },
+  "BountyNotes": {
+    "Scoot": "If you can’t find Scoot, check (−20, −461) too.",
+    "Siren": "Look inside the cave. The exact entrance is still unconfirmed.",
+    "Dart": "Look under the arch or try (261, −218).",
+    "Ego": "Check below the falls.",
+    "Dyna and Mite": "Both fight together and drop one token each.",
+    "Fumble": "Check the top of the falls.",
+    "Whisper": "Look around the oasis.",
+    "Flare": "Follow the coast west.",
+    "Aloha": "Look along the approach to Knocklem.",
+    "Shadow": "Check near the outpost.",
+    "Whisk": "Reports disagree on this location. If the marker is empty, try (−9, 292).",
+    "Clint": "Check the mountains to the west.",
+    "Dazzle": "Look for a dead tree by the pond.",
+    "Billy": "Check the lakeshore.",
+    "Gnaw": "Enter at (−733, −1029). Come back out the same way before heading to your next stop.",
+    "Mimic": "Look for the ice crystal on the southern edge.",
+    "Pinch": "Check beneath the giant remains.",
+    "Cache": "Look beside the shipwreck.",
+    "Ram": "Watch out for the minigun. Another reported spot is (−1237, −1183)."
+  },
+  "Runs": [
+    {
+      "Key": "M1",
+      "Title": "Mimog hunting · World Tree 1 · Boreal Summit",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Mimog",
+      "Tip": "Fly the short ridge between Boreal Summit and the lab to look for wild Mimog.",
+      "Ids": [
+        "guide-M1-1",
+        "guide-M1-2"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Start at the nearer turn. Fly low along the strip between the two markers, slow down as Pals appear and look to both sides. Catch or defeat each Mimog for Dog Coins. Turn at the second marker and retrace the strip.",
+      "Repeat": "At the first turn, reverse again to start a new lap. Include empty laps when comparing coins per hour.",
+      "Next": "M7",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "B8",
+      "Title": "Bounty hunting · Feybreak · all seven",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Bounties",
+      "Tip": "Sweep all seven Feybreak bounties for up to 29 tokens or stop once you can afford a reward.",
+      "Ids": [
+        "bounty_dazzle",
+        "bounty_gnaw",
+        "bounty_billy",
+        "bounty_ram",
+        "bounty_pinch",
+        "bounty_cache",
+        "bounty_mimic"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. The full list covers levels 56–59.",
+      "Method": "Every target pays four except Ram, who pays five. Follow the numbered route, using the mine entrance for Gnaw. For a smaller trip enter the reward price and how many tokens you already hold.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B9",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "H3",
+      "Title": "Beautiful Flower + potato seeds · Petallia · Mount Flopie Summit",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Flowers",
+      "Tip": "Look for Petallia or Ribbuny around Mount Flopie Summit for beautiful flowers.",
+      "Ids": [
+        "spawn_5251_flowerdoll",
+        "spawn_6290_flowerdoll",
+        "spawn_7517_flowerdoll",
+        "spawn_770_flowerdoll",
+        "spawn_6412_flowerdoll"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Check around the trees. Pick up Potato Seeds too. Ribbuny appears in the same areas and can drop a flower occasionally, so skip a separate Ribbuny lap. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H2",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "V1",
+      "Title": "Legendary merchants · Starter grassland",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Visitors",
+      "Tip": "Test a visiting merchant setup in the starter grassland.",
+      "Ids": [
+        "guide-V1-1"
+      ],
+      "Prep": "Use a spare base slot. Check that the placement preview is valid and the approach is clear before building.",
+      "Method": "Place a Palbox near 232, −484. Face east-southeast toward the reported approach at 259, −494 and wait at the base. If terrain blocks the view, nearby placement alternatives are 229, −486 and 232, −488. Check the visitor’s role when they arrive.",
+      "Repeat": "Stay for another visit or compare sites using equal observation times. Count ordinary arrivals and empty trials too. A legendary visitor and the time to arrival are both unpredictable.",
+      "Next": "V4",
+      "Loot": "Useful visitors"
+    },
+    {
+      "Key": "Q-paldium",
+      "Title": "Paldium · Quick five · Ravine Entrance",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Walk along the ravine floor between the five closely spaced markers.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1907799295",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1903244294",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1901744293",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1896383292",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1894725291"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Keep to the water and continue south into the longer sweep if you need more. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload and check the first blue rock again on a later pass. Crush spare Stone at base while you wait.",
+      "Next": "R3",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "G4",
+      "Title": "Ore · Desolate Church cluster",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Mining sites",
+      "Tip": "Check the whole ore patch behind Desolate Church in one stop.",
+      "Ids": [
+        "BP_BoxPlacementTool_Copper_C_UAID_5811222FCA36B98A01_1117911578"
+      ],
+      "Prep": "You need a spare base slot for a new site. Bring a pickaxe if you also want to harvest the site.",
+      "Method": "Walk behind the church and mine every copper-colored rock in the clearing. If you want a base, preview a Palbox at the edge, check the boundary and leave the rocks clear of foundations.",
+      "Repeat": "For a base survey, finish after checking coverage. For a manual harvest, unload and revisit once the deposits return.",
+      "Next": "R7",
+      "Loot": "Deposits found"
+    },
+    {
+      "Key": "F1",
+      "Title": "Beautiful Flower · Sanctuary 1 sweep",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Flowers",
+      "Tip": "Hand-pick Beautiful Flowers across the southern sanctuary.",
+      "Ids": [
+        "guide-F1-1",
+        "guide-F1-2",
+        "guide-F1-3"
+      ],
+      "Prep": "Bring a swimming or flying mount for the crossing. Watch for PIDF patrols inside the sanctuary.",
+      "Method": "Land near the first marker and search the grass along the edge. Sweep the northwest, east and southern terraces in the order shown. Pick every flower you see between the markers.",
+      "Repeat": "Leave when you reach the start of your sweep. If the grass is bare, hunt Petallia or visit the other sanctuary before returning.",
+      "Next": "F2",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "M2",
+      "Title": "Mimog hunting · World Tree 2 · Lacrymal Shoal",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Mimog",
+      "Tip": "Search the long shoreline between the south and north turns at Lacrymal Shoal.",
+      "Ids": [
+        "guide-M2-1",
+        "guide-M2-2"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Follow the waterline from the first turn to the other. Scan inland as well as along the bank. Stop for wild Mimog and catch or defeat them. Reverse at the far marker and search the same shore on the way back.",
+      "Repeat": "At the first turn, reverse again to start a new lap. Include empty laps when comparing coins per hour.",
+      "Next": "M8",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "B10",
+      "Title": "Bounty hunting · Feybreak · Scorched Hill pair",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Bounties",
+      "Tip": "Get nine tokens from the Scorched Hill pair without a full island sweep.",
+      "Ids": [
+        "bounty_pinch",
+        "bounty_ram"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. The full list covers levels 57–59.",
+      "Method": "Find Pinch under the giant remains for four. Use cover against Ram’s minigun and pick up his five tokens. If you only need five, set the token goal before building.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B11",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "X1",
+      "Title": "Starter supplies · berry and Paldium",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Mixed supplies",
+      "Tip": "Gather early sphere materials and food in one creek walk.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1438555916",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1459110919",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1451790918",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_5811222FCA366CB501_1794304017",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1794529738",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1794568739",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1794577743",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1794573741"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load.",
+      "Method": "Mine the blue Paldium and strip the ripe berry bushes on the nearby bank. The numbers identify which to do at each stop.",
+      "Repeat": "Unload between trips. Try a dedicated route for the ingredient you still lack while these spots recover.",
+      "Next": "R1",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "G1",
+      "Title": "Ore + coal · mountain shelf",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Mining sites",
+      "Tip": "Scout a single mountain base that can mine both ore and coal.",
+      "Ids": [
+        "BP_BoxPlacementTool_Copper2_C_UAID_5811222FCA36BB8A01_1761476416",
+        "BP_BoxPlacementTool_Coal_C_UAID_5811222FCA366CB101_1175543838"
+      ],
+      "Prep": "You need a spare base slot for a new site. Bring a pickaxe if you also want to harvest the site.",
+      "Method": "Inspect the two groups on the shelf. Preview a Palbox between them and check that both clusters and a chest fit inside the boundary. Leave the ground over the deposits clear.",
+      "Repeat": "For a base survey, finish after checking coverage. For a manual harvest, unload and revisit once the deposits return.",
+      "Next": "G2",
+      "Loot": "Deposits found"
+    },
+    {
+      "Key": "S1",
+      "Title": "Soralite · Sunreach sky islands",
+      "Stage": "Late",
+      "Area": "Sunreach",
+      "Category": "Rare minerals",
+      "Tip": "Collect Soralite across four floating island groups.",
+      "Ids": [
+        "guide-S1-v101-1",
+        "guide-S1-v101-2",
+        "guide-S1-v101-3",
+        "guide-S1-v101-4"
+      ],
+      "Prep": "Bring a Plasma Multicutter and a mount that can reach Sunreach. Check stamina before crossing open sky.",
+      "Method": "Land on the solid ledges around each marker and break the Soralite rocks. Check the next platform down before crossing the gap. Unload before moving to another island if needed.",
+      "Repeat": "Unload, then check another group. Come back once deposits are visible again. The marker counts a search area, even if it contains several rocks.",
+      "Next": "S2",
+      "Loot": "Soralite"
+    },
+    {
+      "Key": "M3",
+      "Title": "Mimog scouting · Rayne Syndicate Tower Entrance",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Mimog",
+      "Tip": "Check the grassland near the Rayne tower for an early source of Dog Coins.",
+      "Ids": [
+        "spawn_7115_mimicdog",
+        "spawn_3106_mimicdog",
+        "spawn_3989_mimicdog",
+        "spawn_7149_mimicdog",
+        "spawn_4975_mimicdog"
+      ],
+      "Prep": "Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Sweep open ground on the approach to the tower. Look for a lone chest that turns out to be Mimog. Get close before attacking and finish the chase within the circle. Move on after one clear pass.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "M4",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "M4",
+      "Title": "Mimog scouting · Anubis Dunes",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Mimog",
+      "Tip": "Search the dunes for Mimog while collecting oil or Electric Organs on the side.",
+      "Ids": [
+        "spawn_716_mimicdog",
+        "spawn_4949_mimicdog",
+        "spawn_5482_mimicdog",
+        "spawn_1038_mimicdog",
+        "spawn_215_mimicdog"
+      ],
+      "Prep": "Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Cross each ridge slowly and look down the far slope for a disguised chest. Catch or defeat Mimog. Dumud and Dazzi are useful detours if the dunes are quiet.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "M5",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "M5",
+      "Title": "Mimog scouting · Duneshelter",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Mimog",
+      "Tip": "Combine a Duneshelter shopping visit with a Dog Coin sweep.",
+      "Ids": [
+        "spawn_3369_mimicdog",
+        "spawn_5607_mimicdog",
+        "spawn_1542_mimicdog",
+        "spawn_7277_mimicdog",
+        "spawn_1831_mimicdog"
+      ],
+      "Prep": "Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Start outside town. Check the sand between rock formations and sweep the edge of each circle. Catch or defeat Mimog and move past Tocotoco unless you also want gunpowder.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "M4",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "M6",
+      "Title": "Mimog scouting · Crimson Cliffs",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Mimog",
+      "Tip": "Cover the high and low sides of Crimson Cliffs on Feybreak.",
+      "Ids": [
+        "spawn_1305_mimicdog",
+        "spawn_6932_mimicdog",
+        "spawn_7361_mimicdog",
+        "spawn_3129_mimicdog",
+        "spawn_197_mimicdog"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Check the ledge first, then the ground below it. Watch for a disguised Mimog at both heights. Catch or defeat it before moving to the next cliff.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "M5",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "M7",
+      "Title": "Mimog scouting · Boreal Summit",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Mimog",
+      "Tip": "Widen the Boreal Summit search when the short shuttle is quiet.",
+      "Ids": [
+        "spawn_7145_mimicdog",
+        "spawn_1235_mimicdog",
+        "spawn_2051_mimicdog",
+        "spawn_342_mimicdog",
+        "spawn_6494_mimicdog"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Scan the snow on both sides of each ridge. Catch or defeat wild Mimog. Keep going past the two usual shuttle turns to cover the outer circles without retracing shared ground.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "M2",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "M8",
+      "Title": "Mimog scouting · Gilded City Ruins",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Mimog",
+      "Tip": "Look for Mimog between the walls of Gilded City Ruins.",
+      "Ids": [
+        "spawn_680_mimicdog",
+        "spawn_6301_mimicdog",
+        "spawn_1281_mimicdog",
+        "spawn_7044_mimicdog",
+        "spawn_7199_mimicdog"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a fast mount and a way to stop a fleeing Mimog. Butchering bred Mimog won’t give Dog Coins.",
+      "Method": "Slow down at wall openings and check the sheltered side before leaving a circle. Catch or defeat Mimog. Ordinary loot chests are separate finds and do not count as Mimog.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "M1",
+      "Loot": "Dog Coins"
+    },
+    {
+      "Key": "B1",
+      "Title": "Bounty hunting · Starter hills",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Bounties",
+      "Tip": "Earn up to three tokens from the three starter hills fights.",
+      "Ids": [
+        "bounty_turncoat",
+        "bounty_scoot",
+        "bounty_hawk"
+      ],
+      "Prep": "Check your equipment and make room for tokens. The full list covers levels 10–15.",
+      "Method": "Follow the numbered order to Turncoat, Scoot and Hawk. Each fight is worth one token. If Scoot is missing, check the alternate location in the stop details.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B2",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B13",
+      "Title": "Starter bounties · Turn in at Small Settlement",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Bounties",
+      "Tip": "Clear the starter fights and finish beside the token vendor’s town.",
+      "Ids": [
+        "bounty_turncoat",
+        "bounty_scoot",
+        "bounty_hawk"
+      ],
+      "Prep": "Check your equipment and make room for tokens. The full list covers levels 10–15.",
+      "Method": "Pick up one token each from Turncoat, Scoot and Hawk. Keep the officer finish enabled for a final leg to Small Settlement. Walk from the statue to the Vigilante Bounty Officer and choose your reward.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B1",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B2",
+      "Title": "Bounty hunting · Bamboo and Sea Breeze",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Bounties",
+      "Tip": "Follow the western island chain for five possible tokens.",
+      "Ids": [
+        "bounty_crash",
+        "bounty_siren",
+        "bounty_grill",
+        "bounty_jade"
+      ],
+      "Prep": "Check your equipment and make room for tokens. The full list covers levels 15–20.",
+      "Method": "Look for Crash along the southern stretch, Siren inside a cave and Grill and Jade farther north. If the cave is hard to find, skip Siren and keep the other three fights.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B3",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B3",
+      "Title": "Bounty hunting · Forest and Mossanda",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Bounties",
+      "Tip": "Chain six forest encounters including a two-enemy bounty.",
+      "Ids": [
+        "bounty_dart",
+        "bounty_dyna_and_mite",
+        "bounty_fumble",
+        "bounty_brick",
+        "bounty_ego",
+        "bounty_lasso"
+      ],
+      "Prep": "Check your equipment and make room for tokens. The full list covers levels 21–30.",
+      "Method": "Search above the falls for Fumble and below them for Ego. At the shared Dyna and Mite marker defeat both and pick up both tokens. Check the arch for Dart.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B4",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B4",
+      "Title": "Bounty hunting · Dessicated Desert",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Bounties",
+      "Tip": "Pick up as many as six tokens between the desert and oasis.",
+      "Ids": [
+        "bounty_phantom",
+        "bounty_whip",
+        "bounty_whisper"
+      ],
+      "Prep": "Pack desert protection. The full list covers levels 36–40.",
+      "Method": "Each of the three fights pays two tokens. Follow the desert edge for Phantom, sweep around Duneshelter for Whip and check the oasis for Whisper. Set a smaller token goal to skip a long detour.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B5",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B5",
+      "Title": "Bounty hunting · Mount Obsidian",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Bounties",
+      "Tip": "Cross Mount Obsidian for three two-token fights.",
+      "Ids": [
+        "bounty_aloha",
+        "bounty_shadow",
+        "bounty_flare"
+      ],
+      "Prep": "Bring heat protection. The full list covers levels 38–41.",
+      "Method": "Approach Aloha along the path to Knocklem. For Shadow search by the outpost and for Flare check along the coast. Take the nearest available statue between distant fights.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B6",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B6",
+      "Title": "Bounty hunting · Astral Mountains",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Bounties",
+      "Tip": "Hunt four three-token targets in the frozen mountains.",
+      "Ids": [
+        "bounty_skim",
+        "bounty_whisk",
+        "bounty_quill",
+        "bounty_clint"
+      ],
+      "Prep": "Bring cold protection. The full list covers levels 42–49.",
+      "Method": "Check elevation before crossing to the next ledge. Clint is west of the other targets. If Whisk is missing, search the alternate marker coordinates before continuing.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B7",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B7",
+      "Title": "Bounty hunting · Sakurajima",
+      "Stage": "Late",
+      "Area": "Sakurajima",
+      "Category": "Bounties",
+      "Tip": "Pick up six tokens in two Sakurajima fights.",
+      "Ids": [
+        "bounty_urchin",
+        "bounty_nimble"
+      ],
+      "Prep": "Check your equipment and make room for tokens. The full list covers levels 52–53.",
+      "Method": "Follow the coast and inland paths between Urchin and Nimble. Either fight pays three tokens. Reduce the goal to three if one is already down.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B8",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B9",
+      "Title": "Bounty hunting · Feybreak · north",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Bounties",
+      "Tip": "Take the two northern targets for eight tokens on one trip.",
+      "Ids": [
+        "bounty_gnaw",
+        "bounty_billy"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. The full list covers levels 57–57.",
+      "Method": "Look along the lakeshore for Billy. Reach Gnaw through Cannibal’s Mine and leave by the same entrance. The mine approach and exit are walking directions, so only the fight counts.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B10",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B11",
+      "Title": "Bounty hunting · Feybreak · south coast",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Bounties",
+      "Tip": "Collect eight tokens at the two southern coastal landmarks.",
+      "Ids": [
+        "bounty_cache",
+        "bounty_mimic"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. The full list covers levels 57–58.",
+      "Method": "Search by the wreck for Cache and at the ice crystal for Mimic. Look along the shoreline before climbing inland. Each fight pays four.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B12",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "B12",
+      "Title": "Bounty hunting · Feybreak · eastern arc",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Bounties",
+      "Tip": "Combine the mine, pond and Scorched Hill for up to 17 tokens.",
+      "Ids": [
+        "bounty_gnaw",
+        "bounty_dazzle",
+        "bounty_pinch",
+        "bounty_ram"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. The full list covers levels 56–59.",
+      "Method": "Take the entrance for Gnaw. Check the dead tree at the pond for Dazzle, the remains for Pinch and the gunner’s position for Ram. This skips Billy and the southern coast.",
+      "Repeat": "Mark defeated targets and check your token total. When the targets are available again, reset their visit reminders or wait for them to expire.",
+      "Next": "B13",
+      "Loot": "Bounty tokens"
+    },
+    {
+      "Key": "F2",
+      "Title": "Beautiful Flower · Sanctuary 2",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Flowers",
+      "Tip": "Check the west side of Sanctuary 2 for Beautiful Flowers.",
+      "Ids": [
+        "guide-F2-1"
+      ],
+      "Prep": "Bring a swimming or flying mount for the crossing. Watch for PIDF patrols inside the sanctuary.",
+      "Method": "From the shore, walk a loop along the base of the cliff. Climb to the next grassy ledge and sweep back along it. The pin marks the search area, so check the grass beyond the landing point.",
+      "Repeat": "Leave when you reach the start of your sweep. If the grass is bare, hunt Petallia or visit the other sanctuary before returning.",
+      "Next": "F1",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "H2",
+      "Title": "Beautiful Flower + tomato seeds · Bristla · Cinnamoth Forest",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Flowers",
+      "Tip": "Look for Bristla around Cinnamoth Forest for beautiful flowers.",
+      "Ids": [
+        "spawn_4668_littlebriarrose",
+        "spawn_3175_littlebriarrose",
+        "spawn_4213_littlebriarrose",
+        "spawn_771_littlebriarrose",
+        "spawn_4347_littlebriarrose"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Collect Tomato Seeds as well. Switch to Petallia if you only need flowers. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H3",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "H4",
+      "Title": "Beautiful Flower + berries · Lullu · Secluded Cemetery",
+      "Stage": "Late",
+      "Area": "Sakurajima",
+      "Category": "Flowers",
+      "Tip": "Look for Lullu around Secluded Cemetery for beautiful flowers.",
+      "Ids": [
+        "spawn_5766_leafprincess",
+        "spawn_653_leafprincess"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Sweep the edge of the cemetery and the next field. Gather Red Berries from Lullu too if you need food. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H3",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "H5",
+      "Title": "Beautiful Flower + carrot seeds · Prunelia · Scarlet Outlook",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Flowers",
+      "Tip": "Look for Prunelia around Scarlet Outlook for beautiful flowers.",
+      "Ids": [
+        "spawn_3753_blueberryfairy",
+        "spawn_5189_blueberryfairy",
+        "spawn_632_blueberryfairy",
+        "spawn_5609_blueberryfairy",
+        "spawn_5555_blueberryfairy"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount.",
+      "Method": "Look across the plateau before climbing. Collect Carrot Seeds while you work toward the flower total. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H3",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "H6",
+      "Title": "Beautiful Flower + fiber · Tropicaw · The Azure Tapestry",
+      "Stage": "Late",
+      "Area": "Sunreach",
+      "Category": "Flowers",
+      "Tip": "Look for Tropicaw around The Azure Tapestry for beautiful flowers.",
+      "Ids": [
+        "spawn_6339_redflowerbird",
+        "spawn_5153_redflowerbird",
+        "spawn_3253_redflowerbird",
+        "spawn_2754_redflowerbird",
+        "spawn_7503_redflowerbird"
+      ],
+      "Prep": "Bring a mount for the gaps between the floating islands.",
+      "Method": "Survey each sky platform before crossing a gap. Pick up Fiber alongside the flowers. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H3",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "H7",
+      "Title": "Beautiful Flower · Petallia Ignis · Whimsical Wisteria Grove",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Flowers",
+      "Tip": "Look for Petallia Ignis around Whimsical Wisteria Grove for beautiful flowers.",
+      "Ids": [
+        "spawn_4846_flowerdoll_fire",
+        "spawn_641_flowerdoll_fire",
+        "spawn_784_flowerdoll_fire"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels.",
+      "Method": "Search among the wisteria and look above the roots. Check for Flame Organs alongside the flowers. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H3",
+      "Loot": "Beautiful Flowers"
+    },
+    {
+      "Key": "H8",
+      "Title": "Pal Fluids · Gobfin · Gobfin's Turf",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Gobfin around Gobfin's Turf for aquatic pal fluids.",
+      "Ids": [
+        "spawn_2848_sharkkid",
+        "spawn_7512_sharkkid",
+        "spawn_4204_sharkkid",
+        "spawn_4556_sharkkid"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Work along the water and draw off small Gobfin groups. Pick up drops before the next group closes in. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H14",
+      "Loot": "Aquatic Pal Fluids"
+    },
+    {
+      "Key": "H9",
+      "Title": "High Quality Pal Oil + Electric Organs · Dumud and Dazzi · Anubis Dunes",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Dumud or Dazzi around Anubis Dunes for high quality pal oil.",
+      "Ids": [
+        "spawn_716_lazycatfish",
+        "spawn_4949_lazycatfish",
+        "spawn_1038_lazycatfish",
+        "spawn_1347_lazycatfish",
+        "spawn_215_lazycatfish"
+      ],
+      "Prep": "Bring desert protection and decide whether you want oil, organs or both.",
+      "Method": "Look for Dumud for oil and Dazzi for Electric Organs. Both can appear in these same five circles. Skip whichever you do not need. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "M4",
+      "Loot": "High Quality Pal Oil"
+    },
+    {
+      "Key": "H10",
+      "Title": "Honey · Beegarde · Sealed Realm of the Mystic",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Beegarde around Sealed Realm of the Mystic for honey.",
+      "Ids": [
+        "spawn_5207_soldierbee",
+        "spawn_2492_soldierbee",
+        "spawn_4319_soldierbee",
+        "spawn_4852_soldierbee",
+        "spawn_3896_soldierbee"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Separate Beegarde from the swarm and deal with one group at a time. Save one for the ranch if you need a steady supply. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H11",
+      "Loot": "Honey"
+    },
+    {
+      "Key": "H11",
+      "Title": "Milk + meat · Mozzarina · Islandhopper Coast",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Mozzarina around Islandhopper Coast for milk.",
+      "Ids": [
+        "spawn_5942_cowpal",
+        "spawn_1761_cowpal",
+        "spawn_2851_cowpal",
+        "spawn_253_cowpal",
+        "spawn_6342_cowpal"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Check the grazing ground on the coast. Collect meat too, or catch a Mozzarina to produce Milk at your ranch. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H12",
+      "Loot": "Milk"
+    },
+    {
+      "Key": "H12",
+      "Title": "Eggs · Chikipi · Hill of Beginnings",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Chikipi around Hill of Beginnings for cooking eggs.",
+      "Ids": [
+        "spawn_4503_chickenpal",
+        "spawn_29_chickenpal",
+        "spawn_1458_chickenpal",
+        "spawn_1368_chickenpal",
+        "spawn_2018_chickenpal"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Look for small groups on the hills. Pick up the edible Eggs and poultry. Large wild eggs on the ground go in an incubator instead. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H10",
+      "Loot": "Cooking eggs"
+    },
+    {
+      "Key": "H13",
+      "Title": "Flame Organ + leather · Foxparks · Fort Ruins",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Foxparks around Fort Ruins for flame organs.",
+      "Ids": [
+        "spawn_5839_kitsunebi",
+        "spawn_3413_kitsunebi",
+        "spawn_7260_kitsunebi",
+        "spawn_5380_kitsunebi",
+        "spawn_6863_kitsunebi"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Check around the ruins and open grass. Pick up the Leather as well if you are making equipment. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H20",
+      "Loot": "Flame Organs"
+    },
+    {
+      "Key": "H14",
+      "Title": "Ice Organ + fluids · Pengullet · Eastern Wild Island",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Pengullet around Eastern Wild Island for ice organs.",
+      "Ids": [
+        "spawn_4271_penguin",
+        "spawn_6689_penguin",
+        "spawn_1024_penguin",
+        "spawn_4366_penguin",
+        "spawn_2319_penguin"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Follow the water’s edge and check the bank on either side of each marker. Collect Aquatic Pal Fluids too. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H8",
+      "Loot": "Ice Organs"
+    },
+    {
+      "Key": "H16",
+      "Title": "Gunpowder · Tocotoco · Duneshelter",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Tocotoco around Duneshelter for gunpowder.",
+      "Ids": [
+        "spawn_3369_colorfulbird",
+        "spawn_5607_colorfulbird",
+        "spawn_1542_colorfulbird",
+        "spawn_7277_colorfulbird",
+        "spawn_1831_colorfulbird"
+      ],
+      "Prep": "Bring a ranged weapon and desert protection.",
+      "Method": "Fight from a safe distance in case a Tocotoco explodes. Watch for Mimog between groups if you also need Dog Coins. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "X4",
+      "Loot": "Gunpowder"
+    },
+    {
+      "Key": "H17",
+      "Title": "Crude Oil + bones · Kikit · Sakurajima - Southern Sandbar",
+      "Stage": "Late",
+      "Area": "Sakurajima",
+      "Category": "Pal drops",
+      "Tip": "Look for Kikit around Sakurajima - Southern Sandbar for crude oil.",
+      "Ids": [
+        "spawn_3886_smallarmadillo",
+        "spawn_7366_smallarmadillo",
+        "spawn_7303_smallarmadillo",
+        "spawn_1616_smallarmadillo",
+        "spawn_399_smallarmadillo"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Survey the sandbar and adjacent shore. Pick up Bone and Leather too. For ongoing oil production, check a site for extractors. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H18",
+      "Loot": "Crude Oil"
+    },
+    {
+      "Key": "H18",
+      "Title": "Crude Oil + Medium Pal Souls · Sootseer at night · Secluded Cemetery",
+      "Stage": "Late",
+      "Area": "Sakurajima",
+      "Category": "Pal drops",
+      "Tip": "Look for Sootseer around Secluded Cemetery for crude oil.",
+      "Ids": [
+        "spawn_3049_candleghost",
+        "spawn_1976_candleghost",
+        "spawn_4404_candleghost"
+      ],
+      "Prep": "Arrive at Secluded Cemetery on Sakurajima at night.",
+      "Method": "Check between the graves after dark. Pick up Medium Pal Souls and Bone too. If dawn breaks, try Kikit on the sandbar. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H17",
+      "Loot": "Crude Oil"
+    },
+    {
+      "Key": "H19",
+      "Title": "Wool + meat · Lamball · Hill of Beginnings",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Lamball around Hill of Beginnings for wool.",
+      "Ids": [
+        "spawn_6247_sheepball",
+        "spawn_29_sheepball",
+        "spawn_1458_sheepball",
+        "spawn_1368_sheepball",
+        "spawn_2018_sheepball"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Sweep the lower hills as well as the trail. Pick up mutton and keep a Lamball for ranching if you want more wool. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H12",
+      "Loot": "Wool"
+    },
+    {
+      "Key": "H20",
+      "Title": "Leather + bones · Vixy · Fort Ruins",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Pal drops",
+      "Tip": "Look for Vixy around Fort Ruins for leather.",
+      "Ids": [
+        "spawn_2569_cutefox",
+        "spawn_2486_cutefox"
+      ],
+      "Prep": "Clear a bag slot for the drops. Bring spheres if you plan to catch the target.",
+      "Method": "Look along both sides of the ruins. Collect Bone along with the leather. If both patches are quiet try Foxparks for leather. Catch or defeat your targets. Each circle marks possible habitat. Move on if the species is missing.",
+      "Repeat": "Make another pass once the area has repopulated. If two passes are empty, switch areas instead of waiting on a marker.",
+      "Next": "H13",
+      "Loot": "Leather"
+    },
+    {
+      "Key": "R1",
+      "Title": "Paldium · beginner creek",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Follow the beginner creek.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_2005991303",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1447849917",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1438555916",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1459110919",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1451790918",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_5811222FCA366CB501_1794304017",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3660B501_1465889920"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Check the six higher points along the bank and look down the slope for the lower rock at the end of the creek. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload and check the first blue rock again on a later pass. Crush spare Stone at base while you wait.",
+      "Next": "Q-paldium",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "R2",
+      "Title": "Paldium · Desolate Church east",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Cover the low ground east of the church.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1487663180",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1541539192",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1506606186",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1531000190",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1494519183",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1539627191",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1492144182",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1503064185"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Follow the curve of the water and check the bank on the raised western side. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload and check the first blue rock again on a later pass. Crush spare Stone at base while you wait.",
+      "Next": "R3",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "R3",
+      "Title": "Paldium · Ravine south",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Walk the bottom of the ravine south of the short five-rock route.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1879949286",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1861042280",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1859516279",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1855365278",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1853925277",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1884210287",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1885533288"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Check both sides where the creek bends. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload and check the first blue rock again on a later pass. Crush spare Stone at base while you wait.",
+      "Next": "Q-paldium",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "R4",
+      "Title": "Paldium · Marsh Island",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Follow the Marsh Island shoreline between the six points.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3662B501_1807610610",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3662B501_1805964609",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3662B501_1812867611",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3662B501_1819105614",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3662B501_1814462612",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3662B501_1816068613"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Check the flats near the traders before heading farther down the beach. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload and check the first blue rock again on a later pass. Crush spare Stone at base while you wait.",
+      "Next": "R1",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "R5",
+      "Title": "Paldium · Mushroom Wetlands approach",
+      "Stage": "Late",
+      "Area": "Sakurajima",
+      "Category": "Resources",
+      "Tip": "Sweep the wet ground near the Mushroom Wetlands.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F57263F801_2076315837",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F57263F801_2053228833",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F57263F801_2062694835",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F57263F801_2099888841",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F57263F801_2134043845",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F57263F801_2087750839",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F57263F801_2093069840"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Stay near the water to avoid climbing away from the line of rocks. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload and check the first blue rock again on a later pass. Crush spare Stone at base while you wait.",
+      "Next": "R6",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "R6",
+      "Title": "Paldium · Sakurajima",
+      "Stage": "Late",
+      "Area": "Sakurajima",
+      "Category": "Resources",
+      "Tip": "Search both the upper shelf and the lower bank on Sakurajima.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720EF801_2140404771",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720DF801_1799075594",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720DF801_1639014589",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720DF801_1875739597",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720DF801_1990341602",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720DF801_1976472601",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720DF801_2002499603",
+        "BP_PalMapObjectSpawner_PalCrystal_Small_C_UAID_C87F5459F5720EF801_2065168765"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Check the height hints before dropping off the shelf. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload and check the first blue rock again on a later pass. Crush spare Stone at base while you wait.",
+      "Next": "R5",
+      "Loot": "Paldium Fragments"
+    },
+    {
+      "Key": "R7",
+      "Title": "Ore · Desolate Church and nearby rocks",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Mine the whole patch behind the church near 71, −403.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819617178",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819610177",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819645181",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819604176",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819557169"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "The other numbers point to outlying rocks. Unload whenever the next pickup would put you over your weight limit, then resume at the first unchecked rock. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "Q-ore",
+      "Loot": "Ore"
+    },
+    {
+      "Key": "R8",
+      "Title": "Ore · Ardent shore",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Follow the Ardent shoreline on the low side of the bluff.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363EB201_1391973817",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363EB201_1385510816",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36EC9001_1814857969",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36EC9001_1831595971",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363EB201_1374154815",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36EC9001_1834993972",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363EB201_1366474814"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "The eastern rocks are only a few steps apart. Walk the beach instead of climbing inland. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R9",
+      "Loot": "Ore"
+    },
+    {
+      "Key": "R9",
+      "Title": "Ore · Ascetic Falls",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Stay at the foot of Ascetic Falls for four closely spaced rocks.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363CAD01_1145001875",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363CAD01_1159323876",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363CAD01_1168177877",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA363CAD01_1131672874"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Search the lower shelf and leave via the bank instead of climbing the cliff. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R8",
+      "Loot": "Ore"
+    },
+    {
+      "Key": "R10",
+      "Title": "Ore · Obsidian ridge",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Work the Mount Obsidian ridge.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36AABC01_2109649825",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36AABC01_2109693848",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36D68201_2116956365",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36D68201_2098627363",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36D68201_2107250364",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36AABC01_2109631816"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring heat protection.",
+      "Method": "Clear the close central patch together and check the two isolated outcrops if you still have room. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R13",
+      "Loot": "Ore"
+    },
+    {
+      "Key": "R11",
+      "Title": "Ore · desert south",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Stay in the southern desert basin for four low rocks.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA3603AB01_2130662907",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA3603AB01_2105057905",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA3603AB01_2111176906",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA3603AB01_2141643908"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring desert protection.",
+      "Method": "Check the sand at the foot of the rise before heading back to unload. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R14",
+      "Loot": "Ore"
+    },
+    {
+      "Key": "R12",
+      "Title": "Coal · Anubis desert",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Sweep the desert basin first when you approach from the east.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA3631BE01_2099380717",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36EC9001_1904486976",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36EC9001_1912081977",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36EC9001_1928910978",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA363FB201_1548078565",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA3631BE01_2099384719"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring desert protection.",
+      "Method": "The far western marker is higher. Skip the climb if the central patch filled your bags. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R14",
+      "Loot": "Coal"
+    },
+    {
+      "Key": "R13",
+      "Title": "Coal · volcano flank",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Check the tight three-rock patch on the volcano flank.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36ED9001_1099167165",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36ED9001_1105823166",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36ED9001_1112088167"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring heat protection.",
+      "Method": "Walk between the deposits and return to the statue with your load. The mixed ammo run adds sulfur here. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "X4",
+      "Loot": "Coal"
+    },
+    {
+      "Key": "R14",
+      "Title": "Coal · PIDF tower high shelf",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Stay on the upper shelf near PIDF Tower.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36AEBC01_1108525541",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36AEBC01_1108522540",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36AEBC01_1108472517",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36AEBC01_1108520539",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36AEBC01_1108527542"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring desert protection.",
+      "Method": "Follow the marked ridge and check the southern spur. Avoid dropping to the desert floor for the low outliers. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R12",
+      "Loot": "Coal"
+    },
+    {
+      "Key": "R15",
+      "Title": "Sulfur · inner volcano",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Work the narrow line of yellow rocks inside the volcano area.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1767282355",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1762719354",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1756777352",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1752409351",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1760183353",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1773239356"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring heat protection.",
+      "Method": "Sweep from one end of the line to the other and avoid lava as you move. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R17",
+      "Loot": "Sulfur"
+    },
+    {
+      "Key": "R16",
+      "Title": "Sulfur · west sanctuary survey",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Cross to Sanctuary 2 and check the western shore below the ledges.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA368CA801_1328182543",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA368CA801_1241840539",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA368CA801_1264521540",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA368CA801_1315357542"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring a water or flying mount.",
+      "Method": "Watch for PIDF patrols and leave once the shore is clear. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R17",
+      "Loot": "Sulfur"
+    },
+    {
+      "Key": "R17",
+      "Title": "Sulfur · Foot of the Volcano",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Mine the two low rocks by the foot of the volcano and search the rising shelf for the other three.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36AABC01_2109588795",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1690856349",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36AABC01_2109566784",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36D68201_1721726350",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36AABC01_2109563783"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring heat protection.",
+      "Method": "Reverse that order if your route starts uphill. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R15",
+      "Loot": "Sulfur"
+    },
+    {
+      "Key": "R18",
+      "Title": "Pure Quartz · frozen lake",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Follow the frozen lake shore and check the higher shelf for the central group.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA150ADA02_1942422752",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_2033096185",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_2037753186",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1922132175",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1945076178",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1943491177",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA150DDA02_1195664967",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA150DDA02_1179584966"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring cold protection.",
+      "Method": "Sweep both ends of the lake before returning to unload. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "Q-pure_quartz",
+      "Loot": "Pure Quartz"
+    },
+    {
+      "Key": "R19",
+      "Title": "Pure Quartz · cliff garden",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Work along the cliff garden in levels.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1847296167",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1850775168",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1789631160",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1787813159",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1726731154",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1722857153"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring cold protection.",
+      "Method": "Look for another deposit a few steps away on each shelf before moving to the next height. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R18",
+      "Loot": "Pure Quartz"
+    },
+    {
+      "Key": "R20",
+      "Title": "Pure Quartz · northern snow",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Check the high snowy plateau and its separated upper ledge.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1508DA02_1246286669",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1508DA02_1251113670",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1508DA02_1263959672",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1508DA02_1252634671",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1508DA02_1273774673",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_5811222FCA36ADBC01_1912522539"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring cold protection.",
+      "Method": "Keep enough stamina to get back up after checking the low western deposit. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R19",
+      "Loot": "Pure Quartz"
+    },
+    {
+      "Key": "R21",
+      "Title": "Crude Oil · volcano base survey",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Check three oil fields on the western volcanic coast.",
+      "Ids": [
+        "BP_LevelObject_OilField_C_UAID_FC349764B52D74EC01_1784323269",
+        "BP_LevelObject_OilField_C_UAID_FC349764B52D74EC01_1786292270",
+        "BP_LevelObject_OilField_C_UAID_FC349764B52D74EC01_1788231271"
+      ],
+      "Prep": "You need a spare base slot for a new site. Bring the extractor materials and plan for continuous electricity.",
+      "Method": "Walk between the three seeps along the shore. Preview the Palbox near the middle one. Allow space inland for generators and storage and test that an extractor fits over each seep.",
+      "Repeat": "Build only after checking placement. Power the extractors and return to collect their output. There is no rock to mine or respawn timer here.",
+      "Next": "R22",
+      "Loot": "Fields usable"
+    },
+    {
+      "Key": "R22",
+      "Title": "Crude Oil · Eastern base survey",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Check the compact triangle of oil fields on the eastern shore.",
+      "Ids": [
+        "BP_LevelObject_OilField_C_UAID_5811222FCA36F56702_1499408841",
+        "BP_LevelObject_OilField_C_UAID_5811222FCA36F56702_1544776842",
+        "BP_LevelObject_OilField_C_UAID_5811222FCA36F56702_1464757840"
+      ],
+      "Prep": "You need a spare base slot for a new site. Bring the extractor materials and plan for continuous electricity.",
+      "Method": "Stand inside the triangle to check base coverage. Preview one extractor at each patch and reserve a clear path from all three to storage.",
+      "Repeat": "Build only after checking placement. Power the extractors and return to collect their output. There is no rock to mine or respawn timer here.",
+      "Next": "R23",
+      "Loot": "Fields usable"
+    },
+    {
+      "Key": "R23",
+      "Title": "Crude Oil · desert base survey",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Check the line of oil fields on the desert’s northern edge.",
+      "Ids": [
+        "BP_LevelObject_OilField_C_UAID_FC349764B52D73EC01_1906941045",
+        "BP_LevelObject_OilField_C_UAID_FC349764B52D73EC01_1898660043",
+        "BP_LevelObject_OilField_C_UAID_FC349764B52D73EC01_1901527044"
+      ],
+      "Prep": "You need a spare base slot for a new site. Bring the extractor materials and plan for continuous electricity.",
+      "Method": "Inspect the two end patches from the middle seep. Check boundary clearance at both ends and leave room for your power supply on the flatter side.",
+      "Repeat": "Build only after checking placement. Power the extractors and return to collect their output. There is no rock to mine or respawn timer here.",
+      "Next": "R22",
+      "Loot": "Fields usable"
+    },
+    {
+      "Key": "R24",
+      "Title": "Berries · starter trail",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Stock up on Red Berries on the starter hill.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1757754712",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1757767716",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1757757713",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1757761714",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1757764715",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1757790722",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52D17AB01_1757785721"
+      ],
+      "Prep": "Leave an inventory slot for food. A walking route is enough once you reach the patch.",
+      "Method": "Walk the patch once. Pick the ripe bushes at each number and gather the bushes between them too. Set aside seeds if you plan to start a plantation.",
+      "Repeat": "Move on if a patch is bare. Store the food at base and check for new growth on a later pass.",
+      "Next": "Q-red_berries",
+      "Loot": "Red Berries"
+    },
+    {
+      "Key": "R25",
+      "Title": "Mushrooms · church woods",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Gather Mushrooms in the woods north of Desolate Church.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1586970291",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1586968290",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1586972292",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1586927288",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1586982297",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1586986299",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1586980296"
+      ],
+      "Prep": "Leave an inventory slot for food. A walking route is enough once you reach the patch.",
+      "Method": "Walk the lower wooded ground, check around tree trunks and pick the mushrooms near each marker. Check the uphill edge before leaving.",
+      "Repeat": "Move on if a patch is bare. Store the food at base and check for new growth on a later pass.",
+      "Next": "Q-mushrooms",
+      "Loot": "Mushrooms"
+    },
+    {
+      "Key": "R26",
+      "Title": "Eggs · Windswept Hills",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Exploration",
+      "Tip": "Collect wild eggs on the Windswept Hills trail.",
+      "Ids": [
+        "bp_palmapobjectspawner_palegg_grass_grade_01_C_UAID_A036BC073962928701_1685816131",
+        "bp_palmapobjectspawner_palegg_grass_grade_01_C_UAID_A036BC073962928701_1096943125",
+        "bp_palmapobjectspawner_palegg_grass_grade_01_C_UAID_A036BC073962928701_1650696130",
+        "bp_palmapobjectspawner_palegg_grass_grade_01_C_UAID_A036BC073962BCAA01_1233407225",
+        "bp_palmapobjectspawner_palegg_grass_grade_01_C_UAID_A036BC073962928701_1524006128",
+        "bp_palmapobjectspawner_palegg_grass_grade_01_C_UAID_A036BC073962D58701_1981833896"
+      ],
+      "Prep": "Make room for eggs and check your incubator space.",
+      "Method": "Follow the low shore for the lower nests and check the raised hill for the inland one. Pick up the whole egg at each occupied nest. Check the type and size before deciding which ones to incubate.",
+      "Repeat": "Drop the eggs at base and revisit once the nests refill. Edible Eggs come from Chikipi instead.",
+      "Next": "R27",
+      "Loot": "Wild eggs"
+    },
+    {
+      "Key": "R27",
+      "Title": "Eggs · Feybreak",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Exploration",
+      "Tip": "Search Feybreak’s southern plateau for wild eggs.",
+      "Ids": [
+        "bp_palmapobjectspawner_palegg_tenraku_grade_01_C_UAID_A036BC073962582B02_1087732120",
+        "bp_palmapobjectspawner_palegg_tenraku_grade_01_C_UAID_A036BC073962582B02_1286106128",
+        "bp_palmapobjectspawner_palegg_tenraku_grade_01_C_UAID_A036BC073962582B02_1185218125",
+        "bp_palmapobjectspawner_palegg_tenraku_grade_01_C_UAID_A036BC073962592B02_1114281330",
+        "bp_palmapobjectspawner_palegg_tenraku_grade_01_C_UAID_A036BC073962582B02_1253770127",
+        "bp_palmapobjectspawner_palegg_tenraku_grade_01_C_UAID_A036BC073962572B02_1961678941"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Make room for eggs and check your incubator space.",
+      "Method": "Check both the shelf tops and the lower band of cliffs. Use the height change at each number before descending. Pick up the whole egg at each occupied nest. Check the type and size before deciding which ones to incubate.",
+      "Repeat": "Drop the eggs at base and revisit once the nests refill. Edible Eggs come from Chikipi instead.",
+      "Next": "W3.1",
+      "Loot": "Wild eggs"
+    },
+    {
+      "Key": "R28",
+      "Title": "Lifmunk Effigies · starter circuit",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Exploration",
+      "Tip": "Collect Lifmunk Effigies around the starter hills.",
+      "Ids": [
+        "BP_RelicObject_C_UAID_FC349764B52D465001_1472489990",
+        "BP_RelicObject_C_UAID_FC349764B52D455001_1977218785",
+        "BP_RelicObject_C_UAID_A036BC073962738301_1290554358",
+        "BP_LevelObject_Relic_C_UAID_5811222FCA360EBB01_2075543833",
+        "BP_RelicObject_C_UAID_A036BC073962178301_2039487118",
+        "BP_RelicObject_C_UAID_A036BC073962748301_1823276580"
+      ],
+      "Prep": "Bring a way to climb and check which upgrade you want.",
+      "Method": "Follow the coast for the lower pickups. Climb to the high marker near 250, −523 separately. Collect the glowing statue and mark it collected for this player. Use your finds at a Statue of Power.",
+      "Repeat": "This is a one-time checklist. Revisit only missing markers. Uncheck an entry if you marked it by mistake.",
+      "Next": "W4.1",
+      "Loot": "Effigies"
+    },
+    {
+      "Key": "R29",
+      "Title": "Skill Fruit · central islands",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Exploration",
+      "Tip": "Check four Skill Fruit trees across the central islands.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_SkillFruits_Grass_C_UAID_5811222FCA3695BE01_1273265043",
+        "BP_PalMapObjectSpawner_SkillFruits_Grass_C_UAID_5811222FCA3695BE01_1643508046",
+        "BP_PalMapObjectSpawner_SkillFruits_Grass_C_UAID_5811222FCA3697BE01_1210385407",
+        "BP_PalMapObjectSpawner_SkillFruits_Grass_C_UAID_5811222FCA3695BE01_1713232047"
+      ],
+      "Prep": "Keep a few slots free for different fruits.",
+      "Method": "Allow for a long crossing between the western high tree and the lower eastern ones. Use fast travel between distant trees. Inspect each tree from both sides and pick the hanging fruit. Check which skills you actually found.",
+      "Repeat": "Return after the branches refill. For more copies, check the Skillfruit Orchard at base.",
+      "Next": "W2.1",
+      "Loot": "Skill Fruit"
+    },
+    {
+      "Key": "R30",
+      "Title": "Dungeon doors · starter islands",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Exploration",
+      "Tip": "Find an open dungeon near the starter islands.",
+      "Ids": [
+        "BP_DungeonPortalMarker_Grass1_C_UAID_50EBF656371DD6B901_1435418933",
+        "BP_DungeonPortalMarker_Grass1_C_UAID_50EBF656371DDFAD01_1451221260",
+        "BP_DungeonPortalMarkerV2_C_UAID_50EBF656371DDEAD01_2070109083",
+        "BP_DungeonPortalMarkerV2_C_UAID_50EBF656371DDEAD01_1817508082",
+        "BP_DungeonPortalMarkerV2_C_UAID_50EBF656371D03A601_1717886992"
+      ],
+      "Prep": "Bring a combat team and leave time to clear the dungeon.",
+      "Method": "Check the coastal openings first when approaching from the south. The central doors sit slightly higher. Inspect the cave mouth. If closed, move on. If open, check the level and remaining time and enter if you are ready.",
+      "Repeat": "Stop when you find a suitable dungeon. The route estimate ends at the door. Check the entrance again later for a new opening.",
+      "Next": "R32",
+      "Loot": "Open doors"
+    },
+    {
+      "Key": "R31",
+      "Title": "Dungeon doors · Feybreak",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Exploration",
+      "Tip": "Find an active Feybreak dungeon without searching every cliff.",
+      "Ids": [
+        "BP_DungeonPortalMarker_Viking_C_C_UAID_50EBF656371DE1DC02_1405402191",
+        "BP_DungeonPortalMarker_Viking_C_UAID_50EBF656371DE0DC02_1743336012",
+        "BP_DungeonPortalMarker_Viking_C_UAID_50EBF656371DE4DC02_1500663666",
+        "BP_DungeonPortalMarker_Viking_C_C_UAID_50EBF656371DE1DC02_1204571190",
+        "BP_DungeonPortalMarker_Viking_C_UAID_50EBF656371DE0DC02_2000848013",
+        "BP_DungeonPortalMarker_Viking_C_UAID_50EBF656371DEC2A02_1141309286"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Bring a combat team and leave time to clear the dungeon.",
+      "Method": "Check the high plateau doors and the lower shelf entrances. Use the height hints to choose which side of the ridge to approach. Inspect the cave mouth. If closed, move on. If open, check the level and remaining time and enter if you are ready.",
+      "Repeat": "Stop when you find a suitable dungeon. The route estimate ends at the door. Check the entrance again later for a new opening.",
+      "Next": "R27",
+      "Loot": "Open doors"
+    },
+    {
+      "Key": "R32",
+      "Title": "Chest checks · starter trail",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Exploration",
+      "Tip": "Search the starter trail for accessible chests.",
+      "Ids": [
+        "BP_PalMapObjectSpawnerTreasureBox_C_UAID_FC349764B52D127901_1263954592",
+        "BP_PalMapObjectSpawnerTreasureBox_C_UAID_44AF28F59FAFA65501_1583345491",
+        "BP_PalMapObjectSpawnerTreasureBox_C_UAID_44AF28F59FAF9F5501_1922009650",
+        "BP_PalMapObjectSpawner_Treasure_Grass_Grade_01_C_UAID_9C6B003DEA156BD402_1252767337",
+        "BP_PalMapObjectSpawner_Treasure_Grass_Grade_01_C_UAID_A036BC073962798801_1194240921",
+        "BP_PalMapObjectSpawnerTreasureBox_C_UAID_44AF28F59FAFA65501_1698114521"
+      ],
+      "Prep": "Bring spare keys and clear a few slots.",
+      "Method": "Follow the shore for the low pins. Check ledges by the inland markers before going down to the beach. Open each available chest and collect the contents. Move on if a lock needs a key you lack.",
+      "Repeat": "Return after the chests refill. Check the early caves in the meantime.",
+      "Next": "W1.1",
+      "Loot": "Chests opened"
+    },
+    {
+      "Key": "R33",
+      "Title": "Nightstar Sand survey · Withered Seaside",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Resources",
+      "Tip": "Look for Nightstar Sand near Withered Seaside after dark.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883660470",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883659468",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883656465",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883658467",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883654463",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883652461",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883651460",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B22E02_1883618458"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Go after dark so the glints stand out.",
+      "Method": "Sweep the short beach from the northern group to the southern curve, or reverse it. Check the sand on both sides of the path. Pick up bright glints by hand. These are search areas and a marker may be empty.",
+      "Repeat": "After sweeping the beach or desert, move to the next patch. Return another night if needed.",
+      "Next": "R34",
+      "Loot": "Nightstar Sand"
+    },
+    {
+      "Key": "R34",
+      "Title": "Nightstar Sand survey · northern shore",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Resources",
+      "Tip": "Follow the north Feybreak beach for Nightstar Sand.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126691789",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126701798",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126705803",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126696793",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126660788",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126696792",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126700797",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1126704802"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Go after dark so the glints stand out.",
+      "Method": "Stay on the shore and trace the curve around the western tip. Check low ground before going up the rocks. Pick up bright glints by hand. These are search areas and a marker may be empty.",
+      "Repeat": "After sweeping the beach or desert, move to the next patch. Return another night if needed.",
+      "Next": "R33",
+      "Loot": "Nightstar Sand"
+    },
+    {
+      "Key": "R35",
+      "Title": "Nightstar Sand survey · Loess Plains",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Resources",
+      "Tip": "Search the Loess Plains shore for Nightstar Sand.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363656895",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363654892",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363650888",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363653891",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363655894",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363648885",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363644882",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36B32E02_1363650887"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Go after dark so the glints stand out.",
+      "Method": "Follow the shallow bend of the sand toward the outlying western marker. Check the wide center of the bend as you pass. Pick up bright glints by hand. These are search areas and a marker may be empty.",
+      "Repeat": "After sweeping the beach or desert, move to the next patch. Return another night if needed.",
+      "Next": "R34",
+      "Loot": "Nightstar Sand"
+    },
+    {
+      "Key": "R36",
+      "Title": "Nightstar Sand survey · desert",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Look for Nightstar Sand near Duneshelter without a trip to Feybreak.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36782802_1563821863",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36782802_1563814860",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36782802_1563773859",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36782802_1563819862",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36782802_1563824865",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36782802_1563823864",
+        "BP_PalMapObjectSpawner_NightStone_C_UAID_5811222FCA36782802_1563817861"
+      ],
+      "Prep": "Bring desert protection. Go after dark so the glints stand out.",
+      "Method": "Stay on the sandy shelf near town. Search the center of the patch before walking the northern edge. Avoid dropping down the cliffs. Pick up bright glints by hand. These are search areas and a marker may be empty.",
+      "Repeat": "After sweeping the beach or desert, move to the next patch. Return another night if needed.",
+      "Next": "R33",
+      "Loot": "Nightstar Sand"
+    },
+    {
+      "Key": "A1",
+      "Title": "Glistening search · Laboratory ridge",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Relics",
+      "Tip": "Check the three western aura zones by the laboratories.",
+      "Ids": [
+        "guide-A1-3",
+        "guide-A1-1",
+        "guide-A1-2"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Be ready for a level 80 fight.",
+      "Method": "Search each marked circle for a level 80 Pal with a blue aura. The species varies. Catch or defeat it and check the drops for a Glistening Ancient Relic. If you see only ordinary Pals, move on. Cover the ridgeline and the slope under it. You can also watch for Mimog along the northern stretch.",
+      "Repeat": "Pass through the other circles before returning. No reliable spawn interval is known. A circle can be empty and a fight can yield no relic.",
+      "Next": "A2",
+      "Loot": "Glistening relics"
+    },
+    {
+      "Key": "A2",
+      "Title": "Glistening search · Shoal and city",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Relics",
+      "Tip": "Search for auras from the shoal to the city ruins.",
+      "Ids": [
+        "guide-A2-2",
+        "guide-A2-6",
+        "guide-A2-4",
+        "guide-A2-3",
+        "guide-A2-5",
+        "guide-A2-1"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Be ready for a level 80 fight.",
+      "Method": "Search each marked circle for a level 80 Pal with a blue aura. The species varies. Catch or defeat it and check the drops for a Glistening Ancient Relic. If you see only ordinary Pals, move on. Check the shore and then look up toward the terraces. Search shared ground only once.",
+      "Repeat": "Pass through the other circles before returning. No reliable spawn interval is known. A circle can be empty and a fight can yield no relic.",
+      "Next": "A3",
+      "Loot": "Glistening relics"
+    },
+    {
+      "Key": "A3",
+      "Title": "Glistening search · Central roots",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Relics",
+      "Tip": "Cover the central root network for a longer relic hunt.",
+      "Ids": [
+        "guide-A3-7",
+        "guide-A3-5",
+        "guide-A3-1",
+        "guide-A3-8",
+        "guide-A3-2",
+        "guide-A3-3",
+        "guide-A3-4",
+        "guide-A3-6"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Be ready for a level 80 fight.",
+      "Method": "Search each marked circle for a level 80 Pal with a blue aura. The species varies. Catch or defeat it and check the drops for a Glistening Ancient Relic. If you see only ordinary Pals, move on. Look on top of each root and under the crossing before moving to the next area.",
+      "Repeat": "Pass through the other circles before returning. No reliable spawn interval is known. A circle can be empty and a fight can yield no relic.",
+      "Next": "A4",
+      "Loot": "Glistening relics"
+    },
+    {
+      "Key": "A4",
+      "Title": "Glistening search · Eastern grove",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Relics",
+      "Tip": "Try a compact four-circle hunt in the eastern grove.",
+      "Ids": [
+        "guide-A4-1",
+        "guide-A4-3",
+        "guide-A4-2",
+        "guide-A4-4"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Be ready for a level 80 fight.",
+      "Method": "Search each marked circle for a level 80 Pal with a blue aura. The species varies. Catch or defeat it and check the drops for a Glistening Ancient Relic. If you see only ordinary Pals, move on. Sweep the shared edges between the trees before checking the outer side of each circle.",
+      "Repeat": "Pass through the other circles before returning. No reliable spawn interval is known. A circle can be empty and a fight can yield no relic.",
+      "Next": "A1",
+      "Loot": "Glistening relics"
+    },
+    {
+      "Key": "W1.1",
+      "Title": "Chest checks · World Tree 1 · Whimsical Wisteria Grove",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Loot the wisteria grove’s chest spots at several heights.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB8C502_1288152490",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E53C702_2097635917",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E54C702_1297187153",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EABAB02_1281646691",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB8C502_1770892830",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EABAB02_2134226472",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB8C502_1742020765",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB5C502_2078726396"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring spare keys and clear a few slots.",
+      "Method": "Check the outer terraces, then look above the two close western pins. The lower chest can be hidden under the higher path. Open each available chest and collect the contents. Move on if a lock needs a key you lack.",
+      "Repeat": "Return after the chests refill. A Glistening Ancient Relic is only one possible reward.",
+      "Next": "W1.2",
+      "Loot": "Chests opened"
+    },
+    {
+      "Key": "W1.2",
+      "Title": "Chest checks · World Tree 2 · Remnant Riverside",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Search the river basin and its high rim for chests.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB9C502_2079793345",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E54E302_1147095772",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB8C502_1619367564",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB8C502_1707261643",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB5C502_1768881269",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB5C502_1478820185",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E56E302_1279387698",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E56E302_1082940605"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring spare keys and clear a few slots.",
+      "Method": "The river floor and upper rim are about 305 m apart vertically. Check the two low riverside points together if possible. Open each available chest and collect the contents. Move on if a lock needs a key you lack.",
+      "Repeat": "Return after the chests refill. A Glistening Ancient Relic is only one possible reward.",
+      "Next": "W1.3",
+      "Loot": "Chests opened"
+    },
+    {
+      "Key": "W1.3",
+      "Title": "Chest checks · World Tree 3 · Sealed Sanctum",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Check western laboratory and sanctum chests on a single trip.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EACAB02_1440538837",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EACAB02_1556440896",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E55E302_2021971290",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E54E302_2068094866",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E55E302_1659196121",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E75C502_1440042728",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E75C502_1305286429",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB6C502_1543618019"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring spare keys and clear a few slots.",
+      "Method": "Look under the northern ridge as well as above it. The eastern pair sits high above the laboratory approach. Open each available chest and collect the contents. Move on if a lock needs a key you lack.",
+      "Repeat": "Return after the chests refill. A Glistening Ancient Relic is only one possible reward.",
+      "Next": "W1.4",
+      "Loot": "Chests opened"
+    },
+    {
+      "Key": "W1.4",
+      "Title": "Chest checks · World Tree 4 · Gilded City Ruins",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Check the city walls and outlying southern chest spots.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB6C502_1878446270",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB6C502_1633464154",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB6C502_1980072375",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB6C502_1425948816",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E21C502_2106591229",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB8C502_1882864913",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB8C502_2015213042"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring spare keys and clear a few slots.",
+      "Method": "Follow the upper row around the ruins. Look below the wall for the two lower southern spots. Watch for Mimog along the way. Open each available chest and collect the contents. Move on if a lock needs a key you lack.",
+      "Repeat": "Return after the chests refill. A Glistening Ancient Relic is only one possible reward.",
+      "Next": "W1.5",
+      "Loot": "Chests opened"
+    },
+    {
+      "Key": "W1.5",
+      "Title": "Chest checks · World Tree 5 · Sealed Sanctum",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Sweep the compact sanctum chest group and a distant southern chest.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EACAB02_1626095932",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EACAB02_1936205975",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB7C502_1471184847",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E21C502_2033581156",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB7C502_1086769701",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB7C502_1352932833",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EACAB02_1738788943"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring spare keys and clear a few slots.",
+      "Method": "Search the central terraces. The isolated southern check adds a long crossing, so lower the stop limit for a shorter trip. Open each available chest and collect the contents. Move on if a lock needs a key you lack.",
+      "Repeat": "Return after the chests refill. A Glistening Ancient Relic is only one possible reward.",
+      "Next": "R32",
+      "Loot": "Chests opened"
+    },
+    {
+      "Key": "W2.1",
+      "Title": "Skill Fruit · World Tree 1 · Alluvion Lakefront",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Pick Skill Fruit on the eastern and central World Tree islands.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB5C502_1538497266",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB4C502_1952948683",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4E55E302_1219839114",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB8C502_1940036040",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB8C502_1675713641",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB8C502_1399965559"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Keep a few slots free for different fruits.",
+      "Method": "Search the low basin and the elevated tree west of the river. Check branches from the far side if foliage blocks your view. Inspect each tree from both sides and pick the hanging fruit. Check which skills you actually found.",
+      "Repeat": "Return after the branches refill. For more copies, check the Skillfruit Orchard at base.",
+      "Next": "W2.2",
+      "Loot": "Skill Fruit"
+    },
+    {
+      "Key": "W2.2",
+      "Title": "Skill Fruit · World Tree 2 · Boreal Summit",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Harvest the western trees near the summit and sanctum.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB7C502_2135947184",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB7C502_1279069832",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4E54E302_1495633854",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4E55E302_2098039428",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB9C502_2125040408",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4E76C502_1076678069"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Keep a few slots free for different fruits.",
+      "Method": "Work the high summit pair and the lower western trees. Two near the sanctum overlook the same stretch at different heights. Inspect each tree from both sides and pick the hanging fruit. Check which skills you actually found.",
+      "Repeat": "Return after the branches refill. For more copies, check the Skillfruit Orchard at base.",
+      "Next": "R29",
+      "Loot": "Skill Fruit"
+    },
+    {
+      "Key": "W3.1",
+      "Title": "Egg hunt · World Tree 1 · Remnant Riverside",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Search the eastern grove and riverside for hatchable eggs.",
+      "Ids": [
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB8C502_1472447561",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB8C502_1780529910",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1270745776",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB5C502_1786740339",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E56E302_1171087697",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB5C502_1611235267",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1214999774",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1156436738"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Make room for eggs and check your incubator space.",
+      "Method": "Check the banks at the low markers and the tops of the eastern ledges at the high ones. Pick up the whole egg at each occupied nest. Check the type and size before deciding which ones to incubate.",
+      "Repeat": "Drop the eggs at base and revisit once the nests refill. Edible Eggs come from Chikipi instead.",
+      "Next": "W3.2",
+      "Loot": "Wild eggs"
+    },
+    {
+      "Key": "W3.2",
+      "Title": "Egg hunt · World Tree 2 · Lacrymal Shoal",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Check egg nests around Lacrymal Shoal.",
+      "Ids": [
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1871955973",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB6C502_1897820374",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1646589941",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB9C502_1558209306",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB7C502_1373899843",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1919713974",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB6C502_1745657250",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB8C502_2094883127"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Make room for eggs and check your incubator space.",
+      "Method": "Watch the elevation near the two pairs north of the shoal. There are low points and higher ones almost directly above them. Pick up the whole egg at each occupied nest. Check the type and size before deciding which ones to incubate.",
+      "Repeat": "Drop the eggs at base and revisit once the nests refill. Edible Eggs come from Chikipi instead.",
+      "Next": "W3.3",
+      "Loot": "Wild eggs"
+    },
+    {
+      "Key": "W3.3",
+      "Title": "Egg hunt · World Tree 3 · Gilded City Ruins",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Follow the central ridges for eggs around Gilded City Ruins.",
+      "Ids": [
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB6C502_1999609490",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E22C502_1632806471",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E54E302_1655037855",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E55E302_1130853113",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB4C502_2038626684",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB8C502_1658160640",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB8C502_2061267125"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Make room for eggs and check your incubator space.",
+      "Method": "Look above the central ruins before dropping to the separate riverside and southern nests. Pick up the whole egg at each occupied nest. Check the type and size before deciding which ones to incubate.",
+      "Repeat": "Drop the eggs at base and revisit once the nests refill. Edible Eggs come from Chikipi instead.",
+      "Next": "W3.4",
+      "Loot": "Wild eggs"
+    },
+    {
+      "Key": "W3.4",
+      "Title": "Egg hunt · World Tree 4 · Forbidden Laboratory",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Check wild egg locations around the western laboratory.",
+      "Ids": [
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1321598801",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1375954835",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E75C502_1843871863",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E55E302_1898903289",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E76C502_1151797088",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4E75C502_1435936727",
+        "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EB6C502_1579731153"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Make room for eggs and check your incubator space.",
+      "Method": "Two northern pins span about 380 m in height. Check the lower path first if the route takes you below the laboratory. Pick up the whole egg at each occupied nest. Check the type and size before deciding which ones to incubate.",
+      "Repeat": "Drop the eggs at base and revisit once the nests refill. Edible Eggs come from Chikipi instead.",
+      "Next": "R26",
+      "Loot": "Wild eggs"
+    },
+    {
+      "Key": "W4.1",
+      "Title": "Lifmunk and other Effigies · World Tree 1 · Lacrymal Shoal",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Collect the shoal’s Cattiva and Lifmunk Effigies.",
+      "Ids": [
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396294C102_1220304489",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_1282015949",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396294C102_1648329538",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396294C102_2027171567",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_1366958950",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_1435049951",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396293C102_1280147247",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_1150976948"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a way to climb and check which upgrade you want.",
+      "Method": "Sweep the low edges first when arriving from the water. Check high ledges before leaving each cove. Collect the glowing statue and mark it collected for this player. Use your finds at a Statue of Power.",
+      "Repeat": "This is a one-time checklist. Revisit only missing markers. Uncheck an entry if you marked it by mistake.",
+      "Next": "W4.2",
+      "Loot": "Effigies"
+    },
+    {
+      "Key": "W4.2",
+      "Title": "Lifmunk and other Effigies · World Tree 2 · Whimsical Wisteria Grove",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Search the wisteria grove for uncollected effigies.",
+      "Ids": [
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739628CC102_1570783337",
+        "BP_LevelObject_Relic_C_UAID_A036BC0739627BC202_1570686402",
+        "BP_LevelObject_Relic_C_UAID_A036BC0739627CC202_1903392746",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739628DC102_1277148848",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396283C202_1408658374",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739628DC102_2004114905",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_2103595955",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396274C202_2110551952"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a way to climb and check which upgrade you want.",
+      "Method": "Check between the trees and on top of the roots. Review the effigy type on each number if you only need one upgrade. Collect the glowing statue and mark it collected for this player. Use your finds at a Statue of Power.",
+      "Repeat": "This is a one-time checklist. Revisit only missing markers. Uncheck an entry if you marked it by mistake.",
+      "Next": "W4.3",
+      "Loot": "Effigies"
+    },
+    {
+      "Key": "W4.3",
+      "Title": "Lifmunk and other Effigies · World Tree 3 · Corroded Hollow",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Collect effigies around Corroded Hollow.",
+      "Ids": [
+        "BP_LevelObject_Relic_C_UAID_A036BC07396285C202_1435652385",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396274C202_1132091308",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396274C202_1374324466",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396285C202_1390863384",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396275C202_1216951381",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396275C202_1460500636",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396274C202_1883748697",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739627AC202_2018950225"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a way to climb and check which upgrade you want.",
+      "Method": "Work around the rim and look down into the hollow when a number is below your level. Collect the glowing statue and mark it collected for this player. Use your finds at a Statue of Power.",
+      "Repeat": "This is a one-time checklist. Revisit only missing markers. Uncheck an entry if you marked it by mistake.",
+      "Next": "W4.4",
+      "Loot": "Effigies"
+    },
+    {
+      "Key": "W4.4",
+      "Title": "Lifmunk and other Effigies · World Tree 4 · Spore Cloister",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Follow the southern chain near Spore Cloister for effigies.",
+      "Ids": [
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739628FC102_1533937106",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739628EC102_2100249362",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396292C102_1729452713",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396273C202_1415057049",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396277C202_1299293146",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396283C202_1980098770",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396278C202_1410294575",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396283C202_2029542771"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a way to climb and check which upgrade you want.",
+      "Method": "Check the shore and ledges around the cloister. The higher points near the ruins need a separate climb. Collect the glowing statue and mark it collected for this player. Use your finds at a Statue of Power.",
+      "Repeat": "This is a one-time checklist. Revisit only missing markers. Uncheck an entry if you marked it by mistake.",
+      "Next": "W4.5",
+      "Loot": "Effigies"
+    },
+    {
+      "Key": "W4.5",
+      "Title": "Lifmunk and other Effigies · World Tree 5 · Abandoned Laboratory",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Collect three kinds of effigy near the Abandoned Laboratory.",
+      "Ids": [
+        "BP_LevelObject_Relic_GuardianDog_C_UAID_A036BC07396287C202_1973509766",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739629BC102_2046396485",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_1990510954",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739629BC102_1814079456",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739629AC102_1610991134",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396273C202_1692173078",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396272C202_1879184817",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396273C202_1959629105"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a way to climb and check which upgrade you want.",
+      "Method": "Look for Yakumo as well as Lifmunk and Cattiva. Check both the laboratory floor and the upper ridge. Collect the glowing statue and mark it collected for this player. Use your finds at a Statue of Power.",
+      "Repeat": "This is a one-time checklist. Revisit only missing markers. Uncheck an entry if you marked it by mistake.",
+      "Next": "W4.6",
+      "Loot": "Effigies"
+    },
+    {
+      "Key": "W4.6",
+      "Title": "Lifmunk and other Effigies · World Tree 6 · Sealed Sanctum",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Search the western sanctum for remaining effigies.",
+      "Ids": [
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739629BC102_1196033396",
+        "BP_LevelObject_Relic_GuardianDog_C_UAID_A036BC0739628BC202_2123885656",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_1898611953",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739629AC102_2088435191",
+        "BP_LevelObject_Relic_C_UAID_A036BC07396284C202_1824349952",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC0739629BC102_1445874425",
+        "BP_LevelObject_Relic_PinkCat_C_UAID_A036BC07396273C202_1223495020"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Bring a way to climb and check which upgrade you want.",
+      "Method": "Check the sanctum terraces and the isolated northern marker. Use the names beside the numbers to target Yakumo first if needed. Collect the glowing statue and mark it collected for this player. Use your finds at a Statue of Power.",
+      "Repeat": "This is a one-time checklist. Revisit only missing markers. Uncheck an entry if you marked it by mistake.",
+      "Next": "R28",
+      "Loot": "Effigies"
+    },
+    {
+      "Key": "W5",
+      "Title": "Glistening relic checks · five World Tree alphas",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "World Tree",
+      "Tip": "Fight five named World Tree Alphas with a chance of a Glistening Ancient Relic.",
+      "Ids": [
+        "alpha_4531",
+        "alpha_2939",
+        "alpha_2588",
+        "alpha_6742",
+        "alpha_2723"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels. Prepare for level 78–79 Alpha fights.",
+      "Method": "Follow the boss markers to Renjishi, Moldron Cryst, Celesdir Noct, Aegidron and Mycora in the order shown. Check the boss icon and height, defeat or catch the Alpha, then collect the drops. These are fixed bosses. The roaming aura search is separate.",
+      "Repeat": "If a boss is down, continue to the next available one. Use the boss cooldown shown in the game before returning.",
+      "Next": "A1",
+      "Loot": "Glistening relics"
+    },
+    {
+      "Key": "S2",
+      "Title": "Paloxite · Corroded Hollow and Remnant Riverside",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Rare minerals",
+      "Tip": "Mine the central Paloxite groups near the hollow and river.",
+      "Ids": [
+        "guide-S2-v101-1",
+        "guide-S2-v101-2",
+        "guide-S2-v101-3",
+        "guide-S2-v101-4"
+      ],
+      "Prep": "Bring a Plasma Multicutter. Use World Tree Holy Water before approaching or keep Homeostasis active so the deposit stays visible.",
+      "Method": "Approach the crystal groups with protection active. Check the ledges near the river, mine every visible Paloxite deposit and gather the fragments before moving on.",
+      "Repeat": "Unload, then check another group. Come back once deposits are visible again. Check your protection before assuming the area is empty.",
+      "Next": "S3",
+      "Loot": "Paloxite"
+    },
+    {
+      "Key": "S3",
+      "Title": "Paloxite · Lacrymal Shoal",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Rare minerals",
+      "Tip": "Gather Paloxite along the southern shore of the World Tree.",
+      "Ids": [
+        "guide-S3-v101-1",
+        "guide-S3-v101-2",
+        "guide-S3-v101-3",
+        "guide-S3-v101-4"
+      ],
+      "Prep": "Bring a Plasma Multicutter. Use World Tree Holy Water before approaching or keep Homeostasis active so the deposit stays visible.",
+      "Method": "Follow the shore between the markers and check the base of each rise with protection active. Cut the visible deposits and carry the fragments back to base.",
+      "Repeat": "Unload, then check another group. Come back once deposits are visible again. Check your protection before assuming the area is empty.",
+      "Next": "S2",
+      "Loot": "Paloxite"
+    },
+    {
+      "Key": "S4",
+      "Title": "Hexolite Quartz · Southern Feybreak",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Rare minerals",
+      "Tip": "Survey three southern Feybreak groups for Hexolite Quartz.",
+      "Ids": [
+        "guide-S4-v101-1",
+        "guide-S4-v101-2",
+        "guide-S4-v101-3"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Bring mining gear and leave room for quartz.",
+      "Method": "Search the ground around each marker for tall, multicolored crystals. Mine the whole group and collect the drops. Check the slope beside the marker before leaving.",
+      "Repeat": "Unload, then check another group. Come back once deposits are visible again. The marker counts a search area, even if it contains several rocks.",
+      "Next": "S5",
+      "Loot": "Hexolite Quartz"
+    },
+    {
+      "Key": "S5",
+      "Title": "Chromite · Wildlands and Oculus caves",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Rare minerals",
+      "Tip": "Reveal hidden Chromite inside two Feybreak caves.",
+      "Ids": [
+        "guide-S5-v101-1",
+        "guide-S5-v101-2"
+      ],
+      "Prep": "Disable nearby anti-air sites before flying or use a ground mount. Bring a Metal Detector or a Smokie equipped to detect ore.",
+      "Method": "Go inside at each pin. Sweep the floors and side rooms with your detector or Smokie until a deposit appears. Mine it and check the rest of that chamber. Exit through the same door before heading to the other cave.",
+      "Repeat": "Unload, then check another group. Come back once deposits are visible again. The marker counts a search area, even if it contains several rocks.",
+      "Next": "S4",
+      "Loot": "Chromite"
+    },
+    {
+      "Key": "L1",
+      "Title": "Treasure maps · Sakurajima outposts",
+      "Stage": "Late",
+      "Area": "Sakurajima",
+      "Category": "Treasure maps",
+      "Tip": "Look for treasure maps in the large camp chests on Sakurajima.",
+      "Ids": [
+        "guide-L1-2",
+        "guide-L1-1"
+      ],
+      "Prep": "Approach the two outposts with a combat party. Camp locations come from player reports.",
+      "Method": "Scout the perimeter, deal with the guards and look inside for the large reward chest. Check your inventory for a map and its grade. Use the map to reveal a separate dig site, then pin that location for later.",
+      "Repeat": "Switch camps if a chest is empty. Return when the chest refills. Neither a map nor its rarity is guaranteed.",
+      "Next": "L2",
+      "Loot": "Treasure maps"
+    },
+    {
+      "Key": "L2",
+      "Title": "Treasure maps · Feybreak outposts",
+      "Stage": "Late",
+      "Area": "Feybreak",
+      "Category": "Treasure maps",
+      "Tip": "Look for treasure maps in the large camp chests on Feybreak.",
+      "Ids": [
+        "guide-L2-2",
+        "guide-L2-3",
+        "guide-L2-1"
+      ],
+      "Prep": "Prepare for anti-air defenses and a long crossing. Camp locations come from player reports.",
+      "Method": "Scout the perimeter, deal with the guards and look inside for the large reward chest. Check your inventory for a map and its grade. Use the map to reveal a separate dig site, then pin that location for later.",
+      "Repeat": "Switch camps if a chest is empty. Return when the chest refills. Neither a map nor its rarity is guaranteed.",
+      "Next": "L1",
+      "Loot": "Treasure maps"
+    },
+    {
+      "Key": "G2",
+      "Title": "Ore + coal · eastern shelf",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Mining sites",
+      "Tip": "Find out whether the two eastern shelf deposits can share a base.",
+      "Ids": [
+        "BP_BoxPlacementTool_Copper2_C_UAID_5811222FCA36BB8A01_1713200295",
+        "BP_BoxPlacementTool_Coal_C_UAID_5811222FCA360D9001_2100618268"
+      ],
+      "Prep": "You need a spare base slot for a new site. Bring a pickaxe if you also want to harvest the site.",
+      "Method": "Check the vertical gap between the ore and coal. Stand where the Palbox would go and test a walking path from each level to storage before committing a base slot.",
+      "Repeat": "For a base survey, finish after checking coverage. For a manual harvest, unload and revisit once the deposits return.",
+      "Next": "G1",
+      "Loot": "Deposits found"
+    },
+    {
+      "Key": "G3",
+      "Title": "Sulfur · tower approach",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Mining sites",
+      "Tip": "Check the sulfur cluster near the Eternal Pyre tower.",
+      "Ids": [
+        "BP_BoxPlacementTool_Sulfur_C_UAID_5811222FCA36358C01_1484957964"
+      ],
+      "Prep": "You need a spare base slot for a new site. Bring heat protection at the volcano.",
+      "Method": "Approach the tower on the high ground. Walk around the marked center and mine the yellow deposits you find. Count the rocks you can reach without crossing lava.",
+      "Repeat": "For a base survey, finish after checking coverage. For a manual harvest, unload and revisit once the deposits return.",
+      "Next": "R15",
+      "Loot": "Deposits found"
+    },
+    {
+      "Key": "G5",
+      "Title": "Quartz · Astral garden",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Mining sites",
+      "Tip": "Inspect the quartz garden for a snowfield mining base.",
+      "Ids": [
+        "BP_BoxPlacementTool_Quartz_C_UAID_5811222FCA36539001_1663078673"
+      ],
+      "Prep": "You need a spare base slot for a new site. Dress for the cold.",
+      "Method": "Walk around the marker on the upper terrace. Check how many white crystal deposits fit on the same level and whether a transporter can reach a central chest.",
+      "Repeat": "For a base survey, finish after checking coverage. For a manual harvest, unload and revisit once the deposits return.",
+      "Next": "R19",
+      "Loot": "Deposits found"
+    },
+    {
+      "Key": "X2",
+      "Title": "First ingots · Ore and Paldium",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Mixed supplies",
+      "Tip": "Bring home ore and Paldium on one Desolate Church trip.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819617178",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819610177",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819645181",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1519789187",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1521459188",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1523428189",
+        "BP_PalMapObjectSpawner_PalCrystal_C_UAID_5811222FCA3661B501_1531000190",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819604176"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load.",
+      "Method": "Mine the copper-colored rocks for ingots. Collect the nearby blue Paldium for tools and spheres. Smelt the ore after unloading.",
+      "Repeat": "Unload between trips. Try a dedicated route for the ingredient you still lack while these spots recover.",
+      "Next": "R7",
+      "Loot": "Ore"
+    },
+    {
+      "Key": "X3",
+      "Title": "Refined ingot supply · ore and coal",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Mixed supplies",
+      "Tip": "Get the ore and coal for refined ingots in a single desert pass.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA361ABA01_1086056973",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36EC9001_1928910978",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA363FB201_1548078565",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36EC9001_1904486976",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA361ABA01_1086046969",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36EC9001_1912081977",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA3631BE01_2099382718",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA361ABA01_1086043968"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring desert protection.",
+      "Method": "Follow the basin for dark coal. Look higher up for some of the ore. Keep the two totals separate and check the ingot recipe before leaving.",
+      "Repeat": "Unload between trips. Try a dedicated route for the ingredient you still lack while these spots recover.",
+      "Next": "R12",
+      "Loot": "Coal"
+    },
+    {
+      "Key": "X4",
+      "Title": "Rifle ammo supplies · coal and sulfur",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Mixed supplies",
+      "Tip": "Stock a rifle ammo line with coal for refined ingots and sulfur for gunpowder.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36ED9001_1091400164",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36ED9001_1099167165",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36ED9001_1105823166",
+        "BP_PalMapObjectSpawner_RockCoal_C_UAID_5811222FCA36ED9001_1112088167",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36EC9001_2130165985",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36EC9001_2133645986",
+        "BP_PalMapObjectSpawner_Sulfur_C_UAID_5811222FCA36ED9001_1076779163"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring heat protection.",
+      "Method": "Clear the yellow sulfur and black coal around the same shelf. At base, smelt coal with ore for refined ingots. Burn wood into charcoal separately and combine it with sulfur for gunpowder.",
+      "Repeat": "Unload between trips. Try a dedicated route for the ingredient you still lack while these spots recover.",
+      "Next": "R15",
+      "Loot": "Sulfur"
+    },
+    {
+      "Key": "X5",
+      "Title": "World Tree · Boreal chests and fruit",
+      "Stage": "End",
+      "Area": "World Tree",
+      "Category": "Mixed supplies",
+      "Tip": "Check fruit trees and World Tree chests around Boreal Summit.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4EB9C502_2125040408",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4EB9C502_2079793345",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E55E302_2021971290",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E54E302_2068094866",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4E54E302_1495633854",
+        "BP_PalMapObjectSpawner_SkillFruits_WorldTree_C_UAID_345A605CEA4E55E302_2098039428",
+        "BP_PalMapObjectSpawner_Treasure_WorldTree_C_UAID_345A605CEA4E56E302_1082940605"
+      ],
+      "Prep": "Unlock World Tree access first. Bring a mount with enough stamina to move between levels.",
+      "Method": "Take the fruit hanging from each marked tree and open the separate chests. Check the height of the next pin before descending. Skip any chests already opened on a dedicated sweep.",
+      "Repeat": "Trees and chests refresh independently. Check each again only when it has refilled.",
+      "Next": "W1.2",
+      "Loot": "Chests opened"
+    },
+    {
+      "Key": "T1",
+      "Title": "Merchant checks · Small Settlement",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Shopping",
+      "Tip": "Restock basic ingredients or check the Pal seller in Small Settlement.",
+      "Ids": [
+        "BP_MonoNPCSpawner_C_UAID_44AF28F59FAF9A5B01_1915158444",
+        "BP_MonoNPCSpawner_C_UAID_A8A159358BDAFE1701_1905458157"
+      ],
+      "Prep": "Bring Gold Coins. Choose this trip for shopping. A visiting merchant requires a separate base setup.",
+      "Method": "Find the Wandering Merchant for Milk and Eggs. Check the Pal Merchant separately if you also need a Pal. Buy only the difference between your recipe and storage.",
+      "Repeat": "End the trip as soon as you have what you need. Try another location if the merchant is missing. No timed loop is required.",
+      "Next": "T2",
+      "Loot": "Items bought"
+    },
+    {
+      "Key": "T2",
+      "Title": "Merchant checks · Duneshelter",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Shopping",
+      "Tip": "Check desert traders in Duneshelter during a desert trip.",
+      "Ids": [
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA3690A801_1254314271",
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA3690A801_1172472270"
+      ],
+      "Prep": "Bring Gold Coins. Choose this trip for shopping. A visiting merchant requires a separate base setup.",
+      "Method": "Enter the settlement and look for the supplies trader and desert Pal Merchant by the two markers. Check prices before spending and skip the other vendor if you are done.",
+      "Repeat": "End the trip as soon as you have what you need. Try another location if the merchant is missing. No timed loop is required.",
+      "Next": "T3",
+      "Loot": "Items bought"
+    },
+    {
+      "Key": "T3",
+      "Title": "Merchant checks · Fisherman’s Point",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Shopping",
+      "Tip": "Shop for supplies and Pals on the Mount Obsidian coast.",
+      "Ids": [
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA367DA901_1368828373",
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA367DA901_1405789374"
+      ],
+      "Prep": "Bring Gold Coins. Choose this trip for shopping. A visiting merchant requires a separate base setup.",
+      "Method": "Walk the waterfront at Fisherman’s Point. Check the Wandering Merchant’s goods and speak to the Pal Merchant for the current selection of Pals.",
+      "Repeat": "End the trip as soon as you have what you need. Try another location if the merchant is missing. No timed loop is required.",
+      "Next": "T1",
+      "Loot": "Items bought"
+    },
+    {
+      "Key": "T4",
+      "Title": "Merchant checks · Marsh Island",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Shopping",
+      "Tip": "Check the two nearby trader markers while crossing Marsh Island.",
+      "Ids": [
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA366EBA01_1424841669",
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA366EBA01_1427162670"
+      ],
+      "Prep": "Bring Gold Coins. Choose this trip for shopping. A visiting merchant requires a separate base setup.",
+      "Method": "Search the clearing once for both sellers. The two dots are a few steps apart. If nobody is there, move on to the nearby Paldium route or a settlement.",
+      "Repeat": "End the trip as soon as you have what you need. Try another location if the merchant is missing. No timed loop is required.",
+      "Next": "T1",
+      "Loot": "Items bought"
+    },
+    {
+      "Key": "T5",
+      "Title": "Merchant checks · Northwest trading post",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Shopping",
+      "Tip": "Look for two traders by the northwestern post on the way through.",
+      "Ids": [
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA366EBA01_1807885673",
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA366EBA01_1801194672"
+      ],
+      "Prep": "Bring Gold Coins. Choose this trip for shopping. A visiting merchant requires a separate base setup.",
+      "Method": "Walk around the post and check the nearby Pal and item sellers. This is a map lead. If the post is empty, use a town merchant instead of waiting.",
+      "Repeat": "End the trip as soon as you have what you need. Try another location if the merchant is missing. No timed loop is required.",
+      "Next": "T2",
+      "Loot": "Items bought"
+    },
+    {
+      "Key": "T6",
+      "Title": "Merchant checks · Southern trading post",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Shopping",
+      "Tip": "Check the southern trading post on the way along the coast.",
+      "Ids": [
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA366DBA01_1290350486",
+        "BP_MonoNPCSpawner_C_UAID_5811222FCA366DBA01_2010634489"
+      ],
+      "Prep": "Bring Gold Coins. Choose this trip for shopping. A visiting merchant requires a separate base setup.",
+      "Method": "Look for the Wandering Merchant near the first clearing and the Pal seller farther south. Search once around each point. If empty, continue to a town.",
+      "Repeat": "End the trip as soon as you have what you need. Try another location if the merchant is missing. No timed loop is required.",
+      "Next": "T1",
+      "Loot": "Items bought"
+    },
+    {
+      "Key": "T7",
+      "Title": "Spend Dog Coins · nearest Medal Merchant",
+      "Stage": "Mid",
+      "Area": "Palpagos",
+      "Category": "Shopping",
+      "Tip": "Spend Dog Coins at the nearest accessible church.",
+      "Ids": [
+        "BP_MonoNPCSpawner_MedalTrader_C_UAID_FC349764B52D1AED01_2065888420",
+        "BP_MonoNPCSpawner_MedalTrader_C_UAID_FC349764B52D1AED01_1994089418",
+        "BP_MonoNPCSpawner_MedalTrader_C_UAID_FC349764B52D1BED01_1281755597",
+        "BP_MonoNPCSpawner_MedalTrader_C_UAID_FC349764B52D1AED01_2046120419"
+      ],
+      "Prep": "Bring Dog Coins from wild Mimog.",
+      "Method": "Search inside and behind the ruins. Talk to the Medal Merchant and check prices before buying. One shop is enough. Raise the stop limit only if you want backup locations.",
+      "Repeat": "End the trip as soon as you have what you need. Try another location if the merchant is missing. No timed loop is required.",
+      "Next": "M3",
+      "Loot": "Items bought"
+    },
+    {
+      "Key": "V4",
+      "Title": "Legendary merchants · Marsh church woods",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Visitors",
+      "Tip": "Test a visiting merchant setup in the Marsh Island woods.",
+      "Ids": [
+        "guide-V4-1"
+      ],
+      "Prep": "Use a spare base slot. Check that the placement preview is valid and the approach is clear before building.",
+      "Method": "Preview a Palbox near 398, −315 and face the woods. Wait inside the base with a clear line of sight. Mark where the visitor first appears. The exact approach has not been verified. Check the visitor’s role when they arrive.",
+      "Repeat": "Stay for another visit or compare sites using equal observation times. Count ordinary arrivals and empty trials too. A legendary visitor and the time to arrival are both unpredictable.",
+      "Next": "V1",
+      "Loot": "Useful visitors"
+    },
+    {
+      "Key": "Q-ore",
+      "Title": "Ore · West of Desolate Church",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Follow the western branch from Desolate Church toward 32, −402.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819617178",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36EC9001_1265877959",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36EC9001_1250360957",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA36EC9001_1260591958",
+        "BP_PalMapObjectSpawner_RockCopper_C_UAID_5811222FCA367CB501_1819563170"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. A pickaxe works for a short trip.",
+      "Method": "Three rocks are near the bottom and two are on higher ground. Work the lower group together. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R7",
+      "Loot": "Ore"
+    },
+    {
+      "Key": "Q-pure_quartz",
+      "Title": "Pure Quartz · Quick five · Unthawable Lake",
+      "Stage": "Late",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Check the five deposits nearest Unthawable Lake.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_1986547182",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA150ADA02_1942422752",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_2033096185",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA1506DA02_2037753186",
+        "BP_PalMapObjectSpawner_RockQuartz_C_UAID_9C6B003DEA150DDA02_1806499055"
+      ],
+      "Prep": "Take a mining tool or a mining Pal and leave room for a heavy load. Bring cold protection.",
+      "Method": "Look along the shore and up the bank for the higher pair. The longer lake route shares three of these rocks. Mine each numbered deposit, pick up what falls and move on if a spot is bare.",
+      "Repeat": "Unload at base. Check the first deposit again after about 30 minutes on default settings. This is a reminder estimate. Adjust it for your world’s gatherable respawn interval.",
+      "Next": "R19",
+      "Loot": "Pure Quartz"
+    },
+    {
+      "Key": "Q-red_berries",
+      "Title": "Red Berries · Isle of Silence church garden",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Refill food while visiting Isle of Silence Church Ruins.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52DC8B501_1080918206",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52DC8B501_1080933212",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52DC8B501_1080910203",
+        "BP_PalMapObjectSpawner_RedBerry_C_UAID_FC349764B52DC8B501_1089077281"
+      ],
+      "Prep": "Leave an inventory slot for food. A walking route is enough once you reach the patch.",
+      "Method": "Circle the garden and pick all ripe berries. Two bushes share the same displayed position, so look beside the first before heading to the next number.",
+      "Repeat": "Move on if a patch is bare. Store the food at base and check for new growth on a later pass.",
+      "Next": "R24",
+      "Loot": "Mushrooms"
+    },
+    {
+      "Key": "Q-mushrooms",
+      "Title": "Mushrooms · Quick five · Desolate Church",
+      "Stage": "Early",
+      "Area": "Palpagos",
+      "Category": "Resources",
+      "Tip": "Pick Mushrooms on the short path behind Desolate Church.",
+      "Ids": [
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1526515261",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1526477260",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1526518262",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1526520263",
+        "BP_PalMapObjectSpawner_Mushroom_C_UAID_FC349764B52D18AB01_1526522264"
+      ],
+      "Prep": "Leave an inventory slot for food. A walking route is enough once you reach the patch.",
+      "Method": "Walk the strip beside the ore clearing. Check the grass at each number and pick nearby mushrooms before moving a few steps farther.",
+      "Repeat": "Move on if a patch is bare. Store the food at base and check for new growth on a later pass.",
+      "Next": "R25",
+      "Loot": "Mushrooms"
+    }
+  ],
+  "Redirect": {
+    "V2": "V1",
+    "V3": "V1",
+    "V5": "",
+    "V6": "",
+    "F3": "",
+    "Q-sulfur": "R17",
+    "Q-coal": "R14",
+    "H1": "H3",
+    "H15": "H9"
+  }
+}

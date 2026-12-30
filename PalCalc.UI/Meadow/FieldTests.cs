@@ -17,15 +17,77 @@ using static Meadow.UI;
 namespace Meadow;
 internal partial class Planner {
 
+    void TestReader10(){
+        void Visible(string caption){
+            host.UpdateLayout();
+            if(!WikiControls(views[Wiki]).OfType<TextBlock>().Any(t=>t.Text==caption))
+                throw new Exception("Encyclopedia control missing: "+caption);
+        }
+        Go(Wiki,"");Visible("What are you looking for?");
+        foreach(var category in Topics10.All)Visible(category.Name);
+        Read10(atlas.Species[HatchGuide.Golden]);Visible(HatchGuide.Egg);Visible("Choose one same-species pair");
+        foreach(var mission in HatchGuide.Missions){ReadQuest(mission.Id);Visible(mission.Name);Visible("1    "+mission.Steps[0].Title);}
+        Read10(atlas.Goods["Poppy"]);Visible(atlas.Goods["Poppy"].Name);
+        Read10(atlas.Goods["Cake"]);Visible("Plan crafting");
+        if(live==null)Visible("Materials   ·   Storage unknown");
+        var sample=WikiPages.FromSource("Reader regression test","[[Beautiful Flower]]\n== Costs ==\n{|\n! Test ingredient !! Quantity\n|-\n| [[Flour]] || 15\n|}","11");
+        articles.Add(sample);
+        try{
+            Read10(sample);Visible(sample.Name);
+            var costs=WikiControls(views[Wiki]).OfType<Expander>().Single(x=>x.Header as string=="Costs");
+            costs.IsExpanded=true;Visible("Test ingredient");
+            var sort=WikiControls(costs).OfType<Button>().First(b=>b.Content is TextBlock t&&t.Text=="Quantity");
+            sort.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Visible("Quantity   ↑");
+        }finally{
+            articles.Remove(sample);Shelf.Tabs.Remove(CardKey(sample));Shelf.Recent.Remove(CardKey(sample));
+            ResetIndex10();Go(Wiki,"");
+        }
+        Entry.Log("Encyclopedia home, recipe, article and sorting passed");
+    }
+
     internal async Task TestOffline(){
         await readyBook;
         if(atlas==null||save!=null)throw new Exception("Offline catalog unavailable "+infoMessage);
-        foreach(int tab in Enumerable.Range(Discover,18)){SelectPage(tab);host.UpdateLayout();}
+        foreach(int tab in Enumerable.Range(Discover,views.Length-Discover)){SelectPage(tab);host.UpdateLayout();}
         Go(Discover,"Wistella");Open(atlas.Species["ChickenPal_Gold"]);Open(atlas.Goods["DogCoin"]);
-        UseSource("Glistening hunt");UseSource("Bounty Targets");
-        if(routeStart?.World!="palpagos")throw new Exception("Route region did not reset");
+        UseSource("Farming runs");host.UpdateLayout();
+        foreach(var id in new[]{"V1","M1","B8","H3","Q-paldium","R7","A4"}){
+            chooseRun(id,false);host.UpdateLayout();
+            if(prefsBook.Run!=id||prefsBook.Preset!=Guided)throw new Exception("Unable to open guided run "+id);
+            if(!WikiControls(views[Routes]).OfType<TextBlock>().Any(t=>t.Text=="How to run it"))
+                throw new Exception("Missing introductory guide for "+id);
+        }
+        var aura=atlas.Routes.Stops(RunCatalog.Get("A4"));
+        itinerary=RunSearch.Plan(new([atlas.Routes.Statues.First(p=>p.World=="worldtree")],aura,aura.Length,10,35,8,8,1,false,0,[],null,new(),Repeat:true),default);
+        paint[Routes]();host.UpdateLayout();
+        if(itinerary.Guide?.Steps.Length!=aura.Length+1||itinerary.Guide.Steps.Any(s=>s.Hover.Contains("Anubis")))
+            throw new Exception("Glistening directions or return missing");
+        ToggleStep(itinerary,0);
+        ViewRoute();host.UpdateLayout();
+        if(canvas.Guide?.Next!=1||canvas.Guide!=itinerary.Guide)throw new Exception("Map lost the route checklist");
+        UseSource("Glistening hunt");
+        if(prefsBook.Region!="worldtree"||routeGoal.Text!="21")throw new Exception("Glistening hunt region or shared area count");
+        UseSource("Bounty Targets");
+        if(prefsBook.Region!="palpagos"||routeStart!=null&&routeStart.World!="palpagos")throw new Exception("Route region did not reset");
         SetOrder("Cake");host.UpdateLayout();
-        if(scanning!=null||storeData!=null||tabs.Children.Count!=18)throw new Exception("Disconnected tool started a scan");
+        if(scanning!=null||storeData!=null||views.Count(x=>x!=null)!=21||tabControls[Craft].Button==null)throw new Exception("Disconnected tool started a scan");
+        // Render each real WPF panel without a world or a fake running job.
+        // This catches missing theme roles, invalid geometry and bad templates.
+        var example=portraits.Values.First();
+        var shots=new HashSet<string>();
+        foreach(var style in Enum.GetValues<LoaderStyle>()){
+            var panel=new LoaderPanel(new(){Style=style,Motion=LoaderMotion.Off},null,portraits,example);
+            var size=new Size(460,548);
+            panel.Measure(size);panel.Arrange(new Rect(size));panel.UpdateLayout();
+            var bitmap=new System.Windows.Media.Imaging.RenderTargetBitmap(460,548,96,96,System.Windows.Media.PixelFormats.Pbgra32);
+            bitmap.Render(panel);
+            byte[] data=new byte[460*548*4];
+            bitmap.CopyPixels(data,460*4,0);
+            if(!data.Any(x=>x!=0)||!shots.Add(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(data))))
+                throw new Exception("Empty or duplicate loader "+style);
+        }
+        Entry.Log("Six loader previews rendered");
+        TestReader10();
         Entry.Log("Offline pages passed");
     }
 
@@ -153,7 +215,20 @@ internal partial class Planner {
         Open(atlas.Goods["Flour"]);shot("items");SetOrder("Cake");shot("order");
         SelectPage(DataTab);shot("data");
         foreach(var i in Enumerable.Range(4,18)){SelectPage(i);host.UpdateLayout();if(i>=BoxTab)shot("page"+i);}
-        check(views.All(v=>v!=null)&&tabs.Children.Count==22,"All 22 pages rendered");
+        SelectPage(HomeTab);shot("home");
+        SelectPage(SpacesTab);shot("workspaces");
+        var prior99=journal.Comparison.ToList();journal.Comparison.Clear();
+        foreach(var id99 in new[]{"MimicDog","MoonChild","ChickenPal_Gold","Sekhmet"})AddComparison(new(id99),false);
+        SelectPage(CompareTab);shot("comparison");
+        foreach(int view in new[]{1,2,3,0}){compareView=view;Repaint();host.UpdateLayout();}
+        check(views.Length==25&&views.All(v=>v!=null)&&journal.Comparison.Count==4,"All tools, four comparison panels and workspace pages rendered");
+        journal.Comparison=prior99;SaveJournal();
+        Go(Discover,"Mimog");SelectPage(HomeTab);History99(false);
+        check(activeTab==Discover&&searches[Discover].Text=="Mimog","Back restores the search term");
+        History99(true);check(activeTab==HomeTab,"Forward returns to Home");
+        SelectPage(WorkerTab);
+        check(groupButtons.Children.Count==6&&tabControls[ProductionTab].Button!=null&&tabControls[Craft].Button!=null,"Grouped navigation shows related tools");
+        TestReader10();
         VerifyNavigation(check,shot);
         TestV6(check,shot);
         TestStrategy(check,shot);

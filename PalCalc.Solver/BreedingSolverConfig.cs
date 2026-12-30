@@ -9,10 +9,11 @@ public sealed class SolverStateController(CancellationToken cancellationToken = 
     internal SearchStyle Style {get;init;}=SearchStyle.Reference;
     internal ComputeMode Compute {get;init;}=ComputeMode.Cpu;
     internal bool TestSoftware {get;init;}
+    internal SearchPreview Preview {get;init;}
     internal int ActiveBudget;
     internal long Rejected,GpuPairs;
     internal string Backend="CPU";
-    internal void ResetMetrics(){Rejected=GpuPairs=0;Backend="CPU";ActiveBudget=0;}
+    internal void ResetMetrics(){Preview?.Reset();Rejected=GpuPairs=0;Backend="CPU";ActiveBudget=0;}
     private volatile bool isPaused;
     public ThreadPriority WorkerPriority { get; init; } = ThreadPriority.BelowNormal;
 

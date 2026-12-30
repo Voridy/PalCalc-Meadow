@@ -47,7 +47,7 @@ internal partial class Planner {
         card.Add(Form("Personal timing",pick));
         var bar=card.Add(new WrapPanel());
         bar.Add(Small("Set here",()=>Set(false)));
-        if(point.Kind=="Habitats"&&point.Pal!="")bar.Add(Small("All local habitats of this Pal",()=>Set(true)));
+        if(point.Kind=="Habitats"&&point.Pal!="")bar.Add(Small("All known habitats for this Pal",()=>Set(true)));
         if(point.Kind!="Chest")return;
         if(point.Tables.Length!=0){
             var choices9=atlas.Items.Where(x=>x.Chests.Intersect(point.Tables).Any()).OrderBy(x=>x.Name).ToArray();
@@ -62,9 +62,9 @@ internal partial class Planner {
                 }
             }
             MoreLoot();
-            card.Add(ExpandArea("Regional possibilities   ·   "+choices9.Length,wrap));
+            card.Add(ExpandArea("What you might find here   ·   "+choices9.Length,wrap));
         }
-        card.Add(Note("Record loot here to find this chest from an item page. Rolls can change."));
+        card.Add(Note("Log what you found to see this chest on the item’s page. The loot can change on your next visit."));
         foreach(var id in prefsBook.Found.GetValueOrDefault(point.Id)??[]){
             card.Add(Small("Remove  ·  "+atlas.Title(id),()=>{
                 var items=prefsBook.Found[point.Id];items.Remove(id);if(items.Count==0)prefsBook.Found.Remove(point.Id);

@@ -13,7 +13,7 @@ namespace Meadow;
 
 internal partial class Planner {
     static string Sex(PalGender gender)=>gender==PalGender.MALE?"♂":gender==PalGender.FEMALE?"♀":"–";
-    static string SexColor(PalGender gender)=>gender==PalGender.MALE?Blue:gender==PalGender.FEMALE?"#FFA3BD":Dim;
+    static string SexColor(PalGender gender)=>gender==PalGender.MALE?Blue:gender==PalGender.FEMALE?"Rose":Dim;
     TextBox Search(DockPanel pane,string hint,Action<string> action){
         var box=Field(hint,action,out var frame);pane.Place(frame.Sp(0,0,0,13),Dock.Top);
         box.Text=query;box.CaretIndex=box.Text.Length;
@@ -30,7 +30,7 @@ internal partial class Planner {
     void Picker(bool skills){
         var pane=Section(skills?"Choose passives":"Choose a target",skills?
             Btn(new[]{"For target","Ready","All skills"}[sourceFilter]+"   ▾",()=>{sourceFilter=(sourceFilter+1)%3;Refresh();},Card,Line,12,35)
-                .Tip("Cycle between compatible passives, available sources and the full reference. Hover over a row for acquisition steps."):
+                .Tip("Switch between compatible passives, ones you can get and the full list. Hover over a passive to see how to get it."):
             null,out var number);
         var wrap=new System.Windows.Controls.Primitives.UniformGrid{Columns=skills?1:2,VerticalAlignment=VerticalAlignment.Top};
         var scroll=Scroll(wrap);
@@ -61,26 +61,26 @@ internal partial class Planner {
                     d.Place(I(selected?"\uE73E":"\uE710",14,selected?Mint:Dim).Sp(7),Dock.Right);
                     d.Add(Col(T(skill.Name.Value,13.5,col,true),T(info.Short,11.5,Hue(info)).Sp(0,3)));
                     Action toggle=()=>Toggle(skill);
-                    var b=Btn(d,toggle,selected?"#183D3A":Side,selected?Mint:Line,9,48);
-                    b.IsEnabled=selected||(chosen.Count<4&&can);b.HorizontalContentAlignment=HorizontalAlignment.Stretch;
-                    b.Tip(info.Tip+(can||!info.Legal?"":"\n\nThis search has no confirmed source. Review inventory, pairing and surgery settings."));ToolTipService.SetShowOnDisabled(b,true);
+                    var b=Btn(d,toggle,selected?"Selected":Side,selected?Mint:Line,9,48);
+                    b.IsEnabled=selected||chosen.Count<4;b.HorizontalContentAlignment=HorizontalAlignment.Stretch;
+                    b.Tip(info.Tip+(can||!info.Legal?"":"\n\nMeadow couldn’t find a way to get this passive with your current settings. Check your supplies, breeding pairs and surgery options."));ToolTipService.SetShowOnDisabled(b,true);
                     wrap.Add(b.Sp(0,0,5,5));if(b.IsEnabled)first??=toggle;
                 }
             }else{
-                foreach(var p in PalViewModel.All.Where(x=>Fold(x.Label.Value).Contains(q)).OrderByDescending(x=>Fold(x.Name.Value).StartsWith(q)).ThenBy(x=>x.ModelObject.Id)){
+                foreach(var p in PalViewModel.All.Where(x=>Fold(x.Label.Value).Contains(q)||x.ModelObject.InternalName==HatchGuide.Golden&&(Fold("Golden Chikipi").Contains(q)||Fold("Golden Chikpi").Contains(q))).OrderByDescending(x=>Fold(x.Name.Value).StartsWith(q)).ThenBy(x=>x.ModelObject.Id)){
                     var selected=p.Equals(spec.TargetPal);var qty=index.GetValueOrDefault(p.ModelObject);
                     var tile=new DockPanel();
                     var name=T(p.Name.Value,11.5,selected?Mint:Ink,true);
                     tile.Place(Img(p.Icon,40).Sp(0,0,5),Dock.Left);tile.Add(name);
                     Action pick=()=>Pick(p);first??=pick;
-                    var b=Btn(tile,pick,selected?"#1D362D":Card,selected?Mint:Card,3,45);
+                    var b=Btn(tile,pick,selected?"Selected":Card,selected?Mint:Card,3,45);
                     b.HorizontalContentAlignment=HorizontalAlignment.Stretch;
                     wrap.Add(b.Sp(0,0,5,5)).Tip(p.Label.Value+"   ·   "+qty+" owned");
                 }
             }
             number.Text=wrap.Children.Count.ToString()+(skills?"":" / "+PalViewModel.All.Count);
             if(wrap.Children.Count==0)wrap.Columns=1;
-            if(first==null && wrap.Children.Count==0)wrap.Add(T(skills && counts.Count==0?"Select a player or switch to All skills.":"No matches. Try another search.",14,Dim,false,true).Sp(0,15));
+            if(first==null && wrap.Children.Count==0)wrap.Add(T(skills && counts.Count==0?"Choose a player or switch to All skills.":"No matches. Try another search.",14,Dim,false,true).Sp(0,15));
         }
         var edit=Search(pane,skills?"Search passives or effects":"Search target Pal",q=>{query=q;scroll.ScrollToTop();Render();});
         edit.KeyDown+=(s,e)=>{if(e.Key==Key.Enter && Keyboard.Modifiers==ModifierKeys.None){first?.Invoke();e.Handled=true;}};
@@ -120,7 +120,7 @@ internal partial class Planner {
                     Button more=null;more=Btn("Show more Pals",()=>{rows.Children.Remove(more);Next();});rows.Add(more);
                 }
             }
-            Next();if(filtered.Count==0)rows.Add(T("No Pals match the current search and player filters.",14,Dim,false,true).Sp(0,12));
+            Next();if(filtered.Count==0)rows.Add(T("No Pals match your search. Try a different player or clear the filters.",14,Dim,false,true).Sp(0,12));
         }
         Search(pane,"Name, passive, nickname or sex",q=>{query=q;Fill();});pane.Add(scroll);Fill();
     }

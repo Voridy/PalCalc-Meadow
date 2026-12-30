@@ -13,12 +13,15 @@ using System.Windows.Automation;
 
 namespace Meadow;
 internal static partial class UI {
-    public const string Bg="#1A232D", Side="#10181F", Card="#192731", Line="#283942", Ink="#F2F7FB", Dim="#97ADBF", Mint="#47F887", Gold="#FFCF78", Blue="#92BBFF", Lilac="#C4ADFF";
-    static readonly Dictionary<string, SolidColorBrush> colors=new();
-    public static SolidColorBrush B(string s){
-        if (!colors.TryGetValue(s,out var b)){ b=new SolidColorBrush((Color)ColorConverter.ConvertFromString(s));b.Freeze();colors[s]=b; } return b;
+    public const string Bg="Bg", Side="Side", Card="Card", Line="Line", Ink="Ink", Dim="Dim", Mint="Mint",
+        Gold="Gold", Blue="Blue", Lilac="Lilac", OnFill="OnFill";
+    public static SolidColorBrush B(string s)=>s=="Transparent"?Brushes.Transparent:Appearance.Brush(s);
+    public static LinearGradientBrush Grad(string a,string b,double angle=45){
+        var gradient=new LinearGradientBrush(B(a).Color,B(b).Color,angle);
+        void Link(int i,string key)=>BindingOperations.SetBinding(gradient.GradientStops[i],GradientStop.ColorProperty,
+            new Binding("Color"){Source=B(key),Mode=BindingMode.OneWay});
+        Link(0,a);Link(1,b);return gradient;
     }
-    public static LinearGradientBrush Grad(string a,string b,double angle=45)=>new(B(a).Color,B(b).Color,angle);
     public static T Get<T>(object o,string key)=>o==null?default:(T)o.GetType().GetProperty(key).GetValue(o);
     public static void Set(object o,string key,object val)=>o.GetType().GetProperty(key).SetValue(o,val);
     public static void Do(object o,string name,object arg=null){var c=Get<ICommand>(o,name);if(c!=null && c.CanExecute(arg))c.Execute(arg);}
@@ -44,15 +47,15 @@ internal static partial class UI {
      <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="False"/></Border>
      <Border CornerRadius="9" x:Name="Glaze" IsHitTestVisible="False"/></Grid>
      <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Glaze" Property="Background" Value="#12FFFFFF"/><Setter TargetName="Frame" Property="BorderBrush" Value="#47F887"/></Trigger>
-      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Glaze" Property="BorderBrush" Value="#92BBFF"/><Setter TargetName="Glaze" Property="BorderThickness" Value="2"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Glaze" Property="Background" Value="#12FFFFFF"/><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Meadow.Mint}"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Glaze" Property="BorderBrush" Value="{DynamicResource Meadow.Blue}"/><Setter TargetName="Glaze" Property="BorderThickness" Value="2"/></Trigger>
       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Glaze" Property="Background" Value="#26000000"/></Trigger>
       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
      </ControlTemplate.Triggers>
     </ControlTemplate>
     """);
     public static Button Btn(object content,Action click=null,string bg=Card,string edge=Line,int pad=13,int height=37){
-        var btn=new Button{Template=template,Foreground=B(bg==Mint?Bg:Ink),Content=content is string s ? T(s,13.5,bg==Mint?Bg:Ink,true):content,Background=B(bg),BorderThickness=new Thickness(1),BorderBrush=B(edge??bg),Padding=new Thickness(pad,0,pad,0),VerticalContentAlignment=VerticalAlignment.Center,HorizontalContentAlignment=HorizontalAlignment.Center,Cursor=Cursors.Hand,FocusVisualStyle=null};
+        var btn=new Button{Template=template,Foreground=B(bg==Mint?OnFill:Ink),Content=content is string s ? T(s,13.5,bg==Mint?OnFill:Ink,true):content,Background=B(bg==Mint?"Fill":bg),BorderThickness=new Thickness(1),BorderBrush=B(edge??bg),Padding=new Thickness(pad,0,pad,0),VerticalContentAlignment=VerticalAlignment.Center,HorizontalContentAlignment=HorizontalAlignment.Center,Cursor=Cursors.Hand,FocusVisualStyle=null};
         if(height>0)btn.Height=height;
         if(click!=null)btn.Click+=(s,e)=>click();
         if(content is string a) AutomationProperties.SetName(btn,a);
@@ -73,7 +76,7 @@ internal static partial class UI {
         return edit;
     }
     public static FrameworkElement Badge(PalCalc.UI.ViewModel.Mapped.PassiveSkillViewModel sk,int size){try{return Img(sk.RankIcon,size);}catch(KeyNotFoundException){return I("\uE735",size,Rank(sk.Rank));}}
-    public static string Rank(int rank)=>rank>=4?Mint:rank==3?Gold:rank<0?"#FF959D":rank==2?Blue:Ink;
+    public static string Rank(int rank)=>rank>=4?"Positive":rank==3?Gold:rank<0?"Danger":rank==2?Blue:Ink;
     public static FrameworkElement Logo(){
         var c=new Canvas{Width=34,Height=34};
         c.Add(new Path{Data=Geometry.Parse("M 8 10 L 8 15 Q8 18 12 18 L22 18 Q26 18 26 14 L26 10 M17 18 L17 24"),Stroke=B(Mint),StrokeThickness=2.6});

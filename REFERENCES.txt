@@ -1,4 +1,4 @@
-MEADOW 9.6    /    Sources and adaptations
+MEADOW 10.2    /    Sources and adaptations
 
 CREDITS.txt lists the people and projects behind this build. LICENSE.txt
 and Notices/Libraries/INDEX.txt identify the original terms. This file
@@ -100,3 +100,80 @@ https://palworld.wiki.gg/wiki/Alpha_Pal
 https://palworld.wiki.gg/wiki/Pal_Stats
 
 Table comparisons are independent of observed in-game results. Alpha health and extended station behavior remain estimates.
+
+9.7 farming guide    /    29 December 2026
+
+Routes are original combinations of Meadow's existing fieldbook and factual
+location checks. Save mappings use the bundled Pal Atlas point IDs and ftId
+fields. Reported hunting corridors and merchant locations are scouting
+leads. Exact spawns and game timing are unverified. The Boreal Summit
+corridor was supplied as a field observation in the project discussion.
+
+Travel labels, merchant stock and job sites
+  https://palmap.app/fast-travel
+  https://palmap.app/merchants
+  https://palmap.app/guide
+  https://gamereen.com/palworld/visitor?locale=en
+
+Community observations of visitors and approach paths
+  https://www.reddit.com/r/Palworld/comments/1val33t/is_there_a_way_to_get_all_legendary_merchants_fast/
+  https://www.reddit.com/r/Palworld/comments/1wmyg8a
+  https://www.reddit.com/r/Palworld/comments/1wtrvfg/for_anyone_wanting_to_catch_legendary_merchants/
+  https://gl-ali.gamehub.wiki/html/2026-7/1793143.html
+  https://eitoblog.com/palworld5200/
+  https://www.reddit.com/r/Palworld/comments/1vg4g7i
+
+Mimog, salvage and World Tree
+  https://pharos.gg/games/palworld/guides/best-dog-coin-farm-in-palworld-10-11500-in-33-minu/
+  https://palworld.wiki.gg/wiki/Dog_Coin
+  https://palworld.wiki.gg/wiki/To_the_World_Tree
+  https://pindrop.gg/palworld/guides/palworld-glistening-ancient-relic-farm
+  https://palmap.app/chest-loot
+
+Bounties and access
+  https://allthings.how/palworld-1-0-every-bounty-location-and-level/
+  https://paldb.cc/en/Successful_Bounty_Token
+  https://palworld.wiki.gg/wiki/Bounty_Targets
+  https://palworld.wiki.gg/wiki/Withered_Seaside
+  https://palforge.gg/guides/feybreak-bounty-token-farm/
+  https://palworld.wiki.gg/wiki/Feybreak
+
+Flowers and farming
+  https://palworld.wiki.gg/wiki/Beautiful_Flower
+  https://www.vietrpg.com/en/guides/palworld/resources/beautiful-flower
+  https://primagames.com/tips/where-to-find-beautiful-flowers-in-palworld
+  https://palmap.app/pals/petallia
+  https://palmap.app/pals/ribbuny
+  https://palmap.app/pals/bristla
+  https://ragevault.org/en/palworld/drops/beautiful-flower
+  https://palworld.wiki.gg/wiki/Honey
+  https://palworld.wiki.gg/wiki/Skillfruit_Orchard
+
+Materials and conversion
+  https://palworld.run/items/paldium-fragment
+  https://paldb.cc/Nightstar_Sand
+  https://www.palmods.gg/guides/farming/soralite
+  https://palworld.wiki.gg/wiki/Soralite
+  https://thenerdstash.com/where-to-mine-soralite-and-paloxite-in-palworld/
+  https://palworld.wiki.gg/wiki/Ores
+  https://www.vietrpg.com/en/guides/palworld/palworld-chromite-nightstar-sand-pure-quartz-ancient-cores
+  https://www.keengamer.com/articles/guides/all-rare-resource-locations-in-palworld-1-0/
+  https://palworld.wiki.gg/wiki/Crude_Oil_Extractor
+
+Treasure map opportunities and conflicting results
+  https://www.youtube.com/watch?v=zJ5FN1PkrZE
+  https://www.reddit.com/r/Palworld/comments/1ve6l04/how_to_get_legendary_treasure_maps_quickly/
+  https://palworld.wiki.gg/wiki/Treasure_Map
+
+Soralite item identifier    https://paldb.cc/Soralite
+
+Farming run review
+See Notices/Changes-10.1.txt for method references and limits. The reasons
+for retaining, merging or retiring each route are in Notices/Route-review-10.1.csv.
+
+Breeding guidance and help in 10.2
+The offline Victor walkthrough and Golden Chikipi guide draw on Palpedia,
+PalDB, Palworld Legends and Palworld-Wiki. Implant and fruit guidance
+uses the bundled tables and public community references. See
+Notices/Changes-10.2.txt for the sources, method and limitations.
+The illustrated help screens are original diagrams of Meadow controls.

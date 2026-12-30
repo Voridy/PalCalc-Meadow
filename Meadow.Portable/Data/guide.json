@@ -3,7 +3,7 @@
     "Id": "guide-15",
     "Name": "Golden Eggs and storage",
     "Group": "Ranching",
-    "Note": "Golden Chikipi is a distinct Ranch producer. Its shiny eggs have a separate item ID from the ordinary Eggs used for Cake. If you have a Chikipi with a gold model, open the finder for that form and compare the result to the ordinary entry. A gold egg icon in the hatchery is a separate breeding item.\n\nIn Items, search for Golden Egg to see stacks in physical storage and the shared Guild Chest. Record the quantity, allow the Ranch to run for a time you measure, then refresh the same save. Subtract the first count from the second and account for any sales. This gives your actual output across food breaks and transport delays.",
+    "Note": "Golden Chikipi lays Golden Eggs at the Ranch. For Cake, you need ordinary Eggs from a regular Chikipi. The gold egg icon in the hatchery refers to a different item. If you’re unsure which Chikipi you hatched, look up both forms in Pal Finder.\n\nTo measure your Ranch, search for Golden Egg in Items. Count the stacks in storage and the shared Guild Chest. Let the Ranch run for a set time, refresh the same save and subtract the starting count. Add back any eggs you sold. This gives you a rate that includes food breaks and transport time.",
     "Links": [
       "Golden Egg",
       "Golden Chikipi",
@@ -16,7 +16,7 @@
     "Id": "guide-16",
     "Name": "Base maps and floors",
     "Group": "Reference",
-    "Note": "Choose Bases in Map to find the centers for the selected players’ guilds. Pick one and choose Inspect storage. The gold point is the origin of a five-meter grid. North is up. Select an individual container to inspect its contents. The location line also gives east or west, north or south and height relative to the center.\n\nTwo chests can share the same rounded coordinates. Compare the vertical offset and slots in Items to separate floors. Move the pointer to a pin to identify it. A Guild Chest uses one shared inventory and has no unique physical position.",
+    "Note": "Open Map and choose Bases to see your guild’s bases. Pick one and choose Inspect storage. The gold marker is the center of the grid. Each square covers five meters, with north at the top. Select a container to see what’s inside and how far it is from the center in each direction.\n\nTwo chests on different floors can have the same coordinates. Check their height and slot numbers in Items to tell them apart. Hover over a pin to identify it. The Guild Chest shares one inventory across locations, so it has no single pin.",
     "Links": [
       "Storage and transport",
       "Fast travel and coordinates",
@@ -27,7 +27,7 @@
     "Id": "guide-17",
     "Name": "Crafting a large order",
     "Group": "Production",
-    "Note": "Set the result amount before choosing how to make each material. For a new order, leave Subtract finished items too off. Enable it when the amount is a target balance. The ingredient dropdown lets you stop at a purchase or substitute an alternate recipe. Cycle warnings identify recipes that would require their own output.\n\nStock belongs to the whole order. If an ingredient is needed twice, the second branch receives only what is left. Extra units from a completed batch can be used later in the same tree. The shopping list shows the remainder to bring in. If storage contains finished output that you want to keep, override its available quantity.",
+    "Note": "If you want to make 100 more items, leave “Count finished items I already own” off. Turn it on if you want 100 in total. For each ingredient, choose a recipe or stop there if you plan to buy or gather it. If a recipe ends up needing its own product, choose another way to get that ingredient.\n\nThe whole order shares one stockpile. Supplies used in one step won’t count twice, and leftovers from a batch can go toward later steps. The shopping list shows what’s still missing. To keep some supplies in reserve, enter only the amount you’re willing to spend.",
     "Links": [
       "Cake",
       "Flour",
@@ -39,7 +39,7 @@
     "Id": "guide-18",
     "Name": "Calibrating a production line",
     "Group": "Production",
-    "Note": "Use a short batch of a single recipe and begin with all its inputs in stock. Note the batch count and work cost from the item card. Divide total work by elapsed seconds to get the effective rate, then enter that in Craft. A sample taken over several minutes can include actual breaks, trips and job changes.\n\nThe displayed time combines the work of the whole order at one rate. For a line with separate stations, plan the upstream products separately and enter their measured stock before timing the final product. Two independent queues can work in parallel. Reserve extra time for any stage that must wait for another.",
+    "Note": "Pick a single recipe and stock the station with everything it needs. Time a few batches. Multiply the work per batch on the item card by the number of batches, then divide by the seconds it took. Enter that rate in Craft. Run the test for several minutes if you want to include meals, breaks and job changes.\n\nCraft estimates the whole order at one rate. If different stations make your ingredients, time them separately. Enter what they’ve made before timing the final item. Stations can work at the same time unless one needs the other’s output.",
     "Links": [
       "Crafting a large order",
       "Flour and the mill",
@@ -50,7 +50,7 @@
     "Id": "guide-19",
     "Name": "Picking a route objective",
     "Group": "Exploration",
-    "Note": "Yield per second considers both travel and the time spent at each stop. For tokens it discounts a reward larger than the amount still needed. Quickest next stop minimizes time for the next leg. Shortest flight ignores warps and compares straight-line distances. Nearby stops can change order during the final pass to shorten the trip.\n\nFor mixed resources, the target is a combined total. If you need a specific amount of each ore, compute one route per ore and start the next run where you finished. Set your expected collection per stop from an observed sample. A saved route is a snapshot of the directions at calculation time.",
+    "Note": "Choose Fastest to goal to weigh each stop’s reward against the time you’ll spend traveling and collecting it. If you only need two more tokens, a reward of five counts as two. Quickest next stop favors whichever stop you can reach soonest. Shortest flight compares straight lines without fast travel. Meadow may swap nearby stops to shorten the trip.\n\nA mixed route adds all your resources together. If you want a specific amount of each ore, plan one route per ore and start the next where you finished. Use your own average haul per stop. Saved directions stay as they were when you saved them.",
     "Links": [
       "Bounty circuits",
       "Mimog and Dog Coins",
@@ -62,7 +62,7 @@
     "Id": "guide-20",
     "Name": "Managing the offline library",
     "Group": "Reference",
-    "Note": "The included tables run locally. The Data Center can check the current pack, install a complete pack or apply a patch for its exact revision. Restart to use a new edition in every open workspace. Roll back reopens the copy made just before installation. Restore bundled returns to the initial edition.\n\nThe Wiki can also index an English MediaWiki XML export. Article text is simplified for offline reading. Pages retain a source link. Online synchronization is optional. If the API is unavailable, the existing pages and the included guides stay searchable.",
+    "Note": "Meadow’s guides and maps work offline. In Data Center, install a full pack or a patch that matches your current version. Restart Meadow to use the new data everywhere. Roll back returns to the previous copy. Restore bundled brings back the data that came with the app.\n\nFor more articles, import an English Palworld Wiki XML export or choose to sync online. Meadow simplifies the formatting and keeps a link to the original page. If the wiki is down, you can still search your saved articles and guides.",
     "Links": [
       "How to read the field guide"
     ]
@@ -71,7 +71,7 @@
     "Id": "guide-0",
     "Name": "Bounty circuits",
     "Group": "Hunting",
-    "Note": "Use Routes → Bounties. Enter the total price of the reward and tokens already in hand. An efficient circuit can skip a nearby low-yield fight if another group pays better per minute. Set the time per fight to include recovery and looting. Mark each defeat to remove that target from your next circuit until your chosen cooldown expires.\n\nThe route counts Successful Bounty Tokens from named human enemies. Alpha Pal tokens, hard bounty currency and Dog Coins have separate uses. Look for the PIDF officer near Small Settlement to exchange normal tokens. The return leg ends at the travel point, so allow for the last walk.",
+    "Note": "Open Routes and choose Bounties. Enter the price of your reward and how many tokens you already have. Include looting and recovery in your time per fight. Meadow may skip a nearby fight if another group pays better for the time. Mark each defeated target to leave it off your next run until the cooldown you set ends.\n\nThese routes count Successful Bounty Tokens from named human enemies. Alpha Pal tokens, hard bounty currency and Dog Coins are separate. Trade regular tokens with the PIDF officer near the Small Settlement. The route ends at the travel point, so allow time to walk to the officer.",
     "Links": [
       "Successful Bounty Token",
       "Small Settlement",
@@ -82,7 +82,7 @@
     "Id": "guide-1",
     "Name": "Mimog and Dog Coins",
     "Group": "Hunting",
-    "Note": "Search for Mimog on the map and select Habitats. The circles are possible spawn areas. They can overlap, and visiting a center does not guarantee a Mimog. Sweep several distinct areas on a fast mount, check chest spawns and log the areas that actually pay out.\n\nA shorter loop can be worse if the same area is still loaded. Multiplayer activity, travel speed and world settings all matter. Avoid assuming a fixed respawn timer or counting a coin drop for every encounter.",
+    "Note": "Search for Mimog on the map and choose Habitats. Sweep across each circle on a fast mount and check anything that looks like a chest. A Mimog can appear anywhere in the area, and overlapping circles can send you over the same ground twice.\n\nKeep track of the Dog Coins you actually bring back. If you return too quickly, the area may still be loaded. Try a wider loop and compare coins per minute. Other players, your speed and world settings can all affect the result.",
     "Links": [
       "Mimog",
       "Dog Coin",
@@ -93,7 +93,7 @@
     "Id": "guide-2",
     "Name": "Treasure chests",
     "Group": "Exploration",
-    "Note": "The Chest layer shows candidate locations. Pins do not reveal a rolled item, lock state or whether another player already opened the chest. Check both the terrain above you and nearby entrances when a pin seems unreachable.\n\nKeep copper, silver and gold keys for locked chests. Treasure grade and region affect the reward pool. In snowy areas, high-grade locked chests can include refined metal gear or weapon schematics. Dungeon ends and faction bases have their own reward pools. A chest-shaped object can also turn out to be a Mimog.",
+    "Note": "The Chest layer shows places to look. A pin can’t tell you what’s inside, whether you’ll need a key or whether someone else got there first. If a chest seems out of reach, look up and check for a cave entrance nearby.\n\nBring Copper, Silver and Gold Keys. Loot varies with the chest grade and region. Higher-grade locked chests in snowy areas can hold refined metal gear or weapon schematics. Dungeon ends and faction bases have their own rewards. Watch for Mimogs posing as chests.",
     "Links": [
       "Mimog",
       "Glistening Ancient Relic",
@@ -104,7 +104,7 @@
     "Id": "guide-3",
     "Name": "World Tree relics",
     "Group": "Exploration",
-    "Note": "Switch the map to World Tree before planning a circuit. Try the chest layer for potential relic sites or use a species page to locate its habitats. Spawn records marked WorldTreeAura are useful leads for an aura hunt. They describe encounter zones, without a guarantee of finding a particular rarity.\n\nTreat a chest run and a combat run as separate experiments. Record actual relics collected and include travel, fights and return time before comparing the two. Expedition rewards can supplement the run while you are away.",
+    "Note": "Switch the map to World Tree. Choose the Chest layer to look for relics, or open a Pal’s page to find its habitats. For aura hunts, try the zones marked WorldTreeAura. The rarity you’ll find can vary.\n\nTo compare chest runs with combat, time one of each. Include flights, fights and the return trip, then compare relics per minute. You can also send out an expedition before you leave.",
     "Links": [
       "Glistening Ancient Relic",
       "Aegidron",
@@ -115,7 +115,7 @@
     "Id": "guide-4",
     "Name": "Flour and the mill",
     "Group": "Production",
-    "Note": "The mill uses Watering to turn three Wheat into one Flour. Work backward from a cake order before assigning extra farmers. For 100 ordinary Cakes starting from nothing you need 500 Flour, which costs 1,500 Wheat. Existing Flour reduces the mill order before Wheat is deducted.\n\nIf Wheat accumulates, check the mill queue, assigned watering Pal, access to food and transport of finished goods. If the mill sits empty, check the planting, watering and harvest stages instead. A short burst of flour production measures the mill, not your sustained farming rate.",
+    "Note": "For 100 regular Cakes from scratch, you’ll need 500 Flour. A Pal with Watering turns three Wheat into one Flour at the Mill, so that’s 1,500 Wheat. Subtract any Flour you have before working out how much Wheat to grow.\n\nIf Wheat piles up, check the Mill queue, the Pal assigned to Watering, the path to food and who carries the Flour away. If the Mill sits empty, check planting, watering and harvesting. Time a full crop cycle to see how much Flour you can keep making.",
     "Links": [
       "Wheat",
       "Flour",
@@ -128,7 +128,7 @@
     "Id": "guide-5",
     "Name": "Breeding supplies",
     "Group": "Production",
-    "Note": "Start with the exact cake type. Search Cake to compare ingredients, then choose Craft to expand the quantities for the entire order. Regular Cake uses flour, berries, milk, eggs and honey. An alternate cake can have a different facility and a different bottleneck.\n\nKeep a reserve for the breeding farms that are already running. In the calculator, enter only the stock you are willing to spend. If a resource is farmed directly, mark it as a raw purchase in the production tree instead of following a recycling recipe.",
+    "Note": "Search for Cake and pick the recipe you actually use. Open it in Craft to see how much you need for the whole order. Regular Cake takes Flour, berries, Milk, Eggs and Honey. Other cakes may need a different station or run short on different ingredients.\n\nSet aside enough for any Breeding Farms already running. Enter only what you’re willing to use for this order. If you gather something directly, stop at that ingredient in the recipe list so Meadow won’t try to make it by recycling other items.",
     "Links": [
       "Cake",
       "Special Cake",
@@ -141,7 +141,7 @@
     "Id": "guide-6",
     "Name": "Medicine and sanitation",
     "Group": "Base work",
-    "Note": "Separate medicine production from clinic coverage. A batch of medicine has a work requirement. A staffed clinic supplies sanitation while the worker stays on duty. Check the building tier before spending extra handbooks. Medicine Production 10 satisfies the maximum sanitation requirement at an Ancient Clinic.\n\nWistella works through the night naturally. If a helper like Mycora would only raise a worker who is already capped, review the other workers before using another base slot. Keep the medicine rack stocked for treatments and check that workers can reach food and recovery areas.",
+    "Note": "Making medicine takes work. Keeping a clinic clean depends on having a Pal on duty. Check the clinic’s tier before spending a handbook. Medicine Production 10 already meets the highest sanitation requirement at an Ancient Clinic.\n\nWistella can work through the night. If a worker is already at the limit, see who else would benefit from Mycora before you use another base slot. Stock the medicine rack and make sure your Pals can reach food and resting spots.",
     "Links": [
       "Wistella",
       "Mycora",
@@ -152,7 +152,7 @@
     "Id": "guide-7",
     "Name": "Night shift and SAN",
     "Group": "Base work",
-    "Note": "Open a Pal profile and check Nocturnal first. For a natural night worker, another stay-awake effect is redundant. Remaining slots can address work speed, appetite or SAN. Food rating and food capacity are different measurements. Neither alone tells you how many minutes the Pal spends away from a station.\n\nCompare two workers on the same assignment, with identical food, work mode and base layout. Track output across a complete day and night. Frequent trips to food can be a pathing problem, while a drop in SAN can indicate excessive work intensity or insufficient recovery.",
+    "Note": "Check whether your Pal naturally works at night before giving it Nocturnal. If it already stays awake, save that slot for work speed, hunger or SAN. A Pal’s appetite and stomach capacity both matter when you’re working out how often it leaves the station.\n\nCompare two Pals on the same job over a full day and night. Keep the food, work mode and base layout the same. If a Pal spends too long getting food, check its path to the feed box. If SAN keeps falling, ease the workload or improve access to rest.",
     "Links": [
       "Insomnia",
       "Wistella",
@@ -164,7 +164,7 @@
     "Id": "guide-8",
     "Name": "Storage and transport",
     "Group": "Base work",
-    "Note": "Scan a world in Items. The selection follows the players chosen in Meadow. Base containers can be shared by an entire guild. A guild inventory contributes once even if multiple players belong to it. Look for the slot number and the map pin, then compare height if two floors overlap.\n\nFor a busy base, test short delivery paths first. Compare carried quantity per trip and time spent walking back empty. Restrictive item filters near production can route output to the right container. Item Finder reflects the last successful scan, so refresh after moving stacks.",
+    "Note": "Choose your players and scan storage in Items. Meadow counts a shared guild inventory once, even if you select several guild members. Check the slot number and map pin to find a stack. If two floors overlap, use the height to tell them apart.\n\nFor a busy base, start by timing a short delivery. Check how much the Pal carries and how long it spends walking back empty. Use filters on nearby chests to direct items where you want them. Refresh after moving stacks to see their new locations.",
     "Links": [
       "Mimog",
       "Flour",
@@ -175,7 +175,7 @@
     "Id": "guide-9",
     "Name": "Fast travel and coordinates",
     "Group": "Exploration",
-    "Note": "Map labels use the in-game order X, Y. The pointer readout follows the cursor as you pan. Elevation, when available, is relative to the game's world origin. A marker can sit above a cave, beneath a cliff or at a different level of a base.\n\nRight-click the map to save a pin. Use a base, travel point or custom pin as a route start. Flight estimates use straight segments in meters. Terrain, mount stamina and doors can increase the actual time. Only allow fast travel if you can use the relevant travel points.",
+    "Note": "Map coordinates follow the game’s X, Y order. Move your pointer across the map to read them. Height, when available, is measured from the game’s world origin. If you’re standing on the pin and can’t see your target, check above and below you.\n\nRight-click to save a pin. Start a route from a base, a fast travel point or one of your pins. Flight times assume a straight path, so allow extra time for cliffs, doors and stamina breaks. Choose fast travel points you can use in your world.",
     "Links": [
       "Small Settlement",
       "Treasure chests"
@@ -185,7 +185,7 @@
     "Id": "guide-10",
     "Name": "Reading a breeding path",
     "Group": "Breeding",
-    "Note": "Choose the player first. An owned parent can be in the Palbox, party, a base or another storage type available to the selected save. Right-click the parent in a breeding result and choose Find Pal to locate that individual.\n\nSpecify only passives that must appear on the final Pal as required. If no path appears, check sex restrictions, allowed species, wild catches, surgery and step limits. A shorter chain can still take longer if it needs more eggs to inherit the desired traits.",
+    "Note": "Choose your player first. A parent may be in your Palbox, party, base or another storage location. Right-click a parent in the breeding tree and choose Find Pal to see exactly where it is.\n\nOnly mark a passive as required if you want it on the final Pal. If no path appears, check gender, allowed species, wild catches, surgery and your step limit. Compare the egg estimates too. A path with fewer steps can take longer if the passives are hard to inherit.",
     "Links": [
       "Cake",
       "Special Cake",
@@ -196,7 +196,7 @@
     "Id": "guide-11",
     "Name": "Passive skills and implants",
     "Group": "Breeding",
-    "Note": "Check whether a passive is already present in your player’s roster before lengthening a breeding path. A reusable surgery implant can remove the need for an additional donor. A Pal that merely carries the trait does not establish implant ownership.\n\nReview both the positives and penalties of a combination. An increase to crafting speed does not guarantee shorter trips to the food box. Party-only effects need the stated party conditions and do not automatically apply to base workers.",
+    "Note": "Before adding another breeding step, check whether one of your Pals already has the passive. A reusable implant can also save you a step. Check your supplies separately, since a Pal can know a passive even when you don’t own its implant.\n\nRead the drawbacks as well as the bonuses. Faster crafting won’t shorten the walk to the feed box. If a bonus needs a Pal in your party, check its conditions before counting on it at the base.",
     "Links": [
       "Artisan",
       "Insomnia",
@@ -207,7 +207,7 @@
     "Id": "guide-12",
     "Name": "Eggs and unusual variants",
     "Group": "Breeding",
-    "Note": "An egg’s name, size, color and rarity label are distinct observations. Log those alongside the parents, facility and hatch result. A single rare hatch establishes a possible outcome, but it cannot establish an exact probability.\n\nGolden Chikipi and Flower Gumoss have separate entries here. Search by the variant’s display name or its internal identifier. A habitat for the ordinary species alone does not establish a wild source for its variant.",
+    "Note": "When you hatch something unusual, record the egg’s name, size, color and rarity alongside the parents, hatchery and result. One hatch shows what’s possible. Log more batches with the same setup to estimate how often it happens.\n\nSearch for Golden Chikipi or Flower Gumoss by name to open that form’s page. You can also search by its ID. A map marker for the regular species won’t tell you whether its special form appears there.",
     "Links": [
       "Golden Chikipi",
       "Flower Gumoss",
@@ -218,7 +218,7 @@
     "Id": "guide-13",
     "Name": "Souls and condensation",
     "Group": "Upgrades",
-    "Note": "Check the individual’s current enhancement ranks in Pal Finder. Send selected Pals to the Soul Calculator so already-applied ranks are excluded from the quote. Enter stock at all tiers before converting anything. A shared stockpile should be entered once.\n\nCondensation, work handbooks and soul enhancements are different investments. A suitability level changes the jobs a Pal qualifies for. Work speed influences production at applicable stations. Compare your actual saved individual with the species baseline before spending a handbook.",
+    "Note": "Check each Pal’s upgrades in Pal Finder, then send the Pals to the Soul Calculator. It leaves out ranks they already have. Enter your supply at every tier before converting souls. Count a shared stockpile only once.\n\nCondensing, handbooks and soul upgrades help in different ways. Work suitability determines which jobs a Pal can do. Work speed affects how quickly it finishes certain jobs. Compare your Pal’s level with its species’ starting level before spending a handbook.",
     "Links": [
       "Giant Pal Soul",
       "Large Pal Soul",
@@ -229,7 +229,7 @@
     "Id": "guide-14",
     "Name": "How to read the field guide",
     "Group": "Reference",
-    "Note": "Profiles combine the shipped PalCalc v29 database with the PalSphere 1.1 export. Base work levels come from PalCalc when available. Ability text and ingredients are reference data, and some station lists are generic. Confirm multi-worker requirements on the building in your game. Drop lists are reported possibilities, not proof that every variant drops an item.\n\nThe field notes are original Meadow explanations. The wiki reader also accepts exported English MediaWiki pages for offline reading. Source coverage varies with the patch. Open Data Center to inspect the installed counts and sources.",
+    "Note": "Pal profiles draw from PalCalc v29 and PalSphere 1.1. Meadow uses PalCalc’s starting work levels where available. Some recipes list a general station. Check the building in your game for the exact upgrade and number of workers you need. A listed drop may only come from certain forms.\n\nMeadow’s field notes are written for this guide. You can also import English Palworld Wiki pages to read offline. Sources vary by game version. Open Data Center to see what’s installed and where it came from.",
     "Links": [
       "Fast travel and coordinates",
       "Reading a breeding path"

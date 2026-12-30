@@ -23,7 +23,7 @@ internal partial class Planner {
     readonly Dictionary<int,TextBox> searches=new();
     readonly Dictionary<int,Action<FieldCard>> openCard=new();
     readonly Dictionary<int,Action<string>> setSearch=new();
-    string infoMessage="",stockMessage="Scan to locate stacks in your selected world.";
+    string infoMessage="",stockMessage="Scan your world to see where you’ve stored each item.";
     SaveStock storeData;
     Dictionary<string,long> available=new(FieldData.CI);
     Dictionary<string,PalViewModel> portraits=new(FieldData.CI);
@@ -33,33 +33,14 @@ internal partial class Planner {
     CancellationTokenSource scanning;
     Task readyBook;
     internal Planner(UserControl page,Action close,bool offline):base(page){
-        layout=new();
+        root.Place(categories,Dock.Top);
         var strip=root.Place(new DockPanel{Height=54,Background=B(Side)},Dock.Top);
         strip.Place(Btn("‹   Worlds",close).Sp(10,0,4),Dock.Left);
         TabStrip(strip);root.Add(pages);PrepareFieldbook();
         foreach(var view in views.OfType<FrameworkElement>())pages.Add(view);
-        SelectPage(Discover);
+        SelectPage(nav.HomeFirst?HomeTab:Discover);
     }
-    void TabStrip(DockPanel strip){
-        var jump=IconBtn("\uE70D","All tools",null).Sp(2,0,3);
-        jump.Click+=(s,e)=>{
-            var menu=new ContextMenu{PlacementTarget=jump};
-            foreach(var entry in layout.Order.Where(n=>views[n]!=null)){
-                int tab=entry;
-                var item=new MenuItem{Header=layout.Names[tab],IsChecked=activeTab==tab};
-                item.Click+=(a,b)=>SelectPage(tab);menu.Items.Add(item);
-            }
-            menu.IsOpen=true;
-        };
-        strip.Place(jump,Dock.Right);
-        strip.Place(IconBtn("\uE721","Search everything  ·  Ctrl+K",FocusSearch).Sp(4,0,5),Dock.Right);
-        strip.Place(IconBtn("\uE76C","More tabs",()=>tabViewport.ScrollToHorizontalOffset(tabViewport.HorizontalOffset+300)).Sp(4),Dock.Right);
-        strip.Place(IconBtn("\uE76B","Earlier tabs",()=>tabViewport.ScrollToHorizontalOffset(tabViewport.HorizontalOffset-300)).Sp(4),Dock.Right);
-        tabViewport.Content=tabs.Sp(9);
-        tabViewport.PreviewMouseWheel+=(s,e)=>{tabViewport.ScrollToHorizontalOffset(tabViewport.HorizontalOffset-e.Delta);e.Handled=true;};
-        strip.Add(tabViewport);
-        host.PreviewKeyDown+=(s,e)=>{if(e.Key==Key.K&&Keyboard.Modifiers==ModifierKeys.Control&&host.Content==root){e.Handled=true;FocusSearch();}};
-    }
+    void TabStrip(DockPanel strip)=>MakeBar(strip);
     void FocusSearch(){
         SelectPage(Discover);
         Later(()=>{if(searches.TryGetValue(Discover,out var b)){b.Focus();b.SelectAll();}});
@@ -83,10 +64,15 @@ internal partial class Planner {
                     d=FieldData.Load(FieldData.SmallFile(FieldData.BuiltIn));
                 }
                 var extras=new List<FieldCard>();
-                try{extras=WikiPages.Load();}catch(Exception ex){warning+=" Wiki import unavailable. "+ex.Message;}
+                try{extras=ArticleStore.Start(d);}
+                catch(Exception ex){
+                    warning+=" Wiki index unavailable. "+ex.Message;
+                    try{extras=ArticleStore.Load();}
+                    catch(Exception){try{extras=WikiPages.Legacy();}catch(Exception err){warning+=" "+err.Message;}}
+                }
                 return (d,extras,warning);
             });
-            atlas=result.d;articles=result.extras;infoMessage=result.warning;
+            atlas=result.d;atlas.Routes.ConvertTimers(prefsBook.Done);articles=result.extras;infoMessage=result.warning;
             fieldLoading=false;
             if(save!=null){
                 EnsureStock();
@@ -104,14 +90,16 @@ internal partial class Planner {
         if(!paint.ContainsKey(id)){
             paint[id]=()=>{};
             ((Border)views[id]).Child=id switch{
+                Wiki=>EncyclopediaPage(),HomeTab=>HomePage(),CompareTab=>ComparisonPage(),SpacesTab=>SpacesPage(),
                 BoxTab=>BoxPage(),HatchTab=>HatchPage(),UpgradeTab=>UpgradePage(),WorkerTab=>WorkerPage(),ProductionTab=>ProductionPage(),
             BattleTab=>BattlePage(),ExpeditionTab=>ExpeditionPage(),EconomyTab=>EconomyPage(),ProgressTab=>ProgressPage(),GoalsTab=>GoalsPage(),
                 MapTab=>MapPage(),Routes=>RoutePage(),Craft=>CraftPage(),DataTab=>UpdatePage(),_=>BrowsePage(id)};
         }
-        if(id==Items||id==Craft||id==MapTab||id==Routes||id>=BoxTab){
+        if(id==Wiki||id==Items||id==Craft||id==MapTab||id==Routes||id>=BoxTab){
             EnsureStock();
         }
         if(draw)paint[id]();
+        FitDivider(id);
     }
     void FieldScopeChanged(){
         browserRevision++;
@@ -120,8 +108,9 @@ internal partial class Planner {
         if(next==selectedScope){if(activeTab>=BoxTab)Repaint();return;}
         selectedScope=next;
         LoadDesk();
-        scanning?.Cancel();navigating?.Cancel();scanning=null;storeData=null;available.Clear();
-        stockMessage="Waiting for a storage scan.";
+        ObserveRoster();
+        scanning?.Cancel();ClearTrip();routeStart=null;scanning=null;storeData=null;available.Clear();
+        stockMessage="Scan storage to see what you have.";
         if(routeStart?.Id.StartsWith("bin-")==true)routeStart=null;
         if(focusSpot?.Id.StartsWith("bin-")==true)focusSpot=null;
         if(itinerary?.Trips.Any(l=>l.From.Id.StartsWith("bin-")||l.To.Id.StartsWith("bin-"))==true)itinerary=null;
@@ -131,6 +120,7 @@ internal partial class Planner {
     }
     void Repaint(){
         if(activeTab>=Discover&&paint.TryGetValue(activeTab,out var f))f();
+        foreach(int id in floating.Keys.ToArray())if(id!=activeTab&&paint.TryGetValue(id,out var update))update();
     }
     async Task ScanStock(){
         if(live==null)return;
@@ -145,10 +135,10 @@ internal partial class Planner {
         var bases=(data.Bases??[]).Where(b=>AsId(b.Id)!=Guid.Empty).DistinctBy(b=>AsId(b.Id)).ToDictionary(b=>AsId(b.Id),b=>(AsId(b.OwnerGuildId),b.Position));
         var game=save.Value;
         if(people.Count==0){
-            storeData=new SaveStock{Status="Select a player to see storage."};
+            storeData=new SaveStock{Status="Choose a player to see their storage."};
             stockMessage=storeData.Status;available.Clear();scanning=null;cts.Dispose();Repaint();return;
         }
-        stockMessage="Reading inventory and base storage…";Repaint();
+        stockMessage="Checking your bags and base storage…";Repaint();
         try{
             var found=await Task.Run(()=>SaveStock.Scan(game,people,guilds,bases,cts.Token),cts.Token);
             if(cts.IsCancellationRequested)return;
@@ -162,17 +152,17 @@ internal partial class Planner {
     static Button Small(string text,Action action,bool hot=false)=>Btn(text,action,hot?Mint:Card,hot?null:Line,10,32).Sp(0,0,6,6);
     static FrameworkElement Block(UIElement body)=>Box(body,Side,11,15,Line).Sp(0,0,0,10);
     static FrameworkElement Form(string label,UIElement field)=>Col(Label(label).Sp(1,4,0,6),field).Sp(0,0,0,8);
-    static CheckBox Tick(string text,bool on,Action<bool> set){
+    internal static CheckBox Tick(string text,bool on,Action<bool> set){
         var c=new CheckBox{Template=checkTemplate,IsChecked=on,Content=T(text,13,Ink,false,true),VerticalAlignment=VerticalAlignment.Center};
         c.Click+=(s,e)=>set(c.IsChecked==true);return c.Sp(1,4,1,7);
     }
-    static string TimeText(double seconds)=>seconds>=3600?$"{seconds/3600:0.##} h":seconds>=60?$"{Math.Floor(seconds/60)}m {Math.Floor(seconds%60)}s":$"{seconds:0.#}s";
+    internal static string TimeText(double seconds)=>seconds>=3600?$"{seconds/3600:0.##} h":seconds>=60?$"{Math.Floor(seconds/60)}m {Math.Floor(seconds%60)}s":$"{seconds:0.#}s";
     void Go(int id,string query){
         SelectPage(id,false);if(setSearch.TryGetValue(id,out var a))a(query);
     }
     void Open(FieldCard c){
         var id=c.Section switch{"Pals"=>Dex,"Items"=>Items,_=>Wiki};
-        SelectPage(id,false);if(openCard.TryGetValue(id,out var show))show(c);
+        SelectPage(id,false);RememberHit(c,"");if(openCard.TryGetValue(id,out var show))show(c);
     }
     void Lookup(string s){
         var term=Fold(s);
@@ -186,7 +176,7 @@ internal partial class Planner {
     }
     Image Portrait(FieldCard c,int size)=>c.Section=="Pals"&&portraits.TryGetValue(c.Id,out var v)?Img(v.Icon,size):null;
     IEnumerable<FieldCard> StockCards()=>available.Keys.Where(k=>!atlas.Goods.ContainsKey(k)).Select(k=>{
-        var c=new FieldCard{Id=k,Name=k,Group="Unlisted save item",Note="This ID is present in your save but lacks a catalog entry."};
+        var c=new FieldCard{Id=k,Name=k,Group="Unlisted save item",Note="This entry appears in your save, but Meadow doesn’t have details for it yet."};
         c.Init("Items");return c;
     });
     static string ColorFor(FieldCard c)=>c.Rarity?.ToLowerInvariant() switch{"legendary"=>Gold,"epic"=>Lilac,"rare"=>Blue,"uncommon"=>Mint,_=>c.Section=="Pals"?Mint:Ink};
@@ -202,7 +192,7 @@ internal partial class Planner {
     FrameworkElement BrowsePage(int id){
         bool global=id==Discover,dex=id==Dex,items=id==Items;
         var title=global?"Search":dex?"Palpedia":items?"Item finder":"Wiki";
-        string hint=global?"Names, skills, recipes and places":dex?"Name, number, task or skill":items?"Item name or internal ID":"Notes, skills and articles";
+        string hint=global?"Search Pals, items, tools and runs":dex?"Name, number, task or skill":items?"Item name or internal ID":"Notes, skills and articles";
         var left=new DockPanel{Background=B(Side)};var top=left.Place(Col(),Dock.Top);
         var header=top.Add(new DockPanel().Sp(14,12,12,10));
         var wikiAction=header.Place(new Border(),Dock.Right);
@@ -227,7 +217,7 @@ internal partial class Planner {
             dex?new[]{"All"}.Concat(atlas.Pals.SelectMany(c=>c.Group.Split(" • ")).Distinct().Order()).Concat(atlas.Pals.SelectMany(p=>p.Jobs.Keys).Distinct().Order()).ToArray():
             items?new[]{"All"}.Concat(atlas.Items.Select(i=>i.Group).Distinct().Order()).ToArray():
             new[]{"All","Guide","Vendor","Expedition","Progress reference","Work reference","Workshop","Chest tables","Passive skill","Active skill","Wiki","Pals","Items"};
-        string shownKey=null;
+        string shownKey=null,requestedCard=null;
         (int Revision,bool Busy,string Status,string Query,string Filter,bool Mine,bool Pinned,int Page)? last=null;
         (int,bool,string,string,string,bool,bool,int) State()=>(browserRevision,save!=null&&busy,stockMessage,search.Text,filter,mine,favorites,page);
         bool resetting=false;
@@ -244,7 +234,7 @@ internal partial class Planner {
             list.Place(Small("Scan",()=>_=ScanStock()),Dock.Right);
             status=list.Add(Note("",Dim,11.5).Sp(0,0,6,6));
         }
-        if(id==Wiki)top.Add(Link("Import wiki pages   →",()=>SelectPage(DataTab)).Sp(12,0,12,8));
+        if(dex||items)top.Add(Link("Browse encyclopedia   →",()=>SelectPage(Wiki)).Sp(12,0,12,8));
         left.Add(pageScroll);
         timer.Tick+=(s,e)=>{timer.Stop();Draw();};
         void RunSoon(){timer.Stop();timer.Start();}
@@ -252,6 +242,22 @@ internal partial class Planner {
             timer.Stop();mine=false;favorites=false;if(ownedBox!=null)ownedBox.IsChecked=false;fav.IsChecked=false;
             resetting=true;filter="All";combo.SelectedIndex=0;page=0;resetting=false;
         }
+        readPlace[id]=()=>new(search.Text,combo.SelectedIndex,mine,favorites,page,selected==null?"":CardKey(selected));
+        restorePlace[id]=place=>{
+            Reset();search.Text=place.Query??"";timer.Stop();resetting=true;
+            combo.SelectedIndex=Math.Clamp(place.Category,0,filters.Length-1);
+            if(ownedBox!=null)ownedBox.IsChecked=mine=place.Mine;
+            fav.IsChecked=favorites=place.Pinned;page=place.Page;resetting=false;
+            requestedCard=place.Card;Draw();
+        };
+        capturePage[id]=()=>{var place=readPlace[id]();return ()=>restorePlace[id](place);};
+        Action firstResult=null;
+        if(global)search.KeyDown+=(s,e)=>{
+            if(e.Key!=Key.Enter)return;
+            e.Handled=true;timer.Stop();Draw();
+            if(firstResult!=null)firstResult();
+            else if(selected!=null){RememberHit(selected,search.Text);scroller.ScrollToTop();}
+        };
         setSearch[id]=term=>{Reset();search.Text=term;timer.Stop();selected=null;Draw();};
         openCard[id]=c=>{Reset();search.Text=c.Name;timer.Stop();selected=c;Draw();};
         void Draw(){
@@ -269,10 +275,11 @@ internal partial class Planner {
             if(favorites)all=all.Where(c=>prefsBook.Saved.Contains(CardKey(c)));
             if(filter!="All")all=all.Where(c=>c.Section==filter||c.Group==filter||dex&&(c.Jobs.ContainsKey(filter)||c.Group.Split(" • ").Contains(filter)));
             all=all.Where(c=>!InvalidImplant(c)||Qty(c)>0);
-            if(q.Length>0)all=all.Where(c=>c.Search.Contains(q));
+            string alias=global?Search99.Alias(q):q;
+            if(q.Length>0)all=all.Where(c=>c.Search.Contains(q)||alias!=q&&c.Search.Contains(alias));
             var hits=new List<BrowseHit>();
             foreach(var c in all){
-                int rank=q.Length>0?MatchRank(c.FoldedName,q):(global||id==Wiki)&&c.Section=="Guide"?-1:0;
+                int rank=q.Length>0?Math.Min(MatchRank(c.FoldedName,q),MatchRank(c.FoldedName,alias)):(global||id==Wiki)&&c.Section=="Guide"?-1:0;
                 hits.Add(new(c,null,rank));
             }
             if(global&&!favorites&&(filter=="Map"||filter=="All"&&q.Length>0)){
@@ -288,7 +295,8 @@ internal partial class Planner {
             page=Math.Clamp(page,0,Math.Max(0,(hits.Count-1)/perPage));
             // Keep Skip/Take attached to the ordered sequence for partial sorting.
             var showing=hits.OrderBy(h=>h.Rank).ThenBy(h=>h.Title).Skip(page*perPage).Take(perPage).Select(h=>h.Materialize()).ToList();
-            selected=showing.FirstOrDefault(c=>selected!=null&&CardKey(c)==CardKey(selected))??showing.FirstOrDefault();
+            var selectKey=requestedCard??(selected==null?"":CardKey(selected));requestedCard=null;
+            selected=showing.FirstOrDefault(c=>CardKey(c)==selectKey)??showing.FirstOrDefault();
             rows.Children.Clear();footer.Children.Clear();
             foreach(var hit in showing){
                 bool on=hit==selected;
@@ -296,9 +304,9 @@ internal partial class Planner {
                 if(Portrait(hit,36) is {} portrait)d.Place(portrait.Sp(0,0,9),Dock.Left);
                 else d.Place(I(hit.Section switch{"Map"=>"\uE707","Items"=>"\uE7B8","Skills"=>"\uE945",_=>"\uE82D"},15,on?Mint:Dim).Sp(0,0,10),Dock.Left);
                 if(Qty(hit)>0&&hit.Section is "Items" or "Pals")d.Place(T(Qty(hit).ToString("N0"),12,Mint,true).Sp(4),Dock.Right);
-                d.Add(Col(T(hit.Name,14,on?Mint:ColorFor(hit),true),T((hit.Number!=""?"#"+hit.Number+"   ":global?hit.Section+"   ":"")+(hit.Rarity.Length>0?hit.Rarity+"   ·   ":"")+hit.Group,11.5,Dim)));
-                var b=Btn(d,()=>{selected=hit;Draw();},on?"#153830":Side,on?"#337952":Side,9,54).Sp(0,0,0,3);
-                b.HorizontalContentAlignment=HorizontalAlignment.Stretch;b.Tip(hit.Name);rows.Add(b);
+                d.Add(Col(T(hit.Name,14,on?Mint:Shade10(hit),true),T((hit.Number!=""?"#"+hit.Number+"   ":global?hit.Section+"   ":"")+(hit.Rarity.Length>0?hit.Rarity+"   ·   ":"")+hit.Group,11.5,Dim)));
+                var b=Btn(d,()=>{if(selected!=hit)RecordVisit();selected=hit;RememberHit(hit,search.Text);Draw();},on?"Selected":Side,on?"SelectedEdge":Side,9,54).Sp(0,0,0,3);
+                b.HorizontalContentAlignment=HorizontalAlignment.Stretch;b.Tip(hit.Name);if(hit.Section=="Pals")CompareMenu(b,hit);rows.Add(b);
             }
             void Jump(int step){page+=step;pageScroll.ScrollToTop();Draw();}
             var next=footer.Place(Small("›",()=>Jump(1)),Dock.Right);next.IsEnabled=hits.Count>(page+1)*perPage;
@@ -306,9 +314,11 @@ internal partial class Planner {
             footer.Add(T($"{hits.Count:N0} matches   ·   {page+1}/{Math.Max(1,(hits.Count+perPage-1)/perPage)}",12,Dim));
             var keyNow=selected==null?null:CardKey(selected);
             main.Children.Clear();
-            if(keyNow!=shownKey)scroller.ScrollToTop();
+            firstResult=null;
+            if(global&&!mine&&!favorites&&filter=="All")main.Add(SearchActions(search.Text,selected,term=>{RecordVisit();setSearch[id](term);},out firstResult));
+            if(keyNow!=shownKey||global&&last?.Query!=search.Text)scroller.ScrollToTop();
             shownKey=keyNow;last=State();
-            if(selected==null){main.Add(Heading("No matching entries"));main.Add(Note("Try a shorter name, clear the filters or check the selected save."));main.Add(Small("Clear filters",()=>setSearch[id]("")));return;}
+            if(selected==null){if(firstResult!=null)return;main.Add(Heading("No matching entries"));main.Add(Note("Try a shorter name, clear the filters or check the selected save."));main.Add(Small("Clear filters",()=>setSearch[id]("")));return;}
             Describe(main,selected);
         }
         // Preserve the live controls and reading position on a plain tab switch.

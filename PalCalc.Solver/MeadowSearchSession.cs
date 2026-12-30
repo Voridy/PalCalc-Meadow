@@ -123,7 +123,8 @@ internal sealed class MeadowSearchSession
         long Allocated,int Gen0,int Gen2,int Workers,int Routes,double CpuPercent,long WorkingSet,string Stage,long Rejected,long GpuPairs,string Backend,int StepBudget);
     private volatile Statistics stats;
     internal Statistics Stats=>stats;
-    internal BreedingSolverResult Run(BreedingSolver solver,BreedingSolverRequest request,SolverStateController controller)
+    internal BreedingSolverResult Run(BreedingSolver solver,BreedingSolverRequest request,SolverStateController controller,
+        Action<Statistics> onSnapshot=null)
     {
         controller.ResetMetrics();
         var start=Stopwatch.StartNew();
@@ -139,9 +140,11 @@ internal sealed class MeadowSearchSession
             process.Refresh();
             var elapsed=start.Elapsed;
             var utilization=(process.TotalProcessorTime-cpu).TotalSeconds/Math.Max(0.001,elapsed.TotalSeconds)/Environment.ProcessorCount;
-            stats=new(running,hit,controller.CancellationToken.IsCancellationRequested,pairs,elapsed,
+            var sample=new Statistics(running,hit,controller.CancellationToken.IsCancellationRequested,pairs,elapsed,
                 Math.Max(0,GC.GetTotalAllocatedBytes(false)-allocated),GC.CollectionCount(0)-gen0,GC.CollectionCount(2)-gen2,
                 request.Settings.MaxThreads,routes,Math.Clamp(100*utilization,0,100),process.WorkingSet64,stage,controller.Rejected,controller.GpuPairs,controller.Backend,controller.ActiveBudget);
+            stats=sample;
+            onSnapshot?.Invoke(sample);
         }
         void Observe(SolverStatus s)
         {

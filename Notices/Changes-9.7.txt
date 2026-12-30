@@ -1,0 +1,54 @@
+MEADOW 9.7    /    Farming runs    /    29 December 2026
+Windows x64 test build based on the Meadow 9.6 sources.
+
+Open Routes > Farming runs. Search by activity, material, Pal or location.
+Filter by stage or method and mark favorites. A fresh profile starts here.
+Returning players can use Browse farming runs from the existing planner.
+
+139 named plans
+  • Mimog hunting on World Tree, including the Boreal Summit shuttle.
+  • All 32 bounty encounters, Feybreak subroutes and token shortfalls.
+  • Beautiful Flower surveys, wild drops and ordinary gathering runs.
+  • Raw materials, mining sites, mixed supplies and seven quick sweeps.
+  • Egg, effigy, dungeon, relic, fruit, loot and treasure map checks.
+  • Merchant and visitor scouting with six legendary roles to track.
+
+Starts and movement
+  Auto compares eligible statue starts. A single-player storage scan can
+  match the save's travel flags to statue IDs. If no flags match, Auto
+  assumes points are open. Manage unlocked statues can limit the planner
+  to scanned and checked statues or a manual list. Your overrides are
+  stored in local field notes for the current selection.
+  Choose a pin, scanned base, statue or coordinates to override Auto.
+  The clock starts at the origin. Set your own speed, stop and load times.
+  Shortest flight skips jumps. Returning to the origin and looping back
+  to the first check are separate choices. Reset times are reminders.
+  On the map, S marks the start, numbers mark stops and dashed blue lines
+  show jumps. A dotted gold line at the starter visitor site indicates a
+  reported approach. The sighting is not a second stop or a guaranteed NPC.
+
+Scope and evidence
+  The route model evaluates complete orders and permitted subsets for
+  up to nine checks, including all guided runs. Larger custom searches
+  use a heuristic. The estimates use known heights and direct segments.
+  Terrain, air defenses, mission locks and most interiors are unmodeled.
+  Gnaw uses a reported tunnel approach with an estimated interior speed
+  of up to 6 m/s. Shop stock, visitor paths, spawn rates, loot and combat
+  times need confirmation on the player's world. Search areas are leads.
+  The guide does not read live player movement, change saves or build bases.
+  The six visitor sites are community leads. Only the first has a paired
+  approach coordinate in the research used for this edition.
+
+Data corrections
+  151 travel points have distinct labels. Raw IDs remain available for
+  saved notes. Respawn markers and dimension warps no longer count as
+  statues. Group placements are survey points. Suspicious origin offsets
+  are excluded from route recommendations. NightStone points are labeled
+  as potential Nightstar Sand, with separate leads for Soralite in Sunreach.
+  Three merchant-class markers overlapping bounty bosses are excluded
+  from shopping. See REFERENCES.txt for sources and competing reports.
+
+Use a fresh folder. Keep a backup of 9.6 and migrate only a copy of your
+settings as described in README.txt. The archive contains the full source,
+verification report and component notices. Check Test-results.txt for
+the checks actually completed on this build.

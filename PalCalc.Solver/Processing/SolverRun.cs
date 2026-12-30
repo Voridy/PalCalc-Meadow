@@ -23,6 +23,7 @@ namespace PalCalc.Solver.Processing
 
         public List<IPalReference> Execute()
         {
+            context.Controller.Preview?.Reset();
             var spec = context.Target;
             var controller = context.Controller;
 
@@ -98,6 +99,7 @@ namespace PalCalc.Solver.Processing
                     };
                     stateUpdated?.Invoke(statusMsg);
 
+                    controller.Preview?.Request(newPass: true);
                     var execution = batchExecutor.Execute(
                         work,
                         expansionContext,
@@ -110,6 +112,7 @@ namespace PalCalc.Solver.Processing
                                 IsCanceled = progress.IsCanceled,
                             };
                             stateUpdated?.Invoke(statusMsg);
+                            controller.Preview?.Request();
                         }
                     );
 

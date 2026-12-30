@@ -31,6 +31,7 @@ internal partial class Planner {
     }
     void Dropdown(string key){
         if(key=="Players"&&busy)return;
+        if(key=="Settings"&&busy)key=LoaderMenu;
         if(drop==key){CloseDrop();return;}
         if(drop!="")CloseDrop();
         drop=key;initialSpec=Signature();
@@ -57,10 +58,11 @@ internal partial class Planner {
             body.Add(b.Sp(0,0,0,6));body.Add(box);
         }
         CheckBox Flag(string text, string prop,object from)=>new CheckBox{Content=T(text,13,Ink),VerticalContentAlignment=VerticalAlignment.Center}.Bind(CheckBox.IsCheckedProperty,prop,from,true).Sp(0,5,0,6);
-        if(key=="Performance"){body.Add(PerformancePanel());}
+        if(key==LoaderMenu)body.Add(LoaderSettings());
+        else if(key=="Performance"){body.Add(PerformancePanel());}
         else if(key=="Save refresh"){body.Add(RefreshOptions());}
         else if(key=="Players"){
-            body.Add(T("Choose whose Pals Meadow can use. “Only” includes that player’s Pals across all available storage and bases.",13,Dim,false,true).Sp(0,0,0,8));
+            body.Add(T("Choose whose Pals to include. Click Only to use one player’s Pals from all their bases and storage.",13,Dim,false,true).Sp(0,0,0,8));
             var row=Row(Link("Select all",()=>src.PlayerSources.Selections=new(){new SourceTreeAllSelection()}),Link("Clear",()=>src.PlayerSources.Selections=new()));
             body.Add(row.Sp(0,0,0,7));
             foreach(var p in players){
@@ -69,11 +71,13 @@ internal partial class Planner {
                 d.Add(new CheckBox{Content=name,VerticalAlignment=VerticalAlignment.Center,VerticalContentAlignment=VerticalAlignment.Center}.Bind(CheckBox.IsCheckedProperty,"IsChecked",p,true).Tip(p.Label.Value));
                 body.Add(Box(d,Bg,8,9,Line).Sp(0,0,0,6));
             }
-            if(players.Count==0)body.Add(T("No player records. Use custom containers in Classic view for a virtual save.",13,Gold,false,true).Sp(0,5,0,12));
+            if(players.Count==0)body.Add(T("There are no players in this save. For a virtual save, open Classic view to add Pals to a custom container.",13,Gold,false,true).Sp(0,5,0,12));
             Foldout("Storage & guilds",new SourcePalsView{DataContext=src,MinHeight=235});
         }else if(key=="Settings"){
-            body.Add(T("Changes are saved automatically. These options control the search and estimates in PalCalc.",13,Dim,false,true).Sp(0,0,0,12));
-            var opts=Col(Flag("Allow Special Cake for passive inheritance","AllowSpecialCakesForPassives",controls),Flag("Allow gender reversers","UseGenderReversers",controls));
+            body.Add(Btn("Breeding loader   ›",()=>Dropdown(LoaderMenu),Card,Line,12,38).Sp(0,0,0,10));
+            body.Add(Row(Btn("Appearance…",()=>Appearance.Open(host),Card,Line,12,33).Sp(0,0,16),Appearance.VisibilityOption()).Sp(0,0,0,12));
+            body.Add(T("Meadow saves these settings automatically.",13,Dim,false,true).Sp(0,0,0,12));
+            var opts=Col(Flag("Use Special Cake to pass down passive skills","AllowSpecialCakesForPassives",controls),Flag("Allow gender reversers","UseGenderReversers",controls));
             var ownedOnly=opts.Add(new CheckBox{Content=T("Only use owned Pals",13),IsChecked=controls.MaxWildPals==0}.Sp(0,5,0,6));
             ownedOnly.Click+=(s,e)=>controls.MaxWildPals=ownedOnly.IsChecked==true?0:Math.Max(1,controls.MaxWildPals);
             System.ComponentModel.PropertyChangedEventManager.AddHandler(controls,(s,e)=>ownedOnly.IsChecked=controls.MaxWildPals==0,"MaxWildPals");
@@ -84,7 +88,7 @@ internal partial class Planner {
             var view=new SolverControlsView{DataContext=controls,HorizontalContentAlignment=HorizontalAlignment.Left};
             Foldout("Search limits, surgery & performance",view);
             Foldout("Server timing, farms & Palbox",new GameSettingsView().Bind(FrameworkElement.DataContextProperty,"SelectedGameSettings",vm));
-            Foldout("Results display",Col(T("Present returned paths in this order",13,Dim),Btn(byTime?"Fastest estimated time":"Fewest breeding steps",()=>{byTime=!byTime;routed=null;Meadow.DiskBudget.TrySave("meadow.order",byTime?"time":"steps");CloseDrop();if(results!=null)Switch("Route");}).Sp(0,8)).Tip("Switch result order"));
+            Foldout("Results display",Col(T("Sort breeding paths by",13,Dim),Btn(byTime?"Fastest estimated time":"Fewest breeding steps",()=>{byTime=!byTime;routed=null;Meadow.DiskBudget.TrySave("meadow.order",byTime?"time":"steps");CloseDrop();if(results!=null)Switch("Route");}).Sp(0,8)).Tip("Switch result order"));
             opts.IsEnabled=!busy;
         }else if(key=="Target options"){
             var instructions=BuildInstructions(false);
@@ -102,7 +106,7 @@ internal partial class Planner {
             Choice("+   New plan",New);
             var queue=Get<object>(vm,"SolverQueue");
             if(Get<System.Collections.ICollection>(queue,"QueuedItems").Count>0)Foldout("Active jobs",new SolverQueueView{DataContext=queue},true);
-            if(list.Targets.Count<=1)body.Add(T("Run a search to save your first plan.",14,Dim,false,true).Sp(0,11));
+            if(list.Targets.Count<=1)body.Add(T("Your first breeding path will appear here after a search.",14,Dim,false,true).Sp(0,11));
             foreach(var entry in list.Targets.Where(x=>x.TargetPal!=null)){
                 var d=new DockPanel();d.Place(Img(entry.TargetPal.Icon,42).Sp(0,0,10),Dock.Left);
                 var traits=string.Join("  ·  ",entry.RequiredPassives.AsEnumerable().Select(x=>x.Name.Value));
@@ -114,7 +118,7 @@ internal partial class Planner {
         }else if(key=="Tools"){
             Choice("Pal Finder",()=>SelectPage(Finder));
             Choice("Passive reference",()=>Do(target,"OpenPassivesSearchCommand"));
-            Choice("Classic view  ·  full PalCalc controls",Classic);
+            Choice("Classic view  ·  All PalCalc controls",Classic);
             Choice("Return to worlds",()=>Do(Get<object>(vm,"SaveOperations"),"NavigateSaveSelectionPageCommand"));
         }
     }

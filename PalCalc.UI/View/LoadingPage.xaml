@@ -13,7 +13,7 @@
         <c:ValueVisibilityConverter x:Key="VVC" />
     </UserControl.Resources>
 
-    <Grid>
+    <Grid Background="{DynamicResource Meadow.Bg}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="2*" />
             <ColumnDefinition Width="1*" />
@@ -28,7 +28,7 @@
         <Viewbox StretchDirection="Both" Stretch="Uniform" MaxWidth="100" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
             <!-- https://benruehl.github.io/adonis-ui/docs/guides/loading/#loading-indicators -->
             <ContentControl ContentTemplate="{DynamicResource {x:Static adonisUi:Templates.LoadingDots}}"
-                            Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                            Foreground="{DynamicResource Meadow.Mint}"
                             Focusable="False"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"

@@ -86,13 +86,17 @@ internal partial class Planner {
     bool CanTransfer()=>save!=null&&spec!=null&&!solverInUse&&!goalSolving;
     Button TargetButton(Objective t){
         if(save==null||!portraits.ContainsKey(t.Id))return null;
-        if(PassiveCatalog.NoEgg.Contains(t.Id))return Small("Acquisition info",()=>TargetNotice(PassiveCatalog.Limit(t.Id))).Tip(PassiveCatalog.Limit(t.Id));
+        if(t.Id==HatchGuide.Golden)return Small("Hatchery guide",()=>{
+            if(!CanTransfer()){if(atlas!=null)Read10(atlas.Species[t.Id]);return;}
+            New();Pick(portraits[t.Id]);SelectPage(Breeding);
+        });
+        if(PassiveCatalog.NoEgg.Contains(t.Id))return Small("How to get this Pal",()=>TargetNotice(PassiveCatalog.Limit(t.Id))).Tip(PassiveCatalog.Limit(t.Id));
         Button button=null;
         button=Small("Set breeding target",()=>{
-            if(!CanTransfer()){TargetNotice("Wait for the current search or breeding queue to finish.");return;}
-            if(atlas==null){TargetNotice(fieldLoading?"The move index is still loading. Try again in a moment.":"The move index is unavailable. Open Palpedia to reload it.");return;}
+            if(!CanTransfer()){TargetNotice("Finish the current search or breeding queue first.");return;}
+            if(atlas==null){TargetNotice(fieldLoading?"Meadow is still loading moves. Try again in a moment.":"Meadow couldn’t load moves. Open Palpedia to try again.");return;}
             var options=RecoverBuilds(t);
-            if(options.Length==0){TargetNotice("This older goal has no saved passives. Its assigned Pals are missing from the current roster. Recreate the team in Combat.");return;}
+            if(options.Length==0){TargetNotice("Meadow can’t recover this older plan’s passives because the assigned Pals are missing. Rebuild the team in Combat.");return;}
             if(options.Length==1){BreedGoal(options[0]);return;}
             var menu=new ContextMenu();
             foreach(var option in options){
@@ -101,22 +105,22 @@ internal partial class Planner {
             }
             menu.PlacementTarget=button;menu.IsOpen=true;
         });
-        button.Tip("Open a new breeding draft with this build. Review moves and passives before searching.");
+        button.Tip("Start a breeding plan with this build. You can review the moves and passives before searching.");
         return button;
     }
     string Unresolved(Objective t){
         var unknown=(t.Traits??[]).Where(n=>!Traits.ContainsKey(Fold(n))).ToArray();
         if(unknown.Length>0)return "Unknown passive   ·   "+string.Join(", ",unknown);
-        if((t.Traits??[]).DistinctBy(Fold).Count()>4)return "Choose at most four passives.";
+        if((t.Traits??[]).DistinctBy(Fold).Count()>4)return "Choose up to four passives.";
         if(PassiveCatalog.NoEgg.Contains(t.Id))return PassiveCatalog.Limit(t.Id);
         foreach(var name in t.Traits??[]){
             var advice=Source(t.Id,name);
-            if(!advice.Legal)return name+" · "+advice.Short+"\n"+advice.Tip;
+            if(!advice.Legal)return name+" · "+advice.Short+"\n"+PassiveCatalog.Find(Traits[Fold(name)]);
         }
         var moves=MoveSteps(t);
-        if(t.HatchMoves?.Any(n=>!moves.Any(m=>Fold(m.Name)==Fold(n)&&m.Inherit))==true)return "A requested hatch move cannot be inherited. Review the target.";
-        if(moves.Any(m=>m.Unavailable))return "No acquisition method for "+string.Join(", ",moves.Where(m=>m.Unavailable).Select(m=>m.Name));
-        if(moves.Count(m=>m.Required)>6)return "Choose at most six inherited attacks.";
+        if(t.HatchMoves?.Any(n=>!moves.Any(m=>Fold(m.Name)==Fold(n)&&m.Inherit))==true)return "These moves can’t pass down to a hatchling. Check your inheritance choices for "+string.Join(", ",t.HatchMoves.Where(n=>!moves.Any(m=>Fold(m.Name)==Fold(n)&&m.Inherit)))+".";
+        if(moves.Any(m=>m.Unavailable))return "Meadow couldn’t find a way to teach this Pal the following moves. "+string.Join(", ",moves.Where(m=>m.Unavailable).Select(m=>m.Name));
+        if(moves.Count(m=>m.Required)>6)return "Choose up to six attacks to inherit.";
         return null;
     }
     bool BreedGoal(Objective t,bool navigate=true){
@@ -143,8 +147,8 @@ internal partial class Planner {
         var box=Col();
         var inherited=spec.RequiredAttacks.AsModelEnumerable().ToList();
         var moves=targetInfo==null?Array.Empty<MoveStep>():MoveSteps(targetInfo.Id,targetInfo.Moves,targetInfo.Level);
-        if(targetInfo?.Alpha==true)box.Add(Note("Alpha requested   ·   Check the hatch. The solver cannot guarantee Alpha status.",Gold));
-        if(targetInfo?.Job is >=0 and <12)box.Add(Note(jobLabels[targetInfo.Job]+"   ·   Passives are breeding goals. Apply work upgrades separately.",Blue));
+        if(targetInfo?.Alpha==true)box.Add(Note("You’re aiming for an Alpha. Check the hatch in game because breeding can’t guarantee one.",Gold));
+        if(targetInfo?.Job is >=0 and <12)box.Add(Note(jobLabels[targetInfo.Job]+"   ·   Breeding covers the passives. Upgrade work levels separately.",Blue));
         if(moves.Length!=0||inherited.Count!=0){
             box.Add(T("Combat moves",15,Ink,true).Sp(0,6,0,5));
             foreach(var m in moves){
@@ -166,7 +170,7 @@ internal partial class Planner {
                 }
             }
             foreach(var a in inherited.Where(x=>moves.All(m=>!Equals(x,m.Skill))))box.Add(Note(a.Name+"   ·   Inherit",Mint));
-            if(edit)box.Add(Note("Only moves marked Inherit constrain the search. Level-up and fruit moves stay on your build.",Dim,12));
+            if(edit)box.Add(Note("The search only requires moves marked Inherit. Your plan still lists moves learned from leveling up or Skill Fruit.",Dim,12));
         }
         return box;
     }

@@ -29,7 +29,7 @@ internal partial class Planner {
     IEnumerable<Spot> AllSpots()=>prefsBook.Pins.Concat(storeData?.Centers??[]).Concat(storeData?.Bins.Select(b=>b.Pin).Where(p=>p!=null)??Enumerable.Empty<Spot>()).Concat(atlas.Points);
     // Follow a link in one transition. A previous filter or list page should
     // never hide the new target, even if it is in the same layer and region.
-    void NavigateMap(string world,string kind,Spot point=null,string species=null,string query=""){
+    void NavigateMap(string world,string kind,Spot point=null,string species=null,string query="",int stepIndex=-1){
         SelectPage(MapTab,false);
         settingMap=true;
         try{
@@ -38,14 +38,23 @@ internal partial class Planner {
             mapLayer.SelectedIndex=Math.Max(0,Array.IndexOf(mapLayers,kind));
             mapTime.SelectedIndex=0;
             locationQuery.Text=query;
-            speciesLayer=species;focusSpot=point;pointPage=0;
+            canvas.PickedStep=stepIndex;speciesLayer=species;focusSpot=point;pointPage=0;
             mapResults.ScrollToTop();
             if(point==null)canvas.Center();
             else canvas.Center(point,point.Kind is "Base storage" or "Bases"?280:12);
         }finally{settingMap=false;}
         paint[MapTab]();
     }
-    void Locate(Spot p)=>NavigateMap(p.World,p.Kind,p);
+    void Locate(Spot p)=>NavigateMap(p.World,p.Kind is "Aura habitats" or "Survey" or "Visitor site" or "Observation" or "Entrance"?"Current route":p.Kind,p);
+    IEnumerable<Spot> TripMarkers(){
+        if(itinerary==null||itinerary.Trips.Count==0)yield break;
+        yield return itinerary.Trips[0].From;
+        foreach(var leg in itinerary.Trips){
+            if(leg.Via!=null){yield return leg.Via;yield return leg.Landing;}
+            yield return leg.To;
+            if(leg.To.Id=="guide-V1-1")yield return RunCatalog.VisitorLookout;
+        }
+    }
     void ShowPlaces(string pal,string kind){
         var all=pal==null?atlas.Points.Where(p=>p.Kind==kind):atlas.Habitat[pal];
         var first=all.FirstOrDefault(p=>p.World==prefsBook.Region)??all.FirstOrDefault();
@@ -53,6 +62,7 @@ internal partial class Planner {
     }
     void MapSource(string name){
         if(name=="World Tree chests")NavigateMap("worldtree","Chest");
+        else if(name=="Glistening hunt"||name=="Aura habitats")NavigateMap("worldtree","Aura habitats");
         else if(name=="Mimog")ShowPlaces("MimicDog","");
         else ShowPlaces(null,name);
     }
@@ -60,6 +70,7 @@ internal partial class Planner {
         var origin=itinerary?.Trips.FirstOrDefault()?.From;
         if(origin==null)return;
         NavigateMap(origin.World,"Current route");
+        canvas.FitRoute();
     }
     FrameworkElement MapPage(){
         var aside=new DockPanel{Background=B(Side)};
@@ -73,14 +84,18 @@ internal partial class Planner {
         head.Children.Clear();
         head.Place(Row(Small("−",()=>canvas.Zoom(.65)),Small("+",()=>canvas.Zoom(1.5)),Small("Fit",()=>canvas.Center()),Small("Routes",()=>SelectPage(Routes))),Dock.Right);
         head.Add(readout);
-        foot.Add(T("Scroll to zoom   /   Drag to pan   /   Right-click to save a pin   /   Zoom in to separate nearby points",12,Dim,false,true));
+        const string mapHelp="Scroll to zoom. Drag to pan. Right-click to save a pin.";
+        const string routeHelp="Hover over a number for instructions. Click it to see the step and mark it done.";
+        var help=foot.Add(T(mapHelp,13,Ink,false,true));
+        help.MinHeight=42;
+        canvas.HoverStep=hint=>help.Text=hint!=""?hint:canvas.Guide!=null?routeHelp:mapHelp;
         top.Add(T("World map",21,Ink,true).Sp(0,0,0,10));
-        mapLayers=new[]{"All layers","Current route","My pins","Bases","Base storage"}.Concat(atlas.Points.Select(x=>x.Kind).Distinct().Order()).ToArray();
+        mapLayers=new[]{"All layers","Current route","My pins","Bases","Base storage","Aura habitats"}.Concat(atlas.Points.Select(x=>x.Kind).Distinct().Order()).ToArray();
         var text=Note("",Mint);
         int window=0;
         void Refine(){
             if(settingMap)return;
-            pointPage=0;focusSpot=null;resultsScroll.ScrollToTop();Draw();
+            pointPage=0;focusSpot=null;canvas.PickedStep=-1;resultsScroll.ScrollToTop();Draw();
         }
         void Clear(){speciesLayer=null;Refine();}
         mapRegion=Pick(new[]{"Palpagos","World Tree"},Math.Max(0,Array.IndexOf(worldsList,prefsBook.Region)),i=>{
@@ -92,7 +107,7 @@ internal partial class Planner {
         top.Add(mapTime=Pick(new[]{"Any time","Day available","Night available","Known windows","Unconfirmed"},0,i=>{window=i;Refine();}));
         top.Add(text);
         void Select(Spot p,bool center){
-            focusSpot=p;if(center)canvas.Center(p,p.Kind is "Base storage" or "Bases"?280:Math.Max(9,p.Radius>0?12:22));
+            focusSpot=p;if(center)canvas.PickedStep=-1;if(center)canvas.Center(p,p.Kind is "Base storage" or "Bases"?280:Math.Max(9,p.Radius>0?12:22));
             resultsScroll.ScrollToTop();Draw();
         }
         canvas.PickSpot=p=>Select(p,false);
@@ -107,7 +122,9 @@ internal partial class Planner {
         void Draw(){
             string q=Fold(locationQuery.Text);
             string kind=mapLayers[Math.Max(0,mapLayer.SelectedIndex)];
-            var list=speciesLayer!=null?atlas.Habitat[speciesLayer]:kind=="Current route"?(itinerary?.Trips.Select(l=>l.To)??Enumerable.Empty<Spot>()):AllSpots();
+            var list=speciesLayer!=null?atlas.Habitat[speciesLayer]:kind=="Current route"?TripMarkers().Concat(focusSpot==null?Array.Empty<Spot>():new[]{focusSpot}).DistinctBy(p=>p.Id):AllSpots();
+            if(speciesLayer==null&&kind=="Aura habitats")list=atlas.Routes.AuraSites;
+            else if(speciesLayer==null&&kind=="All layers"&&q=="")list=list.Where(p=>!p.Aura).Concat(atlas.Routes.AuraSites);
             if(kind!="All layers"&&kind!="Current route"&&speciesLayer==null)list=list.Where(x=>x.Kind==kind||kind=="Base storage"&&x.Kind=="Bases");
             list=list.Where(p=>p.World==canvas.World);
             string input=locationQuery.Text;
@@ -115,8 +132,10 @@ internal partial class Planner {
             if(q.Length>0)list=list.Where(p=>p.Matches(q,coords)||coords==null&&(prefsBook.Found.Count>0&&FoundAt(p,q)||PoolMatch(p,input)));
             if(window!=0)list=list.Where(p=>{int w=WindowAt(p);return window switch{1=>w is 1 or 3,2=>w is 2 or 3,3=>w>0,_=>w==0};});
             var a=canvas.Points=list.ToArray();canvas.Selected=focusSpot;
-            canvas.Visited=prefsBook.Done.Where(pair=>pair.Value>DateTime.UtcNow).Select(x=>x.Key).ToHashSet();
-            canvas.PathLines=itinerary?.Trips??new();canvas.InvalidateVisual();
+            canvas.Visited=prefsBook.Done.Where(pair=>pair.Value>DateTime.UtcNow).Select(x=>x.Key).Concat(journal.Effigies).ToHashSet();
+            var active=kind=="Current route"?itinerary?.Guide:null;
+            canvas.Guide=active;help.Text=active==null?mapHelp:routeHelp;
+            canvas.PathLines=kind=="Current route"?itinerary?.Trips??new():new();canvas.InvalidateVisual();
             text.Text=$"{a.Length:N0} locations"+(speciesLayer==null?"":"   ·   "+atlas.Species.GetValueOrDefault(speciesLayer)?.Name);
             body.Children.Clear();pointPage=Math.Clamp(pointPage,0,Math.Max(0,(a.Length-1)/20));
             if(speciesLayer!=null)body.Add(Small("Clear species filter",Clear));
@@ -125,26 +144,51 @@ internal partial class Planner {
                 var p=new Spot{Name="Coordinate",Id="vector-"+q,Kind="Coordinate",X=ny*459-123888,Y=ex*459+158000,World=canvas.World};
                 body.Add(Small("Go to   "+p.Coords,()=>Select(p,true),true));
             }
+            if(active!=null){
+                int up=active.Next;
+                if(up>=0){
+                    var step=active.Steps[up];
+                    body.Add(T("Next   ·   "+step.Number+". "+step.Name,14,Mint,true,true));
+                    body.Add(Note(step.Action,Ink));
+                    body.Add(Buttons(Small("Show step",()=>{
+                        canvas.FocusStep(up);Select(itinerary.Trips[up].To,false);
+                    }),Small("Done",()=>{ToggleStep(itinerary,up);focusSpot=null;canvas.PickedStep=-1;Draw();},true)));
+                }else body.Add(Note("Route complete. "+active.Text.Again,Mint));
+            }
             if(focusSpot is {} hit){
                 var card=Col(T(hit.Name,18,Mint,true,true),Note(hit.Detail,Ink));
+                if(active!=null){
+                    for(int i=0;i<active.Steps.Length;i++){
+                        int n=i;if(itinerary.Trips[n].To.Id!=hit.Id)continue;
+                        var step=active.Steps[n];
+                        card.Add(T($"Step {step.Number}   ·   {step.Name}",14,Mint,true,true).Sp(0,5));
+                        card.Add(Note(step.Move+" "+step.Detail));
+                        card.Add(Note(step.Action,Ink));
+                        card.Add(Small(active.Checked.Contains(n+1)?"Undo step":"Mark step done",()=>{ToggleStep(itinerary,n);Draw();}));
+                    }
+                }
                 EditObservation(card,hit,Draw);
-                if(hit.Note!="")card.Add(Note(hit.Note));
+                if(hit.Aura&&hit.Kind!="Aura habitats")card.Add(Note("One possible species in a shared World Tree aura area. The actual Pal varies."));
+                else if(hit.Note!=""&&hit.Kind!="Habitats")card.Add(Note(hit.Note));
                 if(hit.Radius>0)card.Add(Note($"Possible habitat   ·   {hit.Radius/100:N0} m radius",Lilac));
                 if(hit.Tokens>0)card.Add(Note($"{hit.Tokens} Successful Bounty Tokens",Gold));
                 var buttons=card.Add(new WrapPanel());
-                buttons.Add(Small("Start here",()=>{routeStart=hit;prefsBook.Start=hit.Id;Remember();SelectPage(Routes);}));
+                bool enabled=hit.Kind!="Fast Travel"||AllowedTravel().Available.Contains(hit);
+                if(enabled&&hit.Kind is not ("Unverified position" or "Unverified travel" or "Respawn" or "Dimension warp"))
+                    buttons.Add(Small("Start here",()=>{PinStart(hit);SelectPage(Routes);}));
                 buttons.Add(Small("Copy X, Y",()=>Clipboard.SetText(hit.Coords)));
                 if(LocationWiki(atlas,hit) is {} wiki)buttons.Add(WikiButton(wiki));
-                if(hit.Kind=="Fast Travel")buttons.Add(Small(prefsBook.Locked.Contains(hit.Id)?"Allow travel":"Exclude travel",()=>{
-                    if(!prefsBook.Locked.Remove(hit.Id))prefsBook.Locked.Add(hit.Id);Remember();Draw();}));
+                if(hit.Kind=="Fast Travel")buttons.Add(Small(enabled?"Exclude travel":"Allow travel",()=>{
+                    SetTravel(hit,!enabled);Draw();}));
                 if(!string.IsNullOrEmpty(hit.Pal)&&atlas.Species.TryGetValue(hit.Pal,out var pal))buttons.Add(Small("Palpedia",()=>Open(pal)));
-                if(hit.Kind=="My pins")buttons.Add(Small("Delete pin",()=>{prefsBook.Pins.Remove(hit);if(hit==routeStart)routeStart=null;focusSpot=null;Remember();Draw();}));
-                else if(hit.Kind is not ("Base storage" or "Coordinate" or "Bases"))buttons.Add(Small(canvas.Visited.Contains(hit.Id)?"Reset visit":"Mark visited",()=>{VisitSpot(hit);Draw();}));
+                if(hit.Kind=="My pins")buttons.Add(Small("Delete pin",()=>{prefsBook.Pins.Remove(hit);if(hit==routeStart)PinStart(null);focusSpot=null;Remember();Draw();}));
+                else if(hit.Kind is not ("Base storage" or "Coordinate" or "Bases" or "Entrance")&&!(hit.Kind=="Pal Effigy"&&active!=null))
+                    buttons.Add(Small(VisitLabel(hit),()=>{VisitSpot(hit);Draw();}));
                 if(hit.Kind=="Bases"){
                     buttons.Add(Small("Inspect storage",()=>NavigateMap(hit.World,"Base storage",hit)));
                 }
                 if(hit.Kind=="Base storage"&&storeData?.Bins.FirstOrDefault(b=>b.Pin==hit) is StoreBin bin){
-                    card.Add(Note($"{bin.Contents.Count:N0} occupied slots of {bin.Capacity:N0}",Mint));
+                    card.Add(Note($"{bin.Contents.Count:N0} of {bin.Capacity:N0} slots in use",Mint));
                     foreach(var group in bin.Contents.GroupBy(s=>s.Item,FieldData.CI).OrderBy(g=>atlas.Title(g.Key))){
                         var key=group.Key;
                         var entry=Small($"{group.Sum(s=>(long)s.Amount):N0} × {atlas.Title(key)}",()=>{
@@ -160,12 +204,24 @@ internal partial class Planner {
                 prev.IsEnabled=pointPage>0;next.IsEnabled=(pointPage+1)*20<a.Length;
                 body.Add(Row(prev,next,Note($"Page {pointPage+1:N0} / {(a.Length+19)/20:N0}")));
             }
-            if(a.Length==0)body.Add(Note(kind is "Base storage" or "Bases"?(save==null?"Open a local world to view storage.":stockMessage):"No results in this layer. Try another region or clear the search."));
+            if(a.Length==0)body.Add(Note(kind is "Base storage" or "Bases"?(save==null?"Open a world to see what’s in storage.":stockMessage):"Nothing matches on this layer. Try another region or clear your search."));
             foreach(var p in a.Skip(pointPage*20).Take(20)){
-                var b=Btn(Col(T(p.Name,14,Ink,true),T(p.Kind+"   ·   "+p.Coords,12,canvas.Visited.Contains(p.Id)?Gold:Dim)),()=>Select(p,true),Card,Line,10,51);
+                string prefix=active==null?"":string.Join(" / ",active.Steps.Where(x=>itinerary.Trips[x.Number-1].To.Id==p.Id).Select(x=>x.Number));
+                var b=Btn(Col(T((prefix==""?"":prefix+". ")+p.Name,14,Ink,true),T(p.Kind+"   ·   "+p.Coords,12,canvas.Visited.Contains(p.Id)?Gold:Dim)),()=>Select(p,true),Card,Line,10,51);
                 b.HorizontalContentAlignment=HorizontalAlignment.Stretch;body.Add(b.Sp(0,0,0,5));
             }
         }
+        capturePage[MapTab]=()=>{
+            var view=canvas.View99;var point=focusSpot;string term=locationQuery.Text,kind=speciesLayer;
+            int region=mapRegion.SelectedIndex,layer=mapLayer.SelectedIndex,time=mapTime.SelectedIndex,n=pointPage;
+            return ()=>{
+                settingMap=true;
+                try{mapRegion.SelectedIndex=region;mapLayer.SelectedIndex=layer;mapTime.SelectedIndex=time;
+                    locationQuery.Text=term;focusSpot=point;speciesLayer=kind;pointPage=n;canvas.View99=view;}
+                finally{settingMap=false;}
+                Draw();
+            };
+        };
         paint[MapTab]=Draw;return Split(335,aside,right);
     }
 }

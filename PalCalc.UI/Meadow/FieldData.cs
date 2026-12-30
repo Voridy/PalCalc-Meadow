@@ -28,6 +28,8 @@ internal sealed class FieldCard {
     public string[] Aliases{get;set;}=[];
     public Dictionary<string,string> Facts{get;set;}=new();
     public Dictionary<string,int> Jobs{get;set;}=new();
+    internal string Original="",Imported="",GameAtImport="";
+    internal long RevisionId;
     internal string Section,Search,FoldedName;
     internal void Init(string section){
         Section=section;
@@ -83,7 +85,7 @@ internal sealed class Spot {
     internal bool Matches(string term,(int East,int North)? coords)=>coords is {} xy
         ?Math.Round(East)==xy.East&&Math.Round(North)==xy.North
         :(Search??=UI.Fold(Name+" "+Kind+" "+Note+" "+Pal)).Contains(term);
-    internal bool Aura=>Note.Contains("WorldTreeAura",StringComparison.OrdinalIgnoreCase);
+    internal bool Aura=>Kind=="Aura habitats"||Note.Contains("WorldTreeAura",StringComparison.OrdinalIgnoreCase);
     internal static string Map(double x,double y)=>x>=347351.5&&y< -476400?"worldtree":"palpagos";
     internal double Distance(Spot b)=>Math.Sqrt((X-b.X)*(X-b.X)+(Y-b.Y)*(Y-b.Y))/100;
 }
@@ -102,8 +104,10 @@ internal sealed class FieldData {
     internal StrategyBook Strategy;
     internal FieldCard[] Pals,Items,Skills,Guides,HandbookPages=[];
     internal IEnumerable<FieldCard> Reading=>Guides.Concat(HandbookPages);
+    internal FieldCard[] Chapters=[];
     internal Formula[] Recipes;
     internal Spot[] Points;
+    internal RunCatalog Routes;
     internal Dictionary<string,FieldCard> Goods,Species;
     internal Dictionary<string,Formula[]> Methods;
     internal ILookup<string,FieldCard> Drops;
@@ -112,7 +116,7 @@ internal sealed class FieldData {
     internal static readonly StringComparer CI=StringComparer.OrdinalIgnoreCase;
     internal static readonly Dictionary<string,string> Nodes=new(CI){
         ["CopperOre"]="Ore",["Coal"]="Coal",["CrudeOil"]="Crude Oil",["Pal_crystal_S"]="Paldium",
-        ["Quartz"]="Pure Quartz",["Sulfur"]="Sulfur",["SkyIslandOre"]="Soralite",["Berries"]="Red Berries",["Mushroom"]="Mushrooms",
+        ["Quartz"]="Pure Quartz",["Sulfur"]="Sulfur",["Berries"]="Red Berries",["Mushroom"]="Mushrooms",
         ["BountyProof_1"]="Bounty Targets",["WorldTreeRelic_05"]="World Tree chests",["DogCoin"]="Mimog"
     };
     internal string Title(string id)=>Goods.GetValueOrDefault(id)?.Name??id;
@@ -128,7 +132,7 @@ internal sealed class FieldData {
     static FieldPack Header(ZipArchive z){
         var h=JsonSerializer.Deserialize<FieldPack>(Read(z,"manifest.json",8192));
         if(h?.Schema!=1||h.Game!="1.1"||!Version.TryParse(h.Release,out _)||h.Hashes==null||h.Hashes.Count==0||!h.Hashes.Keys.All(Parts.Contains))
-            throw new InvalidDataException("Requires Meadow schema 1 and Palworld 1.1.");
+            throw new InvalidDataException("Choose a Meadow data pack in format 1 for Palworld 1.1.");
         return h;
     }
     static byte[] Part(ZipArchive z,FieldPack h,string name){
@@ -157,11 +161,11 @@ internal sealed class FieldData {
         if(h.Hashes.ContainsKey("strategy.json"))d.Strategy=StrategyBook.Checked(Part(z,h,"strategy.json"));
         // Field updates can change descriptions, but new playable IDs need a matching solver.
         var unsupported=d.Pals.FirstOrDefault(c=>!PassiveCatalog.Species.ContainsKey(c.Id));
-        if(unsupported!=null)throw new InvalidDataException($"This fieldbook needs a newer Meadow build. Unknown species {unsupported.Id}.");
-        if(d.Pals.Length!=PassiveCatalog.Species.Count)throw new InvalidDataException("The fieldbook roster does not match this Meadow build.");
+        if(unsupported!=null)throw new InvalidDataException($"Unknown species in this pack ({unsupported.Id}). Update Meadow and try opening the pack again.");
+        if(d.Pals.Length!=PassiveCatalog.Species.Count)throw new InvalidDataException("This pack uses a different list of Pals. Choose a pack for this version of Meadow.");
         d.Species=d.Pals.ToDictionary(x=>x.Id,CI);d.Goods=d.Items.ToDictionary(x=>x.Id,CI);
         if(!d.Items.Any(i=>int.TryParse((i.Facts.GetValueOrDefault("Nutrition")??"").Split(' ')[0],out int value)&&value>0))
-            throw new InvalidDataException("This fieldbook has no worker meals.");
+            throw new InvalidDataException("This pack has no meals to compare in Workers.");
         d.Methods=d.Recipes.GroupBy(x=>x.Id,CI).ToDictionary(g=>g.Key,g=>g.ToArray(),CI);
         if(!d.Methods.ContainsKey("Cake")||d.Guides.DistinctBy(x=>x.Id,CI).Count()!=d.Guides.Length||d.Skills.DistinctBy(x=>x.Id,CI).Count()!=d.Skills.Length)
             throw new InvalidDataException("Missing default recipe or duplicate catalog key.");
@@ -172,8 +176,10 @@ internal sealed class FieldData {
             if(!seen.Add(p.Id)||string.IsNullOrWhiteSpace(p.Id)||string.IsNullOrWhiteSpace(p.Name)||p.World is not ("palpagos" or "worldtree")||
                 string.IsNullOrEmpty(p.Kind)||p.Note==null||Math.Abs(p.X)>1.5e6||Math.Abs(p.Y)>1.5e6||p.Radius<0||p.Radius>1e6||p.Window is <0 or >3||p.Tables==null||p.Tables.Any(string.IsNullOrWhiteSpace)||p.Tokens is <0 or >1000)
                 throw new InvalidDataException("Invalid location "+p.Id);
+            RunCatalog.Classify(p);
             p.Search=UI.Fold(p.Name+" "+p.Kind+" "+p.Note+" "+p.Pal);
         }
+        d.Routes=new RunCatalog(d.Points);
         foreach(var r in d.Recipes)if(r.Qty<=0||r.Work<0||r.At==null||r.Cost.Count==0||r.Cost.Any(x=>x.Value<=0||!d.Goods.ContainsKey(x.Key))||!d.Goods.ContainsKey(r.Id))
             throw new InvalidDataException("Unresolved recipe "+r.Id);
         // Preserve map order and only link a location once per loot table.
@@ -181,6 +187,7 @@ internal sealed class FieldData {
         d.LootTables=d.Points.Where(p=>p.Tables.Length>0)
             .SelectMany(p=>p.Tables.Distinct().Select(table=>(table,p))).ToLookup(x=>x.table,x=>x.p);
         d.HandbookPages=Handbook.Build(d);
+        d.Chapters=Planner.ReferencePages(d);
         return d;
     }
     internal static byte[] Merge(byte[] previous,byte[] incoming){
@@ -214,10 +221,17 @@ internal sealed class FieldData {
 
 internal static class WikiPages {
     internal const string FileName="data/wiki.json";
-    internal static List<FieldCard> Load(){
+    internal static List<FieldCard> Legacy(){
         if(!File.Exists(FileName))return new();
         var items=JsonSerializer.Deserialize<List<FieldCard>>(FieldData.SmallFile(FileName,128000000));
-        foreach(var c in items)c.Init("Wiki");
+        if(items==null)throw new InvalidDataException("Empty wiki file.");
+        foreach(var c in items){
+            if(c==null)throw new InvalidDataException("Missing wiki entry.");
+            c.Init("Wiki");
+            var prefix="https://palworld.wiki.gg/wiki/"+Uri.EscapeDataString(c.Name.Replace(' ','_'))+"?oldid=";
+            var src=c.Links.FirstOrDefault(s=>s.StartsWith(prefix,StringComparison.Ordinal));
+            if(src!=null)long.TryParse(src.AsSpan(prefix.Length),out c.RevisionId);
+        }
         return items;
     }
     internal static string Clean(string raw){
@@ -232,10 +246,16 @@ internal static class WikiPages {
         s=System.Net.WebUtility.HtmlDecode(s);
         return edit(s.Replace("'''","").Replace("''","").Replace("==","").Replace("\n* ","\n• "),@"\n\s*\n","\n\n").Trim();
     }
+    internal static FieldCard FromSource(string title,string raw,string revision){
+        if(string.IsNullOrWhiteSpace(title))throw new InvalidDataException("An article is missing its title.");
+        var text=Clean(raw);
+        var card=Article(title,text.Length>1?text:title,revision);
+        card.Original=raw;return card;
+    }
     internal static FieldCard Article(string title,string text,string rev){
         var c=new FieldCard{Id="wiki-"+title,Group="Palworld Wiki  ·  CC BY-SA 4.0",Name=title,Note=text,
             Links=["https://palworld.wiki.gg/wiki/"+Uri.EscapeDataString(title.Replace(' ','_'))+(rev.Length>0?"?oldid="+rev:"")]};
-        c.Init("Wiki");return c;
+        long.TryParse(rev,out c.RevisionId);c.Init("Wiki");return c;
     }
     internal static FieldCard[] Import(string path){
         var list=new List<FieldCard>();
@@ -249,10 +269,9 @@ internal static class WikiPages {
             var v=p.Elements(ns+"revision").LastOrDefault();
             var raw=(string)v?.Element(ns+"text");
             if(string.IsNullOrWhiteSpace(raw)||raw.Length>300000)continue;
-            var body=Clean(raw);if(body.Length<2)continue;
-            list.Add(Article((string)p.Element(ns+"title"),body,(string)v.Element(ns+"id")??""));
+            list.Add(FromSource((string)p.Element(ns+"title"),raw,(string)v.Element(ns+"id")??""));
         }
-        if(list.Count==0)throw new InvalidDataException("No readable main-namespace pages in the MediaWiki export.");
+        if(list.Count==0)throw new InvalidDataException("No readable articles found. Export the wiki’s main article pages and try again.");
         return list.ToArray();
     }
 }

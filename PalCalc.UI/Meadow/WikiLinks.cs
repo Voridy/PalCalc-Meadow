@@ -114,7 +114,7 @@ internal partial class Planner {
     Button WikiButton(FieldCard c)=>WikiButton(WikiLink.For(c));
     Button WikiButton(WikiLink link,string caption="View on Wiki"){
         var content=Row(T(caption,13.5,Blue,true),I("\uE8A7",12,Blue).Sp(7));
-        var b=Btn(content,()=>VisitWiki(link),"#152F43","#2D5271",10,32).Sp(0,0,6,6)
+        var b=Btn(content,()=>VisitWiki(link),"Cool","SelectedEdge",10,32).Sp(0,0,6,6)
             .Tip(caption+" in your default browser\n"+link.Topic+"\n"+link.Url);
         var menu=new ContextMenu();
         var copy=new MenuItem{Header="Copy wiki link"};

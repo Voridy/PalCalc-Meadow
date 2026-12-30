@@ -38,16 +38,16 @@ internal partial class Planner {
         if(updates.Auto&&(DateTime.UtcNow-updates.LastCheck).TotalDays>=1)FetchRelease();
     }
     async void ChangeData(Func<CancellationToken,Task<string>> work){
-        if(!updateGate.Wait(0)){Say("Another data operation is in progress.");return;}
+        if(!updateGate.Wait(0)){Say("Another update is running. Let it finish and try again.");return;}
         using var stop=new CancellationTokenSource();
         pendingUpdate=stop;Say("Checking data…");
         try{Say(await work(stop.Token));}
-        catch(OperationCanceledException){Say("Cancelled or timed out. Existing data is available.");}
+        catch(OperationCanceledException){Say("The update stopped. You can still use your existing data.");}
         catch(Exception e){Say("Update stopped. "+e.Message);}
         finally{pendingUpdate=null;updateGate.Release();}
     }
     static async Task<byte[]> Download(string url,string agent,int max,CancellationToken cancel){
-        if(!Uri.TryCreate(url,UriKind.Absolute,out var uri)||uri.Scheme!="https"||uri.UserInfo.Length>0)throw new IOException("Choose a direct HTTPS address.");
+        if(!Uri.TryCreate(url,UriKind.Absolute,out var uri)||uri.Scheme!="https"||uri.UserInfo.Length>0)throw new IOException("Paste a link that starts with https:// and points directly to the file.");
         // ResponseHeadersRead ends HttpClient's timer once the headers arrive.
         // Keep the same deadline while streaming the actual data as well.
         using var deadline=CancellationTokenSource.CreateLinkedTokenSource(cancel);
@@ -56,7 +56,7 @@ internal partial class Planner {
         request.Headers.UserAgent.ParseAdd(agent);
         using var r=await network.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,cancel).ConfigureAwait(false);
         r.EnsureSuccessStatusCode();
-        if(r.Content.Headers.ContentLength>max)throw new IOException("Download exceeds the size limit.");
+        if(r.Content.Headers.ContentLength>max)throw new IOException("This download is too large. Try a smaller file.");
         await using var s=await r.Content.ReadAsStreamAsync(cancel).ConfigureAwait(false);
         using var buffer=new MemoryStream();
         byte[] piece=new byte[65536];int n;
@@ -69,7 +69,7 @@ internal partial class Planner {
     void FetchRelease()=>ChangeData(async cancel=>{
         updates.LastCheck=DateTime.UtcNow;updates.Store();
         if(string.IsNullOrWhiteSpace(updates.Address))return await SyncCatalog(cancel);
-        var bytes=await Download(updates.Address.Trim(),"Meadow/9.6",FieldData.Max,cancel);
+        var bytes=await Download(updates.Address.Trim(),"Meadow/10.2",FieldData.Max,cancel);
         updates.LastCheck=DateTime.UtcNow;updates.Store();
         return await Task.Run(()=>Install(bytes,cancel));
     });
@@ -80,18 +80,18 @@ internal partial class Planner {
         public int Batches{get;set;}
     }
     async Task<string> SyncWiki(string contact,CancellationToken cancel){
-        if(!Regex.IsMatch(contact,@"^[a-zA-Z0-9_.-]{1,64}$"))throw new ArgumentException("Enter your wiki.gg username for the API user agent.");
+        if(!Regex.IsMatch(contact,@"^[a-zA-Z0-9_.-]{1,64}$"))throw new ArgumentException("Enter your wiki.gg username so the wiki can identify your request.");
         var last=File.Exists(resumeFile)?JsonSerializer.Deserialize<Resume>(FieldData.SmallFile(resumeFile,1024)):new Resume();
         var progress=new Progress<string>(Say);
         var pages=await Task.Run(async ()=>{
-            var all=WikiPages.Load().ToDictionary(c=>c.Id);
+            var pending=new List<FieldCard>();int changed=0;
             var next=last.Next;
             do{
                 cancel.ThrowIfCancellationRequested();
                 string url="https://palworld.wiki.gg/api.php?action=query&format=json&formatversion=2&generator=allpages&gapnamespace=0&gapfilterredir=nonredirects&gaplimit=20&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&maxlag=5";
                 if(next.Length>0&&last.Cursor.Length>0)url+="&continue="+Uri.EscapeDataString(last.Cursor);
                 if(next.Length>0)url+="&gapcontinue="+Uri.EscapeDataString(next);
-                var json=await Download(url,"Meadow/9.6 (User:"+contact+")",8000000,cancel);
+                var json=await Download(url,"Meadow/10.2 (User:"+contact+")",8000000,cancel);
                 using var doc=JsonDocument.Parse(json);
                 var r=doc.RootElement;
                 if(r.TryGetProperty("error",out var err))throw new IOException(err.GetProperty("info").GetString());
@@ -102,37 +102,30 @@ internal partial class Planner {
                     var revision=revisions[0];
                     string content=revision.GetProperty("slots").GetProperty("main").GetProperty("content").GetString();parsed++;
                     if(string.IsNullOrWhiteSpace(content)||content.Length>300000)continue;
-                    string body=WikiPages.Clean(content);
-                    if(body.Length<2)continue;
-                    var card=WikiPages.Article(p.GetProperty("title").GetString(),body,revision.GetProperty("revid").ToString());
-                    all[card.Id]=card;
+                    pending.Add(WikiPages.FromSource(p.GetProperty("title").GetString(),content,revision.GetProperty("revid").ToString()));
                 }
-                if(parsed==0)throw new IOException("Wiki text extracts are unavailable. Use an XML export.");
+                if(parsed==0)throw new IOException("The wiki didn’t return article text. Try importing an XML export instead.");
                 var continuation=r.TryGetProperty("continue",out var ct)&&ct.TryGetProperty("gapcontinue",out var n)?n.GetString():"";
                 last.Cursor=ct.ValueKind==JsonValueKind.Object&&ct.TryGetProperty("continue",out var c)?c.GetString()??"":"";
-                if(next.Length>0&&next==continuation)throw new IOException("No new page cursor returned.");
+                if(next.Length>0&&next==continuation)throw new IOException("The wiki didn’t send the next page of results. Try again later.");
                 next=continuation;last.Batches++;
                 if(next==""||last.Batches%10==0){
-                    WriteArticles(all.Values);last.Next=next;
+                    changed+=ArticleStore.Save(pending,atlas.Info.Game,cancel);pending.Clear();last.Next=next;
                     DiskBudget.Write(resumeFile,JsonSerializer.Serialize(last));
                 }
-                ((IProgress<string>)progress).Report($"Offline wiki   ·   {all.Count:N0} articles   ·   checkpoint every ten batches");
+                ((IProgress<string>)progress).Report($"Offline wiki   ·   {changed:N0} updated   ·   Progress saved every 10 batches");
                 if(next!="")await Task.Delay(2000,cancel);
             }while(next!="");
-            return all.Values.ToList();
+            return ArticleStore.Load();
         },cancel);
         articles=pages;RefreshWiki();
-        return $"Local wiki refreshed   ·   {articles.Count:N0} articles";
-    }
-    static void WriteArticles(IEnumerable<FieldCard> pages){
-        var bytes=JsonSerializer.SerializeToUtf8Bytes(pages);
-        if(bytes.Length>128000000)throw new IOException("This edition exceeds 128 MB of article text. Import a smaller set.");
-        DiskBudget.WriteBytes(WikiPages.FileName,bytes);
+        return $"Offline wiki updated   ·   {articles.Count:N0} articles";
     }
     void RefreshWiki(){
         browserRevision++;
-        wikiCount.Text=$"{articles.Count:N0} imported articles   •   {atlas.Guides.Length} guides   •   {atlas.HandbookPages.Length} reference pages";
-        if(paint.ContainsKey(Wiki))paint[Wiki]();
+        if(wikiCount!=null)wikiCount.Text=$"{articles.Count:N0} imported articles   •   {atlas.Guides.Length} guides   •   {atlas.HandbookPages.Length} reference pages";
+        ResetIndex10();
+        foreach(var i in new[]{Discover,Dex,Items,Wiki})if(activeTab==i&&paint.TryGetValue(i,out var draw))draw();
     }
     FrameworkElement UpdatePage(){
         var left=Col(T("Data Center",22,Ink,true),Note("Local edition   /   "+atlas.Info.Release,Mint),Note("Reference version   ·   Palworld "+atlas.Info.Game+"\nBreeding database   ·   PalCalc v29"));
@@ -140,7 +133,7 @@ internal partial class Planner {
             left.Add(Pair(info.Name,info.Count.ToString("N0"),Mint).Sp(0,7,0,7));
         left.Add(Note($"Catalog source   ·   {atlas.Info.ReferenceDate??"bundled"}\n{Book8.Trades.Length} shop listings   ·   {Book8.Expeditions.Length} expeditions\n{Book8.Progress.Length} progression entries"));
         left.Add(Heading("Storage"));
-        var usage=left.Add(Note(""));left.Add(Note("App folder budget   ·   4 GB\nPack limit   ·   64 MB\nOffline wiki text   ·   128 MB"));
+        var usage=left.Add(Note(""));left.Add(Note("Meadow folder limit   ·   4 GB\nData pack limit   ·   64 MB\nOffline wiki text   ·   128 MB"));
         left.Add(Heading("Credits"));
         left.Add(Small("Credits and licenses",ShowCredits));
         left.Add(Note("PalSphere   ·   https://palsphere.app\nPal Atlas   ·   Ryexha and JenAri\nPalCalc   ·   Tyler Camp and contributors\nDrop notes   ·   helios57\nPalworld Wiki contributors\nPalworld   ·   Pocketpair, Inc."));
@@ -148,7 +141,7 @@ internal partial class Planner {
         var main=new DockPanel();
         var row=main.Place(new DockPanel(),Dock.Top);
         row.Place(Small("Cancel",()=>pendingUpdate?.Cancel()),Dock.Right);
-        updateNotice=row.Add(Note(infoMessage==""?"Offline data ready. No connection required.":infoMessage,Mint));
+        updateNotice=row.Add(Note(infoMessage==""?"Your data is ready to use offline.":infoMessage,Mint));
         var right=Col();main.Add(Scroll(right));
         var files=new WrapPanel();
         files.Add(Small("Install .meadow",()=>{
@@ -162,9 +155,9 @@ internal partial class Planner {
         var modes=new WrapPanel();
         modes.Add(Small("Save address",()=>{updates.Address=url.Text.Trim();updates.Store();Say("Saved locally.");}));
         modes.Add(Small("Check now",()=>{updates.Address=url.Text.Trim();updates.Store();FetchRelease();}));
-        var auto=Tick("Check once a day when Meadow opens",updates.Auto,b=>{updates.Auto=b;updates.Address=url.Text.Trim();updates.Store();});
-        right.Add(Block(Col(T("Offline database",20,Ink,true),Note("Install a full pack or a patch matching this edition. Meadow checks the schema, checksums and recipe references. Use trusted sources only. Restart after changing editions."),files,
-            Form("Optional update address",url),Note("Leave blank to check PalSphere for newer 1.1 item, recipe and Pal data on known IDs. A direct HTTPS .meadow address switches to complete packs including strategy tables. Only public files are requested."),auto,modes)));
+        var auto=Tick("Check for updates once a day at startup",updates.Auto,b=>{updates.Auto=b;updates.Address=url.Text.Trim();updates.Store();});
+        right.Add(Block(Col(T("Offline database",20,Ink,true),Note("Choose a full pack or an update for your current version. Meadow checks the format, file integrity and recipe links. Only install packs you trust. Restart Meadow to use the new data."),files,
+            Form("Optional update address",url),Note("Leave this blank to check PalSphere for updates to known 1.1 items, recipes and Pals. To include strategy guides, paste a direct HTTPS link to a full .meadow pack. Meadow only requests public files."),auto,modes)));
         var user=Edit("",64,"Your wiki.gg username");
         wikiCount=Note("",Mint);RefreshWiki();
         var actions=new WrapPanel();
@@ -172,20 +165,21 @@ internal partial class Planner {
             var f=new OpenFileDialog{Filter="English Palworld Wiki export|*.xml;*.xml.gz"};
             if(f.ShowDialog()==true)ChangeData(async ct=>{
                 var pages=await Task.Run(()=>{
-                    var result=WikiPages.Load().Concat(WikiPages.Import(f.FileName)).GroupBy(x=>x.Id).Select(x=>x.Last()).ToList();
-                    ct.ThrowIfCancellationRequested();WriteArticles(result);return result;
+                    ArticleStore.Save(WikiPages.Import(f.FileName),atlas.Info.Game,ct);
+                    return ArticleStore.Load();
                 });
-                articles=pages;RefreshWiki();return "Wiki text indexed locally.";
+                articles=pages;RefreshWiki();return "You can now search the wiki offline.";
             });
         }));
         actions.Add(Small("Download / resume",()=>ChangeData(ct=>SyncWiki(user.Text.Trim(),ct))));
+        actions.Add(Small("Update one article",()=>UpdateOne10(user.Text.Trim(),"")));
         actions.Add(Small("Read offline",()=>SelectPage(Wiki)));
         actions.Add(WikiButton(WikiLink.Home,"Wiki home"));
         right.Add(Block(Col(T("English wiki text",20,Ink,true),wikiCount,
-            Note("Add a Palworld Wiki Special:Export XML file, or request main-namespace articles from the wiki.gg API. XML templates are simplified. Online access depends on the wiki’s availability. Images and excluded namespaces are skipped."),
-            Form("Wiki.gg username for optional online sync",user),Note("Online sync sends this public account name to wiki.gg as the client contact. It is not saved. Cancel and resume from the last checkpoint."),actions,
+            Note("Import an XML file from the Palworld Wiki’s Special:Export page or download articles from wiki.gg when the site is available. Meadow keeps article text, headings, tables and internal links. Import older articles again to restore their formatting. Artwork is optional. Templates are simplified."),
+            Form("Public wiki.gg username for online updates",user),Note("The wiki receives your public username with each request. Meadow doesn’t save it. If you cancel, you can resume from the last checkpoint."),actions,
             Note("Palworld Wiki contributors  •  CC BY-SA 4.0 where applicable. Read the byline on each imported page. https://creativecommons.org/licenses/by-sa/4.0/"))));
-        right.Add(Block(Col(T("Coverage",18,Ink,true),Note("A map point identifies a possible location, not current loot. Use map cards to record spawn windows and chest contents. Base level, hunger and movement fields use the embedded PalCalc records where available. The reference pack does not replace the solver’s own breeding tables."))));
+        right.Add(Block(Col(T("Coverage",18,Ink,true),Note("Markers show where to look. Use the map to record what you found and when it might return. Base levels, hunger and movement use PalCalc data where available. Updating this pack leaves the breeding tables unchanged."))));
         paint[DataTab]=()=>{
             try{
                 long bytes=new DirectoryInfo(Entry.root).EnumerateFiles("*",new EnumerationOptions{RecurseSubdirectories=true,AttributesToSkip=FileAttributes.ReparsePoint}).Sum(f=>f.Length);

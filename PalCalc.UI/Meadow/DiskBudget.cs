@@ -35,8 +35,19 @@ internal static class DiskBudget
             upperBound = Scan();
             initialized = true;
         }
-        if (!Fits(upperBound,charge)) throw new IOException("Meadow reached its 4 GB folder budget. No additional data was saved. Close Meadow and move old cache files out of App before retrying.");
+        if (!Fits(upperBound,charge)) throw new IOException("Your Meadow folder has reached 4 GB. Nothing new was saved. Close Meadow, move old cache files out of the App folder and try again.");
         upperBound += charge;
+    }
+
+    // SQLite manages its own temporary journal. Include it in the folder budget
+    // before a batch and refresh the cached size before the next regular write.
+    internal static void CheckRoom(long bytes)
+    {
+        lock(gate)
+        {
+            initialized=false;
+            if (!Fits(Scan(),bytes)) throw new IOException("Not enough room in Meadow’s 4 GB folder allowance.");
+        }
     }
 
     internal static void Copy(string source,string target)

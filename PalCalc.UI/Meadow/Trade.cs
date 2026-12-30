@@ -30,7 +30,7 @@ internal partial class Planner {
         int money=0,seller=0,page=0,mode=0;
         string query=Fold(shopFocus),initial=shopFocus;shopFocus="";
         bool affordable=false;
-        var qty=Edit("1",8,"Units to purchase before inventory");
+        var qty=Edit("1",8,"How many you want to buy before counting your inventory");
         var discount=Edit("0",5,"Gold discount in percent");
         var wallet=Edit("",12,"Optional wallet balance for the selected currency");
         var daily=Edit("",9,"Measured currency per hour");
@@ -51,19 +51,20 @@ internal partial class Planner {
         pick=DropList(atlas.Items.Select(i=>i.Name).Order().ToArray(),product.Name,v=>{product=Product(v);Restore();Refresh();});
         shops=Col(box.Sp(0,4,0,10),Form("Currency",Pick(currencies,0,i=>{money=i;wallet.Clear();daily.Clear();Refresh();})),
             Form("Seller",Pick(sellers,0,i=>{seller=i;Refresh();})),
-            Cells(Form("Buy qty",qty),Form("Gold −%",discount)),
-            Form("Balance override",wallet),Form("Earned per hour",daily),
-            Note("Select one currency to override its scanned balance or use a measured earning rate."),
+            Cells(Form("How many",qty),Form("Gold −%",discount)),
+            Form("My balance",wallet),Form("Earned per hour",daily),
+            Note("Choose a currency first, then enter your balance or how much you earn per hour."),
             Tick("Affordable only",false,b=>{affordable=b;Refresh();}));
-        farm=Col(Form("Product",pick),Cells(Form("Sell each",sale),Form("Value %",goldShare)),
+        farm=Col(Form("Product",pick),Cells(Form("Price each",sale),Form("Value %",goldShare)),
             Cells(Form("Units / h",pace),Form("Input / unit",cost)),Form("Fixed costs / h",overhead),
-            Note("Blank inputs use the selected recipe and cost of raw materials. Saved vendor payouts override the value estimate. Hourly volume starts at the planned production rate."));
+            Note("Leave costs blank to use the recipe and material prices. Meadow uses saved sale prices when available and starts with the hourly amount in your production plan."));
         viewPicker=Pick(new[]{"Merchant comparison","Farm profitability","Bounty payouts","Merchant locations"},0,i=>{mode=i;Refresh();});
         left.Add(Form("View",viewPicker));
         left.Add(shops);left.Add(farm);
         left.Add(Small("Recalculate",Refresh,true));
         left.Add(Heading("Farming routes"));
-        left.Add(Buttons(Small("Mimog",()=>UseSource("Mimog")),Small("Bounties",()=>UseSource("Bounty Targets")),Small("Production",()=>SelectPage(ProductionTab))));
+        left.Add(Buttons(Small("Legendary visitors",()=>Farm("V1"),true),Small("Shop runs",()=>Farm("T1"))));
+        left.Add(Buttons(Small("Mimog",()=>Farm("M1")),Small("Bounties",()=>UseSource("Bounty Targets")),Small("Production",()=>SelectPage(ProductionTab))));
         if(initial!="")search.Text=initial;
         void Refresh(){page=0;Show();}
         void Show(){
@@ -79,7 +80,7 @@ internal partial class Planner {
                     if(money>0&&wallet.Text!="")balances[currencies[money]]=(long)Num(wallet.Text,0,999999999999,"Wallet balance");
                     var funds=Col(T("Currency balances",17,Ink,true));
                     foreach(var kv in balances)funds.Add(Pair(kv.Key+(wallet.Text!=""&&money>0&&currencies[money]==kv.Key?" *":""),kv.Value.ToString("N0"),Mint));
-                    funds.Add(Note("Scanned storage only. A star marks a manual balance. Pal prices are reference quotes and vary by level. Caravan stock rotates."));
+                    funds.Add(Note("Balances come from storage. A star marks an amount you entered. Pal prices vary by level, and caravan stock changes."));
                     right.Add(Block(funds));
                     var quotes=Book8.Trades.Where(x=>(money==0||x.Currency==currencies[money])&&(seller==0||x.Shop==sellers[seller])
                         &&(query==""||Fold(x.Name+x.Shop+x.Currency).Contains(query)))
@@ -121,30 +122,30 @@ internal partial class Planner {
                     var sellers8=Book8.Trades.Where(x=>!x.Pal&&x.Name==product.Name&&x.Currency=="Gold Coin").OrderBy(x=>(double)x.Price/x.Qty).ToArray();
                     right.Add(Buttons(Small("Remember payout",()=>{SaveOpt("quote|"+product.Id,value.ToString("R",CultureInfo.InvariantCulture));Restore();Refresh();}),
                         Small("Forget payout",()=>{SaveOpt("quote|"+product.Id,"");Restore();Refresh();})));
-                    right.Add(Note((sale.Text==""?"Estimated price":SavedOpt("quote|"+product.Id,"")==sale.Text?"Saved price":"Entered price")+"   /   "+(cost.Text!=""?"Manual cost":batch.Steps.First().Method==null?"Raw item, zero input cost assumed":$"Raw inputs valued at {automatic:N2} gold per output")+
-                        (batch.Steps.First().Method!=null&&buyInputs!=null?$"   ·   {buyInputs:N2} each if buying input bundles":"")));
-                    if(unknown>0&&cost.Text=="")right.Add(Note($"{unknown} unpriced inputs count as zero. The margin is an upper estimate. Set a manual unit cost.",Gold));
+                    right.Add(Note((sale.Text==""?"Estimated price":SavedOpt("quote|"+product.Id,"")==sale.Text?"Saved price":"Entered price")+"   /   "+(cost.Text!=""?"Manual cost":batch.Steps.First().Method==null?"No recipe costs included for this raw material":$"Ingredients cost {automatic:N2} gold per item")+
+                        (batch.Steps.First().Method!=null&&buyInputs!=null?$"   ·   {buyInputs:N2} each if you buy ingredients in bundles":"")));
+                    if(unknown>0&&cost.Text=="")right.Add(Note($"Meadow counted {unknown} ingredients with unknown prices as free. Your profit may be lower. Enter the cost per item for a better estimate.",Gold));
                     right.Add(Banner($"{net:N1} gold / h   ·   {product.Name}",$"Sell for {value:N2} each   ·   {units:N1} units/h   ·   Break-even price {per+fixedCost/units:N2}.",net<0?Gold:Mint));
                     if(sellers8.FirstOrDefault() is {} buy){
                         var unit=(double)buy.Price/buy.Qty;
                         right.Add(Block(Col(T("Farm or buy",18,Ink,true),Note($"Cheapest listed gold offer   ·   {buy.Shop}   ·   {unit:N2} each"),
-                            Pair("Avoided spend / h",((unit-per)*units-fixedCost).ToString("N1"),Mint))));
+                            Pair("Gold saved per hour",((unit-per)*units-fixedCost).ToString("N1"),Mint))));
                     }
                     right.Add(Buttons(Small("Compare offers",()=>PriceCheck(product.Name)),Small("Item details",()=>Open(product)),WikiButton(product),
                         Small("Add 1 hour to goal",()=>AppendTask(ItemTask(product,(int)Math.Ceiling(units))),true)));
-                    right.Add(Heading("Production flows   ·   surplus value / h"));
-                    if(desk.Lines.Count==0)right.Add(Note("Add make and use rates in Production to compare your farms."));
+                    right.Add(Heading("What your surplus is worth per hour"));
+                    if(desk.Lines.Count==0)right.Add(Note("In Production, enter how much each farm makes and uses per hour to compare them here."));
                     foreach(var line in desk.Lines.GroupBy(x=>x.Item).Select(g=>(key:g.Key,net:g.Sum(x=>x.Made-x.Spent))).Where(x=>atlas.Goods.ContainsKey(x.key))
                         .Select(x=>(it:atlas.Goods[x.key],x.net,v:x.net*SaleValue(atlas.Goods[x.key]))).OrderByDescending(x=>x.v).Take(40))
                         right.Add(Pair(line.it.Name+$"  × {line.net:N1}",$"{line.v:N1}",line.v>=0?Mint:Gold));
-                    right.Add(Note("This comparison values each net flow independently before overhead. Some goods cannot be sold."));
+                    right.Add(Note("Each item’s value is shown separately, before fixed costs. Some items can’t be sold."));
                 }else{
                     bool bounty=mode==2;
                     var spots=atlas.Points.Where(p=>bounty?p.Kind=="Bounty Targets":p.Kind=="Merchant"||p.Kind=="Pal Merchant")
                         .OrderByDescending(p=>p.Tokens).ThenBy(p=>p.Level).ThenBy(p=>p.Name).ToArray();
                     var unit=Book8.Trades.First(x=>x.Currency=="Successful Bounty Token"&&x.Name=="Gold Coin");
                     right.Add(Banner(bounty?$"{spots.Sum(x=>x.Tokens):N0} tokens   ·   {spots.Length} targets":$"{spots.Length} merchant markers",
-                        bounty?$"One clear of each listed target. Gold alternative at the bounty exchange is {unit.Qty:N0} per {unit.Price} token.":"These are map pins. A pin may host changing stock."));
+                        bounty?$"Assumes you beat each target once. Trade {unit.Price} token{(unit.Price==1?"":"s")} for {unit.Qty:N0} gold.":"These pins show where to look for merchants. What they sell can change."));
                     Paging(right,spots.Length,page,10,i=>{page=i;Show();});
                     foreach(var p in spots.Skip(page*10).Take(10))right.Add(PagerBar(p.Name,p.Coords+(bounty?$"    ·    Lv {p.Level}   ·   {p.Tokens} tokens   ·   {p.Tokens*unit.Qty/unit.Price:N0} gold equivalent":""),
                         Buttons(Small("Map",()=>Locate(p)),Small("Add stop",()=>AppendTask(VisitTask(p))))));

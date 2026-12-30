@@ -32,7 +32,7 @@ internal partial class Planner {
             .Select(x=>x.Kind=="Pal"?"Find "+x.Label:x.Label).ToList();
         var operations=refs.OfType<SurgeryTablePalReference>().ToList();
         foreach(var op in operations)lines.Add(op.Pal.Name+"   ·   "+string.Join(", ",op.Operations.Select(o=>o.ToString())));
-        if(lines.Count==0)lines.Add("Already available in this breeding pool. Check other reservations and the required number of copies.");
+        if(lines.Count==0)lines.Add("You already have a match. Check how many you need and whether another task is using the same Pal.");
         return new(result.NumEggs-result.NumSpecialCakes,result.NumSpecialCakes,result.DisplayedResult.TotalCost,
             lines.ToArray(),refs.OfType<WildPalReference>().Select(x=>x.Pal.InternalName).Distinct().ToArray(),storeData?.Modified.Ticks??0,Consumed(operations),OptimizeCost);
     }
@@ -53,13 +53,13 @@ internal partial class Planner {
                 if(!portraits.ContainsKey(t.Id)||Unresolved(t)!=null){misses.Add(t.Label+" ("+(Unresolved(t)??"unknown target")+")");continue;}
                 var need=initialPlan.Rows.FirstOrDefault(r=>ReferenceEquals(r.Task,t));
                 if(need==null||!NeedsPath(need))continue;
-                goalReport=$"Solving {solved+misses.Count+1} / {work.Length}    ·    {t.Label}. Open Breeding to inspect progress.";Redraw();
+                goalReport=$"Looking for {t.Label}   ·   {solved+misses.Count+1} of {work.Length}. Open Breeding to follow the search.";Redraw();
                 if(!BreedGoal(t,false)){misses.Add(t.Label+" (target unavailable)");continue;}
-                if(!CanRun||spec.TargetPal?.ModelObject.InternalName!=t.Id){misses.Add(t.Label+" (review solver settings)");continue;}
+                if(!CanRun||spec.TargetPal?.ModelObject.InternalName!=t.Id){misses.Add(t.Label+" (check your breeding settings)");continue;}
                 var previous=controls.CurrentJob;
                 var policy=SurgeryPolicy(stock,need.ToBreed,t.WorkJob>=0);
                 RunWith(policy);goalJob=controls.CurrentJob;
-                if(goalJob==null||goalJob==previous){misses.Add(t.Label+" (solver unavailable)");continue;}
+                if(goalJob==null||goalJob==previous){misses.Add(t.Label+" (couldn’t start the search)");continue;}
                 var job=goalJob;
                 while((job.IsActive||solverInUse)&&Valid()&&!goalStop)await Task.Delay(125);
                 if(!Valid()||goalStop)break;
@@ -72,7 +72,7 @@ internal partial class Planner {
                     // A completed search can invalidate an older quote, particularly
                     // when another seat has already consumed the only implant.
                     if(t.Path!=null){mission.Tasks[slot]=t with{Path=null};PersistDesk();}
-                    misses.Add(t.Label+" (no route)");continue;
+                    misses.Add(t.Label+" (no route · "+ReviewRequirements().Brief()+")");continue;
                 }
                 var path=PathQuote(best);
                 if(path.Normal<0||path.Special<0||path.Normal+path.Special>999999999){misses.Add(t.Label+" (estimate out of range)");continue;}

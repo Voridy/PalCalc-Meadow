@@ -229,6 +229,8 @@ namespace PalCalc.Solver.Processing
                 if (p.Item1.NumTotalBreedingSteps + p.Item2.NumTotalBreedingSteps >= settings.MaxBreedingSteps) continue;
                 if (p.Item1.TotalCost + p.Item2.TotalCost > settings.MaxSurgeryCost) continue;
 
+                if (controller.Preview is { Requested: true } preview)
+                    preview.Sample(p.Item1, p.Item2);
                 var breedingResults = species.Children(p.Item1.Pal,p.Item2.Pal);
 
                 {

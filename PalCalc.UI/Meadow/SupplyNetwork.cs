@@ -14,7 +14,7 @@ internal static class SupplyNetwork {
         run.Inputs.Select(k=>new Flow(k.Key,0,k.Value)).Append(new Flow(run.Item,run.Output,0)))
         .GroupBy(x=>x.Item,FieldData.CI).Select(g=>new Flow(g.Key,g.Sum(x=>x.Made),g.Sum(x=>x.Spent))).ToList();
     internal static (List<Balance> Balances,List<Delivery> Products) Simulate(IEnumerable<Flow> plan,List<ProcessLine> runs,double hours,Dictionary<string,long> supplies){
-        if(hours<=0||runs.Count>512)throw new ArgumentException("Use a positive duration and up to 512 linked recipe steps.");
+        if(hours<=0||runs.Count>512)throw new ArgumentException("Enter a time above zero and use 512 recipe steps or fewer.");
         var nominal=Forecast.Model(plan,hours,supplies);
         var goods=nominal.Select(x=>x.Id).ToArray();
         var index=goods.Select((s,i)=>(s,i)).ToDictionary(x=>x.s,x=>x.i,FieldData.CI);
@@ -22,7 +22,7 @@ internal static class SupplyNetwork {
         var incoming=nominal.Select(x=>x.Made).ToArray();var outgoing=nominal.Select(x=>x.Used).ToArray();
         int N=goods.Length;
         var graph=Enumerable.Range(0,N).Select(_=>new HashSet<int>()).ToArray();
-        int Id(string k)=>index.TryGetValue(k,out int i)?i:throw new ArgumentException("An input row is missing. Re-add the recipe.");
+        int Id(string k)=>index.TryGetValue(k,out int i)?i:throw new ArgumentException("An ingredient is missing from your plan. Add the recipe again.");
         var nodes=runs.Select(x=>(key:Id(x.Item),output:x.Output,needs:x.Inputs.Select(k=>(key:Id(k.Key),qty:k.Value)).ToArray())).ToArray();
         foreach(var node in nodes){
             incoming[node.key]-=node.output;
@@ -30,10 +30,10 @@ internal static class SupplyNetwork {
                 outgoing[t.key]-=t.qty;graph[node.key].Add(t.key);
             }
         }
-        if(incoming.Concat(outgoing).Any(x=>x< -1e-7))throw new ArgumentException("A manual total is lower than its linked recipe rate.");
+        if(incoming.Concat(outgoing).Any(x=>x< -1e-7))throw new ArgumentException("One of your recipes needs more than the amount you entered.");
         var state=new int[N];
         void Check(int p){
-            if(state[p]==1)throw new ArgumentException("Recipes form a loop. Supply one ingredient separately.");
+            if(state[p]==1)throw new ArgumentException("These recipes depend on each other. Gather or buy one ingredient separately.");
             if(state[p]==2)return;
             state[p]=1;foreach(int k in graph[p])Check(k);state[p]=2;
         }
@@ -44,7 +44,7 @@ internal static class SupplyNetwork {
         var canGrow=new bool[nodes.Length];var remaining=new double[N];
         int phase=0;
         for(double elapsed=0;elapsed<hours-1e-10;){
-            if(++phase>2*N+20)throw new ArgumentException("Too many supply transitions. Reduce the number of linked chains.");
+            if(++phase>2*N+20)throw new ArgumentException("Try linking fewer recipes in this plan.");
             Array.Fill(scales,1d);
             // At an empty buffer external demand has priority. Restrict all
             // consumers of the scarce input by the same fraction at each step.
@@ -62,7 +62,7 @@ internal static class SupplyNetwork {
                     if(factor<1-1e-12&&scales[j]>0){change=true;scales[j]*=factor;}
                 }
                 if(!change)break;
-                if(pass>nodes.Length+3)throw new ArgumentException("Split this supply network into smaller plans.");
+                if(pass>nodes.Length+3)throw new ArgumentException("Split these recipes into smaller plans.");
             }
             // The first pass only shrinks rates. A blocked line may have yielded part
             // of a second input. Redistribute its spare capacity in simultaneous rounds,

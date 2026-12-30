@@ -1,0 +1,111 @@
+MEADOW 10.1    /    Farming runs    /    29 December 2026
+
+Open Routes and choose Browse farming runs. Search by material, Pal or region.
+Choose a run to see its purpose, preparation, method and when to return.
+Quick guide keeps the essentials visible. Open the extra details for a first lap.
+
+Following the numbers
+
+  • Leave Start on Auto to compare the available statues. You can also use
+    a statue you have unlocked, a base, a pin or your current coordinates.
+  • S marks your start. Follow the numbered stops in order. Hover over
+    a number in the list or on the map for directions and the task there.
+    Select a map number to keep the instructions open in the side panel.
+    If numbers overlap, follow the short lines back to the actual locations.
+  • A dotted link between statues represents fast travel. Terrain, loading,
+    accessibility and time spent looking for a spawn can change travel times.
+    Heights, distances and search circles are approximate.
+  • Mark a step done to highlight the next one. Select it again in the list
+    to undo it. A mine entrance, exit or return trip can have its own
+    number. Only the target counts toward your goal.
+  • Copy directions includes your stop order and return advice. Rebuilding
+    a route clears the lap. Save directions first if you want that order.
+
+Comparing runs
+
+Start the optional timer before leaving. Enter your total loot so far, even
+if it is zero. The rate uses that total and your elapsed time. Marking the
+last step done stops the clock. New lap resets the timer, steps and total.
+Meadow does not watch your character, read a live inventory or detect spawns.
+
+Mark visited starts a reminder for that location. You can turn reminders on
+for future checked stops. Reset visit clears one. Skip recent visits leaves
+those places out of the next plan. Visit times and the lap are independent.
+For ore, 30 minutes is a suggested first check on normal settings. Adjust the
+interval to what you see in your world. Other drops and visitors can vary.
+The world’s resource respawn setting can affect when deposits come back.
+Collected effigies stay checked for the selected player or group. To undo,
+turn off Skip recent visits, build the run and undo that step.
+
+Why did Glistening hunt keep saying Anubis?
+
+The 10.0 fieldbook lists 72 possible species for each of 21 World Tree aura
+areas. The old planner kept the first species on each list. It happened to
+be Anubis. The planner now shows a single search area, a nearby landmark
+and a direction. Look for a level 80 Pal with a blue aura. Catch or defeat
+it and check your drops. Keep moving if the area is empty. Neither a sighting
+nor a Glistening Ancient Relic is guaranteed. Chest checks and fixed Alpha
+encounters have their own guides. Use the alternative under the last stop
+if you want to try another method.
+
+What changed in the catalog
+
+See Route-review-10.1.csv for the old name, decision, destination, purpose
+and repeat advice for each of the 139 previous entries. There are now
+130 guides covering 635 target stops across all runs. Counts can include
+a place used in two different methods.
+
+  • Six entries folded into other guides. Two nearby merchant positions
+    now appear under the grassland setup. The short sulfur and coal checks
+    now use the corresponding mining guides. Ribbuny and Dazzi are secondary
+    targets in the Petallia and Dumud areas.
+  • Three entries retired. The third sanctuary flower survey relied on
+    chest markers. Two visitor claims lacked reliable placement evidence.
+  • The remaining guides describe a useful task, including single-stop
+    surveys. Placement checks explain what to verify before committing a
+    base. A possible visitor, chest, cave or wild Pal can be absent.
+  • Links to merged guides follow the surviving run. Saved copies of older
+    directions remain historical text. Build a new route for current advice.
+
+Evidence and limits
+
+Route geometry, named encounters, habitat tables, recipes and drops were
+checked against the included fieldbook and the methods in Changes-9.7.txt.
+The guide combines mapped points, approximate surveys and community reports.
+Player reports can suggest places to check. They cannot establish guaranteed
+spawns, rates or visit schedules. Automated checks exercise the route
+planner and instructions. They do not play through a world.
+
+Additional references used to review the methods
+
+World Tree areas and reports of the aura
+https://pindrop.gg/palworld/guides/palworld-glistening-ancient-relic-farm
+https://www.reddit.com/r/Palworld/comments/1vcowf3/
+
+Mining, hidden deposits and resource timing
+https://www.vietrpg.com/en/guides/palworld/resources/soralite
+https://www.palmods.gg/guides/farming/soralite
+https://cardnexus.app/palworld/game/paloxite
+https://www.vietrpg.com/en/guides/palworld/resources/hexolite-quartz
+https://paldb.cc/Chromite
+https://palworld.wiki.gg/wiki/Ores
+https://palworld.wiki.gg/wiki/Nightstar_Sand
+https://palworld.wiki.gg/wiki/Charcoal
+https://docs.palworldgame.com/settings-and-operation/configuration/
+https://supercraft.host/wiki/palworld/server_settings/
+https://www.palworld.tools/guides/item-respawn-timers
+
+Hunts, rewards and collection
+https://palworld.wiki.gg/wiki/Dog_Coin
+https://palworld.wiki.gg/wiki/Pal_Effigies
+https://palworld.wiki.gg/wiki/Medal_Merchant
+https://palworld.wiki.gg/wiki/Bounty_Targets
+https://palworld.wiki.gg/wiki/Beautiful_Flower
+https://paldb.cc/en/Petallia
+https://palworld.wiki.gg/wiki/CandleGhost
+https://paldb.gg/where-to-get/crude-oil/
+https://www.youtube.com/watch?v=zJ5FN1PkrZE
+
+Community observations on visitors
+https://www.reddit.com/r/Palworld/comments/1val33t/
+https://www.reddit.com/r/Palworld/comments/1wtrvfg/

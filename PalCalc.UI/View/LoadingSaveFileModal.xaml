@@ -27,7 +27,7 @@
         <TextBlock Text="{Binding Value}" HorizontalAlignment="Center" VerticalAlignment="Center" />
 
         <ContentControl ContentTemplate="{DynamicResource {x:Static adonisUi:Templates.LoadingCircle}}"
-                        Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                        Foreground="{DynamicResource Meadow.Mint}"
                         Width="20"
                         Height="20"
                         Focusable="False"

@@ -1,4 +1,4 @@
-# Build and verify Meadow 9.6
+# Build and verify Meadow 10.2
 
 The standard SDK project includes the Meadow UI. The package builder creates a new Windows x64 apphost, WPF application, libraries, launcher and fieldbook from this source tree. Both map images and the native save reader dependency come from the checked-in inputs. No earlier App folder or local game is required.
 
@@ -23,8 +23,8 @@ The default output folder is output. Pass --out with a new directory for a secon
 1. Rebuild the original model and solver tests. Reject skipped or failed cases.
 2. Publish Release_NoBundle for win-x64. Keep the apphost's internal target PalCalc.UI.dll and name the executable Meadow.exe. Compile the outer .NET Framework 4.8 launcher separately.
 3. Recreate the local fieldbook and check every inner record. Include both offline maps, native decompression library and notices. Verify independent binary hashes against the recorded upstream inputs.
-4. Run Meadow.Audit against the packaged fieldbook. The --stability mode exercises shared application code and selected methods in the published DLLs. It uses a disposable profile and synthetic GVAS header. The standard run recalculates worker, combat and passive exports.
-5. On Windows, run the UI tests, launch an isolated MEADOW_QA build and check the actual release ZIP through the outer launcher. The latter validates opening the world picker, data pack, maps and species. A manual smoke command from an isolated extracted release is shown below.
+4. Run Meadow.Audit against the packaged fieldbook. The --stability mode exercises shared application code and selected methods in the published DLLs. It uses a disposable profile and synthetic GVAS header. The loader audit checks all 72 style, motion, details and notification combinations, pass restarts, timing and progress bounds. The appearance audit checks theme files, color conversions, contrast, saved selections and OLED mode. The encyclopedia audit uses temporary databases to check legacy import, full-text search, fallback word indexing, revision protection, rollover and rollback. It also checks article parsing, numeric table sorting, supply states and theme contrast. Windows uses the built-in winsqlite3.dll and the Linux audit requires libsqlite3.so.0. The standard run recalculates worker, combat and passive exports.
+5. On Windows, run the UI tests, launch an isolated MEADOW_QA build and check the actual release ZIP through the outer launcher. The isolated QA build checks encyclopedia categories, a recipe, a sample article and table sorting. It renders all six loader previews and checks live brush updates, interrupted transitions, toggling the palette and editing both colors. The final ZIP smoke test validates opening the world picker, data pack, maps and species. A manual smoke command from an isolated extracted release is shown below.
 
 ~~~powershell
 (Start-Process -FilePath '.\Meadow.exe' -ArgumentList '--smoke' -Wait -PassThru).ExitCode

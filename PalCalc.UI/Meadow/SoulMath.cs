@@ -65,6 +65,6 @@ internal sealed class SoulPlan
             }
         }
         if(!combine){Additional=Math.Max(0,-Left[3]);Left[3]+=Additional;}
-        if(Left.Any(v=>v<0))throw new InvalidOperationException("Insufficient soul balance");
+        if(Left.Any(v=>v<0))throw new InvalidOperationException("You don’t have enough souls.");
     }
 }

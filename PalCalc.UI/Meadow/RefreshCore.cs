@@ -51,11 +51,11 @@ internal static class StableImport
             var stamp=fingerprint();
             if(previous==stamp) return ((T?)null,stamp);
             await Task.Delay(settleMs,cancel).ConfigureAwait(false);
-            if(stamp!=fingerprint())throw new IOException("The save is being updated.");
+            if(stamp!=fingerprint())throw new IOException("Your world is still saving. Try again in a moment.");
             cancel.ThrowIfCancellationRequested();
             var data=parse()??throw new InvalidDataException("Incomplete save.");
             cancel.ThrowIfCancellationRequested();
-            if(stamp!=fingerprint())throw new IOException("The save changed during import.");
+            if(stamp!=fingerprint())throw new IOException("The save changed while Meadow was reading it. Try refreshing again.");
             return (data,stamp);
         },cancel);
 }

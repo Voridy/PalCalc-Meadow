@@ -13,7 +13,7 @@ internal partial class Planner {
     // command for this viewer. Keep legal terms accessible when offline.
     void ShowCredits(){
         var home=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,".."));
-        var docs=new List<string>{"CREDITS.txt","LICENSE.txt","REFERENCES.txt","Notices/Libraries/INDEX.txt","Notices/Changes-9.6.txt","Notices/Changes-9.5.txt"};
+        var docs=new List<string>{"CREDITS.txt","LICENSE.txt","REFERENCES.txt","Notices/Libraries/INDEX.txt","Notices/Changes-10.2.txt","Notices/Changes-10.1.txt","Notices/Changes-10.0.txt","Notices/Changes-9.9.txt","Notices/Changes-9.8.txt","Notices/Changes-9.7.txt","Notices/Changes-9.6.txt","Notices/Changes-9.5.txt"};
         var notes=Path.Combine(home,"Notices");
         try{
             if(Directory.Exists(notes))docs.AddRange(Directory.EnumerateFiles(notes,"*",SearchOption.AllDirectories)
@@ -21,7 +21,7 @@ internal partial class Planner {
                 .Select(f=>Path.GetRelativePath(home,f).Replace('\\','/')).OrderBy(f=>f));
         }catch(IOException){}catch(UnauthorizedAccessException){}
         docs=docs.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        var win=new Window{Title="Meadow 9.6   /   Credits and licenses",Owner=Window.GetWindow(host),
+        var win=new Window{Title="Meadow 10.2   /   Credits and licenses",Owner=Window.GetWindow(host),
             WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=Math.Min(860,SystemParameters.WorkArea.Width*.92),
             Height=Math.Min(720,SystemParameters.WorkArea.Height*.88),Background=B(Bg)};
         var panel=new DockPanel{Margin=new Thickness(20)};

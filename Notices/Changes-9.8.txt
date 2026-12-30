@@ -1,0 +1,94 @@
+Meadow 9.8    /    Breeding, appearance and clearer instructions
+29 December 2026    ·    Windows x64
+
+What changed in this revision
+
+Each of the 139 farming runs now has its own tip. Open Workers to see
+how close the top Pals are and whether your food settings change their
+ranking. The English guides, settings, search results and messages now
+explain what to do next. This update keeps your existing calculations
+and saved settings.
+
+Breeding loaders
+
+Open a world and go to Settings > Breeding loader for the preview. Its
+example data is separate from your save. During a search, the dropdown
+changes the loader without changing your target or restarting the job.
+
+Breeding Tree shows the target above a sampled pair being considered.
+The pair may contribute an intermediate Pal. Empty slots mean that the
+solver has yet to supply a pair for the pass.
+Orbital lights the inner ring for preparation, the middle ring for search
+and the outer ring for ranking and publication.
+Minimalist keeps the portrait, time and pass progress together.
+Technical shows the counters below. Details adds them to the other styles.
+Egg Incubation cracks the shell in stages. Successful searches reveal the
+target without delaying access to results.
+Original keeps the two PalCalc bars. Its top bar tracks solver stages.
+
+Understanding progress
+
+The pass percentage counts parent pairs against the current batch of work.
+Future passes can grow, end early or restart with a larger step budget.
+Time is elapsed wall time, including pauses. Pairs checked includes work
+across passes and retries. Filtered early is the subset excluded by the
+accelerated prefilter. Classic bypasses this filter. Depth is the current
+expansion pass. The step budget limits total breedings for one path.
+CPU is the average for Meadow across all logical processors since search
+start. RAM is the Meadow process working set at the latest solver sample.
+The provisional candidate has the lowest breeding effort among matching
+routes observed by the accumulator. Final checks can remove that match.
+Cached and instant runs go straight to results without an artificial wait.
+
+Motion can be Off, Gentle or Full. Windows reduced motion and high contrast
+disable the effects. Settings persist in App\data\meadow-loaders.json.
+Background completion notices stay inside Meadow. Click the notice to
+return to Breeding or use the close button to stay on the current tab.
+
+Quick palette
+
+The palette starts visible at the top of the main window. The outer
+circle shows the background, the center shows the accent and the ring
+marks the current theme. Click to apply and remember a theme. Move the
+mouse wheel over the row or use its arrows to reveal more colors.
+
+To avoid accidental changes, turn off Show quick palette in Settings
+or in Appearance. The Appearance menu remains available. A selection
+applies across worlds, Explore offline and the standalone calculator.
+The app stores appearance locally in App\data\meadow-appearance.json.
+
+Editing
+
+1. Open Appearance using the menu or the palette symbol. Select a preset
+   or a saved theme. The entire window previews your changes.
+2. Select Background or Accent. Drag the hue strip and color field or
+   enter six hex digits or red, green and blue components from 0 to 255.
+3. Edit a preset to create a copy. Name your theme and choose Save theme.
+   When editing your own theme, keep its name to update it or enter a new
+   name for a copy. You can keep up to 64 custom themes.
+4. Apply confirms pending changes, including removals. Cancel, Escape or
+   closing the editor restores the previous appearance. Export writes a
+   separate file as soon as you choose a destination.
+
+Import and export use small JSON files with a name, background and accent.
+Import opens a preview. An imported name collision receives a number.
+No application paths, game information or personal settings are exported.
+
+Display
+
+The standard transition takes 250 milliseconds. Pick a duration from
+125 to 650 milliseconds or Off. A second click continues from the current
+colors. Windows animation and high-contrast preferences can disable fades.
+Pure black (OLED) overrides the main background across all themes. Select
+Background in the editor to return to the underlying color.
+
+Meadow adjusts label and outline colors for readability. Gameplay artwork,
+map images, type and rarity icons keep their original colors. Windows file
+pickers, message boxes and system chrome follow your operating system.
+
+Keep the earlier installation. If your appearance settings cannot be read,
+Meadow preserves the file and uses defaults. Close the app, move the file
+to a backup location, then reopen it to start fresh. Your worlds and
+saved plans are stored separately.
+
+See Test-results.txt and Reports\Stability.txt for verification on this build.

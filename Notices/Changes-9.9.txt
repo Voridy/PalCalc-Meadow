@@ -1,0 +1,100 @@
+MEADOW 9.9    /    29 December 2026
+Finding your tools and picking up where you left off
+
+Start with the six groups across the top. Each group shows its own tools
+and remembers the one you were using. Right-click a group for every tool
+in it. The menu at the far right includes hidden tools, too.
+
+My Pals            Pal Finder, Palbox, Upgrades and Soul Calculator
+Breeding           Breeding and Mutations
+Base Management    Workers, Production and Craft
+Exploration        Map, Routes and Expeditions
+Planning           Goals, Progress, Combat and Economy
+Library            Palpedia, Items and Wiki
+
+Settings, Data Center and Appearance are in the gear menu. Tools that
+need a save appear when you open a world. Your previous startup tool,
+tab names, icons and order are still there. To see one row of tabs again,
+choose the gear, Layout and shortcuts, Navigation, then Classic tab bar.
+
+Make the top bar yours
+
+Right-click a tab to pin it across groups. In Layout and shortcuts, choose
+Beginner, Breeder, Base Builder, Explorer, Completionist or Custom. Trying a
+preset keeps your previous custom pins. Editing the pins creates a new
+custom set. Beginner also collapses the advanced panels. Each tool remembers
+which advanced options you opened.
+
+You can hide optional tips, adjust the interface size, keep Meadow on top
+or use Compact mode. At small window sizes Meadow may reduce the scale so
+the controls fit. Drag a divider to resize a panel, or double-click it to
+restore its starting width. Right-click a supported calculator tab to open
+it beside the main window. Click Dock or select the tool again to return it.
+
+Find things faster
+
+Ctrl + K                    Search Pals, items, tools, goals and runs
+Alt + Left or Back button   Go back
+Alt + Right or Forward      Go forward
+Ctrl + Tab                  Return to the previous tool
+Ctrl + Z or Ctrl + Y        Undo or redo edits to Goals and Production
+F5                          Refresh an open save
+
+Try “perfect IVs”, “Kindling”, “theme” or “Mimog”. Search can suggest a
+spelling correction. Click a result to keep it in your recent searches.
+Save frequently used filters in Pal Finder. Use Copy X, Y on supported
+map and route entries to copy coordinates.
+
+Back and Forward keep recent positions and filters for supported pages.
+History and undo are kept for the current session and player selection.
+Text fields keep their usual editing shortcuts. Plan undo does not undo
+changes to the game or recover deleted workspace settings.
+
+Home
+
+Use the house icon to see your world, supplies, current goal, recent Pals,
+breeding targets and farming runs. Choose Customize Home to hide sections
+or make Home the first page. Under Recent changes, Compare saves lets you
+keep one checkpoint for these players. Refresh after playing to check new
+Pals, perfect IVs, new passives, levels, stars and inventory differences.
+Wait for storage scanning to finish before saving a checkpoint if you want
+to compare supplies. A checkpoint is a summary and cannot restore a world.
+
+Compare Pals
+
+Choose up to four species or individual Pals. Use the Compare button or
+right-click a Pal in Pal Finder, Palpedia or Workers. The comparison icon
+opens the table. Switch between Work & food, Combat, Breeding and Movement.
+
+For example, choose Kindling in Workers and select your food and base
+bonuses. Right-click each worker to add them. The Work & food view uses
+the same estimates, including meals, rest, travel for food and buff uptime.
+Check the Build row. Species use a projection. Owned Pals use saved stats
+unless you choose the upgraded roster in Workers. Unavailable jobs have
+no score. Compare ranch output only for the same drop. Combat and movement
+show species stats. Use Combat for encounter-specific projections.
+
+Workspaces
+
+Open Goals and choose Save as workspace, or create one from Workspaces.
+Each workspace belongs to one goal. It can remember a breeding target,
+passives, IVs, Pal Finder settings and selections, worker and combat
+choices, upgrade and soul targets, comparisons, crafting quantities and
+route settings. A linked run can be opened from Workspaces. Build the route
+again after switching so it uses current travel options.
+
+Save workspace keeps your latest choices. Switching workspaces also saves
+the active one. A running breeding search must finish before switching.
+Open Workspaces and choose Resume when you return to a world. Inventory
+comes from your current save. Production plans, travel unlocks and visit
+history remain shared for that player selection. Workspaces do not copy a
+world or preserve a running solver. Removing a workspace leaves its goal.
+
+Keep the old installation when upgrading. With Meadow closed, copy App\data
+and any App\meadow.defaults and App\meadow.order files to the new App folder.
+Personal settings, local checkpoints and search history stay in App\data.
+Keep this folder private when sharing a build or source archive.
+
+This revision retains the existing work and combat calculations, six breeding
+loaders, themes and farming guide. See Test-results.txt for checks that ran
+on this particular build. Windows use with real saves still needs testing.

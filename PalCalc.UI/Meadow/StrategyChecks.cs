@@ -92,7 +92,7 @@ internal partial class Planner {
             PriceCheck("Wheat");host.UpdateLayout();Press("Compare farm");shot("profit");
             check(activeTab==EconomyTab,"Merchant list opens farm comparison");
             NewMission("Sample",[ItemTask(Product("Cake"),100),new("Pal",normal[0].Card.Id,4,normal[0].Card.Name,normal[0].Build,true),VisitTask(atlas.Points[0])]);
-            host.UpdateLayout();Press("Source");shot("source");Press("Make");shot("make");
+            host.UpdateLayout();Press("Collect");shot("source");Press("Make");shot("make");
             var order=CurrentMission();order.Checked.Add("2");RemoveObjective(order,1);
             check(order.Checked.Single()=="1"&&order.Tasks[1].Kind=="Visit","Removing an objective preserves checked-state identity");
             PersistDesk();check(Desk.Read(deskFile).Missions.Count==2,"Named goals and outcomes survive reopening");

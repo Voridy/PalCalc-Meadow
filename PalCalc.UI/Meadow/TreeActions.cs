@@ -37,6 +37,10 @@ internal partial class Planner {
             ActionFor("Find Pal  ·  Male",()=>FindOwned(pair.Male.UnderlyingInstance));
             ActionFor("Find Pal  ·  Female",()=>FindOwned(pair.Female.UnderlyingInstance));
         }else ActionFor("Find Pal  ·  Search species",()=>FindSpecies(reference.Pal));
+        ActionFor("Add to comparison",()=>{
+            if(reference is OwnedPalReference found)CompareOwned(found.UnderlyingInstance);
+            else AddComparison(new(reference.Pal.InternalName));
+        });
         ActionFor("View on Wiki",()=>VisitWiki(SpeciesWiki(reference.Pal)));
         return menu;
     }

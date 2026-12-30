@@ -37,10 +37,10 @@ internal partial class Planner {
         dispatchFocus=name;paint.Remove(ExpeditionTab);SelectPage(ExpeditionTab);
     }
     FrameworkElement ExpeditionPage(){
-        var left=TitleBar("Expeditions","Maximize target drops per hour.");
+        var left=TitleBar("Expeditions","Find the best expedition for the item you need.");
         var right=Col();var scroll=Scroll(right);
         var runs=Book8.Expeditions;
-        left.Add(Note("Owned Alpha HP includes an estimated 20% bonus. Use displayed power to calibrate the team."));
+        left.Add(Note("Meadow estimates 20% extra HP for your Alpha Pals. Use the power shown at your station to fine-tune the estimate."));
         var items=runs.SelectMany(e=>e.Drops.Keys).Distinct().Order().ToArray();
         string goal=items.Contains(dispatchFocus)?dispatchFocus:"Glistening Ancient Relic";dispatchFocus="";
         int source=save==null?1:0,page=0,output=0;
@@ -49,23 +49,25 @@ internal partial class Planner {
         bool measured=SavedOpt("dispatch-observed","1")=="1";
         var capacity=Edit("100",3,"Maximum team size");
         var need=Edit("100",8,"Desired count");
-        var bonus=Edit("0",6,"Displayed reward bonus, percent");
-        var faster=Edit("0",5,"Reduction from nominal dispatch time");
-        var power=Edit("10000000",10,"Use the total displayed on your station");
-        var count=Edit("20",3,"Number matching the element of each area");
+        var bonus=Edit("0",6,"Reward bonus shown at your station (%)");
+        var faster=Edit("0",5,"How much shorter each expedition is (%)");
+        var power=Edit("10000000",10,"Total power shown at your station");
+        var count=Edit("20",3,"Pals on your team that match the area’s element");
         StackPanel manualBox=null;
         var selector=DropList(items,goal,s=>{goal=s;selected="";Refresh();});
         left.Add(Form("Desired drop",selector));
-        left.Add(Cells(Form("Goal qty",need),Form("Slots",capacity)));
-        left.Add(Form("Team source",Pick(new[]{"Imported roster","Manual firepower","Perfect copies • estimate"},source,i=>{source=i;Refresh();})));
-        left.Add(Tick("Idle Palbox only",free,b=>{free=b;Refresh();}));
-        left.Add(Tick("Show eligible only",eligible,b=>{eligible=b;selected="";Refresh();}));
-        manualBox=Col(Form("Station firepower",power),Form("Matching element count",count));
+        left.Add(Cells(Form("How many",need),Form("Slots",capacity)));
+        left.Add(Form("Team source",Pick(new[]{"My Pals","Manual firepower","Fully upgraded Pals (estimate)"},source,i=>{source=i;Refresh();})));
+        left.Add(Tick("Only idle Pals in my Palbox",free,b=>{free=b;Refresh();}));
+        left.Add(Tick("Only trips this team can take",eligible,b=>{eligible=b;selected="";Refresh();}));
+        manualBox=Col(Form("Station firepower",power),Form("Pals with the right element",count));
         left.Add(manualBox);
+        int extraAt=left.Children.Count;
         left.Add(Cells(Form("Reward +%",bonus),Form("Time −%",faster)));
+        FoldOptions(ExpeditionTab,left,extraAt,"Expedition bonuses");
         left.Add(Buttons(Small("Recalculate",Refresh,true),Small("Max yield",()=>{bonus.Text="34.8";Refresh();})));
-        left.Add(Tick("Prefer measured runs",measured,v=>{measured=v;SaveOpt("dispatch-observed",v?"1":"0");selected="";Refresh();}));
-        left.Add(Note("Research and server settings vary. Enter the effective bonus and time reduction shown in your game. Check unlocks before sending."));
+        left.Add(Tick("Use my logged trips when available",measured,v=>{measured=v;SaveOpt("dispatch-observed",v?"1":"0");selected="";Refresh();}));
+        left.Add(Note("Enter the reward bonus and time reduction you see in game. They can change with research and server settings. Check that you’ve unlocked the area before sending your team."));
         left.Add(Buttons(Small("Research",()=>TrackGroup("Research","Expedition")),Small("Economy",()=>SelectPage(EconomyTab))));
         void Refresh(){page=0;Show();}
         void Show(){
@@ -99,16 +101,16 @@ internal partial class Planner {
                     return Dispatch(e,pool,n,goal,boost,time,manual,matches);
                 }).Select(x=>{var (n9,i9,t9)=Recorded(x);return measured?CalibrateTrip(x,n9,i9,t9):x;}).Where(x=>!eligible||x.Ready).OrderByDescending(x=>x.Hourly).ThenBy(r=>r.Area.Power).ToArray();
                 var best=results.FirstOrDefault(x=>x.Area.Name==selected)??results.FirstOrDefault();
-                if(best==null){right.Add(Banner("No eligible routes","Uncheck Show eligible only to review missing firepower and type requirements.",Gold));return;}
+                if(best==null){right.Add(Banner("No eligible routes","Uncheck ‘Only trips this team can take’ to see which areas need more power or Pals of a specific type.",Gold));return;}
                 var e=best.Area;
                 var product=Product(goal);
                 long have=product==null?0:available.GetValueOrDefault(product.Id);long leftToGet=Math.Max(0,qty-have);
                 var top=Col(T(goal,21,Ink,true,true),Note($"{have:N0} on hand    ·    {leftToGet:N0} remaining    ·    {results.Length} matching areas"),
-                    T(best.Ready?$"{best.Hourly:N2} / h   ·   {best.Yield:N2} per trip":"Team requirements unmet",18,best.Ready?Mint:Gold,true,true));
-                if(best.Samples>0)top.Add(Note($"Recorded mean of {best.Samples} trips at this power and bonus.",Mint));else top.Add(Note("Modeled reward rate. Log a station run below to calibrate."));
+                    T(best.Ready?$"{best.Hourly:N2} / h   ·   {best.Yield:N2} per trip":"This team doesn’t meet the requirements",18,best.Ready?Mint:Gold,true,true));
+                if(best.Samples>0)top.Add(Note($"Based on your {best.Samples} recorded trips with this power and bonus.",Mint));else top.Add(Note("This is an estimate. Record a trip below to use your own results."));
                 if(best.Ready&&best.Yield>0){
                     var trips=Math.Ceiling(leftToGet/best.Yield);
-                    top.Add(Note($"{trips:N0} trips at mean yield   ·   {BriefHours(trips*best.Minutes/60)} without downtime. Actual drops vary."));
+                    top.Add(Note($"About {trips:N0} trips in {BriefHours(trips*best.Minutes/60)} if you send the team straight back out. Drops vary."));
                 }
                 top.Add(Buttons(product==null?null:Small("Item details",()=>Open(product)),product==null?null:WikiButton(product),product==null?null:Small("Add to goal",()=>AppendTask(ItemTask(product,qty)),true)));
                 right.Add(Block(top));
@@ -116,13 +118,13 @@ internal partial class Planner {
                     var r0=Recorded(best);
                     var trips9=Edit("1",7,"Run count");var drops9=Edit("",9,"Total drops");var minutes9=Edit("",9,"Total minutes");
                     var status=Note($"Matched trips {r0.n:N0}    ·    {r0.items:N0} drops over {r0.mins:N2} min");
-                    right.Add(ExpandArea("Record trips for "+e.Name,Col(status,Note("Match the area, item, exact team power and station modifiers. Enter totals including runs with zero drops. Other drops retain their reference rates."),
-                        Cells(Form("Trips",trips9),Form("Drops",drops9),Form("Minutes",minutes9)),Buttons(Small("Save observations",()=>{
+                    right.Add(ExpandArea("Record trips for "+e.Name,Col(status,Note("Enter totals for the same area, item, team power and station bonuses. Include trips when you got none. Other items keep their usual estimates."),
+                        Cells(Form("Trips",trips9),Form("Drops",drops9),Form("Minutes",minutes9)),Buttons(Small("Save trip results",()=>{
                             try{
                                 var t9=Integer(trips9.Text,1,1000000,"Trips");var i9=Integer(drops9.Text,0,999999999,"Items");double mins9=Num(minutes9.Text,.01,99999999,"Minutes");
                                 SaveOpt(Key(best),FormattableString.Invariant($"{r0.n+t9}|{r0.items+i9}|{r0.mins+mins9:R}"));selected=e.Name;Refresh();
                             }catch(ArgumentException ex){status.Text=ex.Message;}
-                        },true),Small("Clear observations",()=>{SaveOpt(Key(best),"");Refresh();})))));
+                        },true),Small("Clear trip results",()=>{SaveOpt(Key(best),"");Refresh();})))));
                 }
                 foreach(var run in results){
                     var a=run.Area;var active=run==best;
@@ -133,12 +135,12 @@ internal partial class Planner {
                 right.Add(Heading(e.Name));
                 right.Add(Note(e.Unlock+"   ·   "+(desk.Marks.Contains("journey:"+e.Name)?"marked unlocked":"unlock unconfirmed"),Gold));
                 right.Add(Pair("Power",$"{best.Strength:N0} / {e.Power:N0}",Mint));right.Add(Gauge((double)best.Strength/e.Power));
-                right.Add(Note($"×{(double)best.Strength/e.Power:N2} required power   ·   ×{best.Scale:N2} modeled rewards. Below minimum, no returns are projected."));
+                right.Add(Note($"Your team has {(double)best.Strength/e.Power:N2}× the required power. Estimated rewards are {best.Scale:N2}× the base amount. Below the minimum, Meadow assumes you get nothing."));
                 right.Add(Buttons(Small("Rewards",()=>{output=0;Refresh();},output==0),Small($"Team  ({best.Team.Length})",()=>{output=1;Refresh();},output==1)));
                 if(output==0){
                     foreach(var drop in e.Drops.OrderByDescending(x=>x.Key==goal).ThenBy(x=>x.Key))
                         right.Add(Pair(drop.Key,$"{(drop.Key==goal?best.Yield:drop.Value*best.Scale):N2} / trip",drop.Key==goal?Mint:Ink,13));
-                }else if(source==1)right.Add(Note("Switch to your imported roster or perfect copies to see a team."));
+                }else if(source==1)right.Add(Note("Choose My Pals or Fully upgraded Pals to see a team."));
                 else{
                     var pool=best.Team;
                     right.Add(Buttons(Small("Copy team",()=>Clipboard.SetText(string.Join("\n",pool.Select(x=>$"{x.Card.Name}\t{x.Row?.Where??"Projected"}\t{x.Value}")))),
@@ -150,9 +152,9 @@ internal partial class Planner {
                             Buttons(Small("Details",()=>Open(p.Card)),WikiButton(p.Card),p.Row==null?null:Small("Find Pal",()=>FindOwned(p.Row.Pal)))));
                     }
                 }
-                right.Add(ExpandArea("Model and limits",Col(
-                    Note("Each unit adds (HP / 5 + attack + defense) × (stars + 1)². Uses known IVs and souls, excluding passives and unavailable ranks. The strongest required types are reserved before filling open seats. Each route is independent."),
-                    Note("Reward factor interpolates 1, 1.49, 2.19, 4 and 10 at 1×, 2×, 3×, 5× and 10× power. Each drop slot uses the midpoint of its range and normalized choice weights. Special rewards may scale differently."))));
+                right.Add(ExpandArea("How the estimates work",Col(
+                    Note("Each Pal adds (HP ÷ 5 + Attack + Defense) × (stars + 1)² power. Meadow counts known IVs and souls, leaving out passives and missing ranks. It picks the strongest Pals of the required types first, then fills the remaining slots. Each area gets its own team."),
+                    Note("At 1×, 2×, 3×, 5× and 10× the required power, expect about 1×, 1.49×, 2.19×, 4× and 10× rewards. Meadow estimates values between those points. Each drop uses the middle of its range and its relative chance. Special rewards may differ."))));
             }catch(ArgumentException ex){right.Add(Note(ex.Message,Gold));}
         }
         paint[ExpeditionTab]=Show;return WorkPanel(left,scroll,292);

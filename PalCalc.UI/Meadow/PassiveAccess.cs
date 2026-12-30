@@ -19,11 +19,11 @@ internal static class PassiveCatalog {
     internal static bool Disposable(PassiveSkill t)=>t.SurgeryRequiredItem?.Contains("Consumable",StringComparison.OrdinalIgnoreCase)==true;
     internal static string Label(Pal p)=>p.InternalName switch{"ChickenPal_Gold"=>"Golden Chikipi","PlantSlime_Flower"=>"Flower Gumoss",_=>p.Name};
     internal static string Limit(string id)=>id switch{
-        "WorldTreeDragon"=>"Astralym comes from Zenara’s quest egg. Keep Homeostasis and use the Surgery Table for the other slots.",
-        "ChickenPal_Gold"=>"Hatch Golden Chikipi from Radiant Mutated Eggs at the Ancient Hatchery. The breeding table has no direct egg recipe for the golden variant.",
-        "PlantSlime_Flower"=>"Catch Flower Gumoss. There is no direct egg recipe for the flower variant.",
-        "KingWhale"=>"Use the Echoing Flute at the Deserted Islet and capture Panthalus. There is no egg recipe in this breeding table.",
-        _=>"No egg recipe in the loaded breeding table."};
+        "WorldTreeDragon"=>"Hatch Astralym from Zenara’s quest egg. Keep Homeostasis and use the Surgery Table for the other slots.",
+        "ChickenPal_Gold"=>"Hatch Golden Chikipi from a Large Radiant Mutated Egg at the Ancient Hatchery. No known pair breeds the golden form directly.",
+        "PlantSlime_Flower"=>"Catch Flower Gumoss in the wild. No known pair breeds the flower form directly.",
+        "KingWhale"=>"Use the Echoing Flute at the Deserted Islet and catch Panthalus. Meadow has no known breeding pair for it.",
+        _=>"Meadow doesn’t know of a pair that breeds this Pal."};
     internal static bool Carries(PalInstance p,PassiveSkill t)=>p?.PassiveSkills?.Any(s=>s?.InternalName==t.InternalName)==true;
     internal static bool CanReach(Pal from,Pal to)=>from==to||from.InternalName is not ("WorldTreeDragon" or "KingWhale") &&
         Pairs.MinBreedingSteps.TryGetValue(from,out var m)&&m.TryGetValue(to,out var d)&&d<PalBreedingDB.NotReachableBreedingSteps;
@@ -46,35 +46,38 @@ internal static class PassiveCatalog {
     internal static string Find(PassiveSkill t){
         string fixedSources=string.Join(", ",Innate[t.InternalName].Select(Label).Order());
         string special=t.Name switch{
-            "Homeostasis"=>"Keep the starting passive on Astralym. It has no verified transfer route.",
+            "Homeostasis"=>"Keep this passive on Astralym. There’s no confirmed way to pass it on.",
             "Invader"=>"Defeat Xenolord at the Summoning Altar and hatch the raid egg. Pass Invader along a compatible breeding line.",
             "Eternal Flame"=>"Hatch a Blazamut Ryu raid egg, then breed from that line.",
             "Siren of the Void"=>"Hatch a Bellanoir Libero raid egg and breed from it.",
             "Savior"=>"Hatch a Hartalis raid egg and breed from it.",
-            "Lucky"=>"Catch a sparkling Lucky Pal and breed from a compatible line.",
-            "Whopper"=>"Fish a shadow with purple sparkles and breed from a compatible catch.",
-            "Lunker"=>"Fish a white-glowing shadow or start with Neptilius.",
+            "Lucky"=>"Catch a sparkling Lucky Pal, then breed it with a compatible partner.",
+            "Whopper"=>"Fish where you see a shadow with purple sparkles. Use a compatible catch for breeding.",
+            "Lunker"=>"Fish where you see a shadow with a white glow, or start with Neptilius.",
             "Gimme That!" or "Defender's Verdict" or "Flameheart" or "Above the Law" or "DNA Modification" or
-            "Moonflower Blade" or "Conviction" or "Tenacity" or "Still Waters"=>"Tower leader or paired ally only. No ordinary Pal source.",
+            "Moonflower Blade" or "Conviction" or "Tenacity" or "Still Waters"=>"Only tower leaders or their partners have this passive.",
             _=>""};
         if(special.Length>0)return special;
-        if(fixedSources!="")return "Innate carriers · "+fixedSources+". Acquire a compatible carrier and breed from it.";
-        if(t.RandomInheritanceAllowed)return "Check new catches and hatched eggs for a "+(t.RandomInheritanceWeight<100?"rare ":"")+"random roll. Then breed from that carrier.";
-        if(t.InternalName.StartsWith("WorldTree_",StringComparison.Ordinal))return "Check World Tree catches for this passive, then breed from a compatible carrier.";
+        if(fixedSources!="")return "Innate carriers · "+fixedSources+". Use one of these Pals with a compatible partner.";
+        if(t.RandomInheritanceAllowed)return "Check new catches and hatchlings for this"+(t.RandomInheritanceWeight<100?" rare":"")+" passive. Breed a Pal that has it.";
+        if(t.InternalName.StartsWith("WorldTree_",StringComparison.Ordinal))return "Check Pals you catch at the World Tree for this passive, then breed one that has it.";
         if(t.InternalName.StartsWith("MutationPal_",StringComparison.Ordinal)||t.Name=="Sky Strider")return "Check mutated hatchlings for this passive or use its disposable implant.";
-        return "No verified random roll or innate source.";
+        return "No known Pal starts with this passive or gets it by chance.";
     }
+    internal static string Shop(PassiveSkill t)=>t.Name switch{
+        "Musclehead" or "Burly Body" or "Artisan" or "Vanguard" or "Stronghold Strategist" or "Motivational Leader" or "Wellness Watcher"=>"PIDF",
+        "Serenity" or "Infinite Stamina" or "Runner" or "Ace Swimmer" or "Noble" or "Healing Coach" or "Reload Master"=>"Arena",_=>""};
     internal static string Surgery(PassiveSkill t){
-        if(!t.SupportsSurgery)return "No Surgery Table option or usable implant.";
+        if(!t.SupportsSurgery)return "You can’t add this passive at the Surgery Table.";
         string fee=t.SurgeryCost>0?$"{t.SurgeryCost:N0} gold per application.":"No additional gold fee.";
         if(t.SurgeryRequiredItem==null)return "Pal Surgery Table (Lv 38) · "+fee+" No implant required.";
         if(!Disposable(t)){
-            string shop=t.Name switch{
-                "Musclehead" or "Burly Body" or "Artisan" or "Vanguard" or "Stronghold Strategist" or "Motivational Leader" or "Wellness Watcher"
-                    =>"Spend 15 Successful Bounty Tokens at a PIDF Bounty Officer, e.g. Small Settlement.",
-                "Serenity" or "Infinite Stamina" or "Runner" or "Ace Swimmer" or "Noble" or "Healing Coach" or "Reload Master"
+            string shop=Shop(t) switch{
+                "PIDF"
+                    =>"Spend 15 Successful Bounty Tokens at a PIDF Bounty Officer. You can find one at the Small Settlement.",
+                "Arena"
                     =>"Spend 50 Battle Tickets at the Arena Merchant.",
-                _=>"Check the merchant list for this item's source."};
+                _=>"Check the merchant list to see who sells this item."};
             return "Reusable implant · "+shop+" Keep the key item for the Pal Surgery Table (Lv 38). "+fee;
         }
         string relic=t.Rank==6?"Glistening Ancient Relics only, up to 3.888% per relic":"Any Ancient Relic grade. Use Glistening for the highest chance, up to 0.813% per relic";
@@ -167,9 +170,9 @@ internal sealed class DonorRoutes {
     internal string BlockReason(string target,PassiveSkill t){
         if(target==null||!carriers.TryGetValue(t.InternalName,out var from)||!PassiveCatalog.Species.TryGetValue(target,out var goal))return "";
         int lower=from.Select(k=>PassiveCatalog.Pairs.MinBreedingSteps[PassiveCatalog.Species[k]][goal]).Min();
-        if(lower>=PalBreedingDB.NotReachableBreedingSteps)return "This species cannot inherit from the selected carriers.";
-        if(lower>limit)return $"Requires at least {lower} breeding steps. Your limit is {limit}. Raise it in Settings → Search limits.";
-        return "Check the other parent, gender, storage filters, excluded species and breeding step limit.";
+        if(lower>=PalBreedingDB.NotReachableBreedingSteps)return "The selected Pals can’t pass this trait to that species.";
+        if(lower>limit)return $"This takes at least {lower} breeding steps. Your limit is {limit}. You can raise it in Settings → Search limits.";
+        return "Check the other parent, gender, storage filters, excluded species and your breeding step limit.";
     }
     internal bool Held(PassiveSkill t,string id=null)=>carriers.TryGetValue(t.InternalName,out var c)&&(id==null||c.Contains(id));
     internal Route Get(string target,PassiveSkill t){
@@ -219,15 +222,15 @@ internal static class PassiveSource {
         bool stocked=t.SupportsSurgery&&t.SurgeryRequiredItem!=null&&(single?quantity>0:quantity>0||unlock);
         string target=known?PassiveCatalog.Label(PassiveCatalog.Species[id]):"this target";
         var lines=new List<string>{t.Name,t.Description};
-        if(!learned&&route!=null)lines.Add($"Owned route · {route.Steps} breeding step(s)"+(route.Reverse?" with gender reversal":"")+"\n"+route.Path+
-            "\nChecks this passive separately. Run Find path to verify the whole build.");
-        else if(!learned&&routes.Held(t))lines.Add(held?"A copy already has this passive. No breeding pair found under the current settings.":
-            "Owned elsewhere, but no donor route to "+target+". "+routes.BlockReason(id,t));
+        if(!learned&&route!=null)lines.Add($"Using your Pals   ·   Breeding steps needed   {route.Steps}"+(route.Reverse?" with gender reversal":"")+"\n"+route.Path+
+            "\nThis checks one passive at a time. Choose Find path to check the full build.");
+        else if(!learned&&routes.Held(t))lines.Add(held?"One of your Pals already has this passive. No breeding pair matched your settings.":
+            "Another Pal has this passive, but no breeding path leads to"+target+". "+routes.BlockReason(id,t));
         if(known&&PassiveCatalog.NoEgg.Contains(id))lines.Add(PassiveCatalog.Limit(id));
         if(!legal&&known)lines.Add("No supported path into "+target+".");
         if(t.SurgeryRequiredItem!=null){
-            lines.Add(stocked?(single?$"{quantity:N0} disposable in stock."+(copies>quantity?$" Short by {copies-quantity:N0} for {copies} direct surgeries.":""):
-                quantity>0?"Reusable key in stock.":"Reusable key marked unlocked."):complete?"No matching implant in the selected stock.":"Stock unconfirmed. Include the matching Players folder or enter stock manually.");
+            lines.Add(stocked?(single?$"Single-use implants on hand   ·   {quantity:N0}."+(copies>quantity?$" You need {copies-quantity:N0} more for {copies} surgeries.":""):
+                quantity>0?"Reusable key in stock.":"You’ve unlocked the reusable implant."):complete?"No matching implant in the bags or storage you selected.":"Your implant count is unconfirmed. Include the matching Players folder or enter how many you have.");
         }
         lines.Add(PassiveCatalog.Surgery(t));
         lines.Add(PassiveCatalog.Find(t));

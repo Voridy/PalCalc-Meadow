@@ -26,7 +26,7 @@ internal sealed class SaveStock {
     internal HashSet<string> Captures=new(FieldData.CI);
     internal List<PlayerBags> Evidence=new();
     internal int VerifiedPlayers;
-    internal bool AllBagsMatched;
+    internal bool AllBagsMatched,SingleSelection;
     internal List<StoreBin> Bins=new();
     internal List<Spot> Centers=new();
     internal string Status;
@@ -34,7 +34,7 @@ internal sealed class SaveStock {
     internal IEnumerable<StoreBin> With(string id)=>Bins.Where(b=>b.Contents.Any(s=>FieldData.CI.Equals(s.Item,id)));
     internal Dictionary<string,long> Totals()=>Bins.SelectMany(x=>x.Contents).GroupBy(x=>x.Item,FieldData.CI).ToDictionary(g=>g.Key,g=>g.Sum(s=>(long)s.Amount),FieldData.CI);
     internal static SaveStock Scan(ISaveGame game,HashSet<Guid> players,HashSet<Guid> guilds,Dictionary<Guid,(Guid group,WorldCoord whereAt)> bases,CancellationToken token) {
-        var result=new SaveStock{Modified=game.Level.LastModified};
+        var result=new SaveStock{Modified=game.Level.LastModified,SingleSelection=players.Count==1};
         var personal=new Dictionary<Guid,StoreBin>();
         int unreadable=0;
         foreach(var f in game.Players??new()){
@@ -101,16 +101,27 @@ internal sealed class SaveStock {
             return [];
         }
         const string travel=".SaveData.RecordData.FastTravelPointUnlockFlag",relic=".SaveData.RecordData.RelicObtainForInstanceFlag";
-        string pendingSpecies,flag;
+        string pendingSpecies,travelKey,relicKey;
+        internal HashSet<string> TravelRecords=new(FieldData.CI);
         public override void VisitBool(string p,bool value){
-            if(p!=travel+".Value"&&p!=relic+".Value")return;
-            if(value&&flag!=null)(p==travel+".Value"?Travel:Relics).Add(flag);
-            flag=null;
+            if(p==travel+".Value"){
+                if(travelKey!=null){
+                    TravelRecords.Add(travelKey);
+                    if(value)Travel.Add(travelKey);else Travel.Remove(travelKey);
+                }
+                travelKey=null;
+            }
+            if(p==relic+".Value"){
+                if(value&&relicKey!=null)Relics.Add(relicKey);
+                relicKey=null;
+            }
         }
         public override void VisitString(string p,string value){
-            if(string.IsNullOrWhiteSpace(value)||value=="None")return;
-            if(p==captured+".Key")pendingSpecies=value;
-            if(p==travel+".Key"||p==relic+".Key")flag=value;
+            bool blank=string.IsNullOrWhiteSpace(value)||value=="None";
+            if(p==travel+".Key")travelKey=blank?null:value;
+            if(p==relic+".Key")relicKey=blank?null:value;
+            if(p==captured+".Key")pendingSpecies=blank?null:value;
+            if(blank)return;
             if(p==".SaveData.CompletedQuestArray_FullRelease"){FullRelease=true;Quests.Add(value);}
             if(p==".SaveData.CompletedQuestArray")Legacy.Add(value);
             if(p==".SaveData.UnlockedRecipeTechnologyNames"||p.StartsWith(".SaveData.UnlockedRecipeTechnologyNames.",StringComparison.Ordinal))Unlocks.Add(value);

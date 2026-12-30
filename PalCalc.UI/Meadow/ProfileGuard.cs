@@ -26,7 +26,7 @@ internal sealed class ProfileGuard {
     internal static T Load<T>(string path,int limit,Func<byte[],(T value,string changes)> parse,Func<T,ProfileGuard> guard) where T:class,new(){
         T Disabled(string why){
             var blank=new T();guard(blank).ReadOnly=true;
-            Warn?.Invoke($"{path}\n\n{why}\n\nSaving is disabled for this file. The original is untouched. Close Meadow and restore a known good copy before editing.");
+            Warn?.Invoke($"{path}\n\n{why}\n\nMeadow has paused saving and left the original file untouched. Close Meadow and restore a working backup before making changes.");
             return blank;
         }
         try{
@@ -38,9 +38,9 @@ internal sealed class ProfileGuard {
                 (value,changes)=parse(bytes);
             }catch(Exception err) when(Recoverable(err)){
                 var prev=Fetch(path+".previous",limit);
-                if(prev==null)return Disabled("Could not load this profile. "+err.Message);
+                if(prev==null)return Disabled("Meadow couldn’t open this profile. "+err.Message);
                 (value,changes)=parse(prev);
-                changes="Recovered the previous saved version. "+changes;
+                changes="Meadow recovered your previous save. "+changes;
             }
             var state=guard(value);
             state.original=bytes;
@@ -52,8 +52,8 @@ internal sealed class ProfileGuard {
                 DiskBudget.WriteBytes(backup,bytes);
                 state.Backup=backup;
             }
-            var note=state.Backup==null?"The previous copy will be retained.":"Original bytes preserved in "+state.Backup;
-            var prompt=$"{path}\n\n{changes}\n{note}\n\nSave this recovered profile and allow edits? No opens it read-only for this session.";
+            var note=state.Backup==null?"Meadow will keep the previous copy.":"Meadow kept the original file in"+state.Backup;
+            var prompt=$"{path}\n\n{changes}\n{note}\n\nSave the recovered profile so you can edit it? Choose No to open it read-only until you close Meadow.";
             if(Confirm?.Invoke(prompt)==true){
                 state.ReadOnly=false;
                 if(!state.Store(path,JsonSerializer.Serialize(value),limit))state.ReadOnly=true;
@@ -71,7 +71,7 @@ internal sealed class ProfileGuard {
             var current=Fetch(path,limit);
             if((current==null)!=(original==null)||current!=null&&!current.AsSpan().SequenceEqual(original)){
                 ReadOnly=true;
-                Warn?.Invoke(path+" changed outside this session. Saving is paused to protect your work. Reopen Meadow to read it again.");
+                Warn?.Invoke(path+" changed while Meadow was open. Saving is paused to protect your work. Reopen Meadow to load the latest copy.");
                 return false;
             }
             if(current!=null&&next.AsSpan().SequenceEqual(current))return true;
@@ -144,8 +144,12 @@ internal sealed class ProfileGuard {
     internal static (AtlasPrefs,string) ParseNotes(byte[] bytes){
         var p=JsonSerializer.Deserialize<AtlasPrefs>(bytes);
         if(p?.Pins==null||p.Pins.Any(x=>x==null)||p.Windows==null||p.Found==null||p.Found.Values.Any(v=>v==null)||p.Done==null||
-            p.Saved==null||p.Stock==null||p.Recipes==null||p.Routes==null||p.Sources==null||p.Options==null||p.Locked==null)
+            p.Saved==null||p.Stock==null||p.Recipes==null||p.Routes==null||p.Sources==null||p.Options==null||p.Locked==null||
+            p.FavoriteRuns==null||p.Merchants==null||p.Travel==null||p.Travel.Values.Any(t=>t==null||t.Included==null||t.Excluded==null||t.Mode is <0 or >3))
             throw new InvalidDataException("Incomplete field notes.");
+        p.Run=RunCatalog.Resolve(p.Run);
+        p.Saved=p.Saved.Select(RunCatalog.BookKey).Distinct().ToList();
+        p.FavoriteRuns=p.FavoriteRuns.Select(RunCatalog.Resolve).Where(k=>k!="").ToHashSet();
         return (p,"");
     }
 }

@@ -28,10 +28,11 @@ internal partial class Planner {
         pendingCrew?.Cancel();pendingBattle?.Cancel();
         crew.Clear();supportSeats=[];workerQuote=null;
         if(deskFile==path)return;
-        deskFile=path;desk=Desk.Read(path);lastDeskPath=lastDeskPayload=null;
+        SwitchJournal(path);
+        deskFile=path;desk=Desk.Read(path);ResetPlanUndo();lastDeskPath=lastDeskPayload=null;
         currentPlanKey=null;plannedBuild=null;plannedSpecies=null;plannedJob=-1;plannedTrust=10;warehouseFocus="";jobFocus="";activeMission="";
-        for(int i=BoxTab;i<=GoalsTab;i++){
-            paint.Remove(i);
+        for(int i=BoxTab;i<=SpacesTab;i++){
+            paint.Remove(i);capturePage.Remove(i);
             if(views[i] is Border b)b.Child=null;
         }
     }
@@ -64,7 +65,7 @@ internal partial class Planner {
         track.ColumnDefinitions.Add(new(){Width=new GridLength(1-Math.Clamp(fraction,0,1),GridUnitType.Star)});
         track.Add(new Border{Background=B(color),CornerRadius=new CornerRadius(2)});return track.Sp(0,6,0,8);
     }
-    static StackPanel TitleBar(string title,string note)=>Col(T(title,22,Ink,true,true),Note(note));
+    StackPanel TitleBar(string title,string note)=>Col(T(title,22,Ink,true,true),Tip99(Note(note)));
     static WrapPanel Buttons(params UIElement[] buttons){
         var wrap=new WrapPanel();foreach(var b in buttons)if(b!=null)wrap.Add(b);return wrap;
     }

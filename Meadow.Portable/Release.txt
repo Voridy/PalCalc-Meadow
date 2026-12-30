@@ -1,5 +1,5 @@
-PalCalc  /  Meadow 9.6
-Windows x64  ·  27 December 2026  ·  Unofficial portable edition
+PalCalc  /  Meadow 10.2
+Windows x64  ·  29 December 2026  ·  Unofficial portable edition
 
 Based on PalCalc by Tyler Camp and contributors
 https://github.com/tylercamp/palcalc/tree/04cd12622d9150ab80f1556cafcfdef898ddec17
@@ -8,8 +8,7 @@ Meadow source and builds    https://github.com/Voridy/PalCalc-Meadow
 AI authorship
 
 OpenAI ChatGPT and Codex wrote every Meadow-specific code change.
-No human wrote or edited those changes by hand. Voridy supplied the
-prompts, tried builds and reported problems. AI wrote Meadow's tests,
+No human wrote or edited those changes by hand. AI wrote Meadow's tests,
 documentation and build workflow too. Original PalCalc and third-party
 work are credited in CREDITS.txt.
 
@@ -23,12 +22,90 @@ Getting started
 2. Open Meadow.exe. If the outer launcher cannot find .NET Framework 4.8,
    start App\Meadow.exe directly. The .NET desktop runtime is bundled.
    Some saves require the Microsoft Visual C++ x64 runtime.
-3. Choose Explore offline to plan by species. To work from your own Pals,
-   use Local Files to select Level.sav and the matching Players folder.
-4. Open Work optimizer. Select All species, My Pals current or My Pals
-   projected. Use Build a crew when you need a specific number of seats.
+3. Choose Explore offline to plan without a save. For a server save,
+   choose Add Level.sav. Keep the matching Players folder next to it.
+4. Open Workers. Choose All species, My Pals as they are or My Pals
+   after upgrades. Choose Build a crew to fill several jobs at once.
 
-Upgrading from 9.4 or 9.5
+What changed in 10.2
+
+Choose Golden Chikipi in Breeding to see three parent pairs and the
+Large Radiant Mutated Egg guide. Compare optional boosts and open
+Victor’s quest guide to see the steps and map markers.
+After an unsuccessful search, review missing skills and their sources.
+Try a smaller search and use Restore original to bring the full list back.
+
+Press F1 for illustrated Meadow Help. Hover over the palette for colors.
+Appearance lets you choose, reorder and pin your swatches. Use Animation
+next to Auto refresh to change the breeding loader during a search.
+
+What changed in 10.1
+
+Read the walkthrough above each run before you head out. Hover over the
+numbers on the map or in the list to see what to do. Check off a stop
+to move to the next one. The timer and loot total are optional.
+
+Glistening hunts now show 21 shared aura areas. Look for a blue glow
+around a level 80 Pal. Many species can appear at the same spot.
+
+The 130 guided runs include preparation, directions and when to return.
+The route review covers every entry from 10.0, including the six merged
+entries and the three retired ones. See Notices/Changes-10.1.txt.
+
+What changed in 10.0
+
+Open Library → Encyclopedia. Look up Beautiful Flower for routes, drops
+and prices. Choose Cake to check supplies for a batch. Pin an entry,
+save a note, create a collection, or open two entries with Compare.
+
+Use the gear beside the article tabs to change text size and colors.
+Import opens Data Center. If you have 9.9 wiki pages, Meadow keeps the
+text. Import them again to restore tables and links. See the upgrade
+instructions in Notices/Changes-10.0.txt before moving your data.
+
+What changed in 9.9
+
+Choose a group at the top, then select a tool. Right-click a tab to pin it
+or open a supported calculator in a floating window. To bring back the old
+tab row, choose the gear, Layout and shortcuts, then Classic tab bar.
+
+Press Ctrl + K to search for tools and farming runs. Use Alt + Left and
+Alt + Right to return to earlier pages. In Goals and Production, Ctrl + Z
+and Ctrl + Y undo and redo recent changes.
+
+Try the house icon for Home. Select Customize Home to make it your starting
+page. Use Compare saves to keep a checkpoint between sessions, Compare Pals
+to see four workers side by side and Workspaces to resume a goal with its
+tools and settings. See Notices\Changes-9.9.txt for examples.
+
+Breeding loaders in 9.8
+
+Open a world and choose Settings > Breeding loader. Preview the six styles,
+pick a motion level and choose whether to receive in-app completion notices.
+Breeding Tree starts selected. You can change the style, open Details or
+select Options while searching. Other tabs show a compact search bar with
+pause, resume, cancel and a shortcut back to Breeding.
+
+The percentage shows how far along the current search step is.
+Pairs you see along the way may be part of a longer breeding path.
+See Notices\Changes-9.8.txt for the meaning of each counter.
+
+Appearance in 9.8
+
+Pick a swatch at the top to change colors. Open Appearance or Settings
+to turn off Show quick palette. The Appearance menu stays accessible.
+Use the picker or hex and RGB fields to customize the background and
+accent. Choose Save theme to keep your colors, or Cancel to undo a
+preview. Appearance includes transition speed, OLED mode, import and export.
+
+Farming runs in 9.7
+
+Open Routes, then Browse farming runs. Search by material or location.
+Pick a run. Choose Manage unlocked statues to tell Meadow which fast
+travel points you can use. Choose Build route after changing your start.
+Read Notices/Changes-9.7.txt for assumptions and field checks.
+
+Moving your settings from a previous copy of Meadow
 
 Keep your old copy. Close both versions and copy the old App\data folder
 into the new App folder before first launch. Include App\meadow.defaults
@@ -37,10 +114,10 @@ and the rest of the installation behind. No personal world or profile
 is bundled. This is an unsigned Windows 10 1809+ or Windows 11 x64 build.
 
 If a profile needs repair, Meadow makes a dated backup before offering
-to recover it. No opens the profile read-only. Close Meadow before
+to recover it. Choose No to view it without editing. Close Meadow before
 restoring any .previous or .damaged-* file. Keep the original folder.
 
-9.6 takes Pals away on expedition out of worker and helper choices.
+Pals away on expeditions can’t work or help at your base.
 Four-star estimates use the 1.1 reference tables. Only actual upgrades
 in your game can confirm the precise levels. Alpha HP and extended
 Mining are adjustable estimates. See Notices\Changes-9.6.txt.
@@ -51,15 +128,15 @@ The worker model
   satiety per working minute, 12 seconds per food trip and 20 seconds
   per 40 SAN. These are editable estimates. Existing meals are retained.
 * Set your measured hunger and travel under Timing and base conditions.
-  Use Calibrate from a timed trial to enter working seconds, capacity,
+  Choose Use my own measurements to enter working seconds, capacity,
   lost nutrition and SAN. A custom appetite rate from 9.4 stays available.
 * Compare actual work minutes, buff coverage, meals, feed trips, recovery
-  and time asleep. Switch Time food effects off to compare continuous buffs.
-  The two forecasts can favor different workers.
+  and sleep. Turn off Let food buffs wear off between meals to see how
+  the rankings change if a food bonus stays active all day.
 * In Crop cycle mark any specialist already providing yield or growth
   when choosing a single extra worker. A crew uses the Pals it deploys.
-* Under Facility context, distinguish a Cold Food Box from machine cooling
-  and Ancient Clinic duty from crafting medicine. Check both roles on
+* Under Workstation, compare a Cold Food Box with machine cooling
+  or an Ancient Clinic with crafting medicine. Check both roles on
   paired stations. Use Partner settings to compare job buildings, base
   helpers, SAN effects and alternative station skill assumptions.
 * Enter distances, handling time and stack size for Transporting. Use the
@@ -70,6 +147,13 @@ The worker model
 
 Where to find more
 
+Notices\Changes-10.2.txt          Breeding guides, sources and controls
+Notices\Changes-10.1.txt          Run walkthroughs, reminders and sources
+Notices\Route-review-10.1.csv    Review of all 139 previous runs
+Notices\Changes-10.0.txt          Offline encyclopedia and reading settings
+Notices\Changes-9.9.txt           Navigation, comparisons and workspaces
+Notices\Changes-9.8.txt           Breeding loaders and appearance settings
+Notices\Changes-9.7.txt           Farming routes and map changes
 Notices\Changes-9.6.txt           Profile recovery and accuracy changes
 Reports\Stability.txt            Regression results from this build
 

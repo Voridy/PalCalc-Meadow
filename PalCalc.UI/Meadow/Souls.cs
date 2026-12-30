@@ -46,11 +46,11 @@ internal partial class Planner {
     static string Levels(PalInstance p)=>p.SoulRanks is {Length:4}?string.Join(" / ",p.SoulRanks):"Unknown";
     FrameworkElement BuildSouls(){
         suspendSoul=true;
-        var left=Col(Brand("Soul Calculator","Plan enhancements at the Statue of Power",glyphs[Souls]).Sp(0,0,0,19));
+        var left=Col(Brand("Soul Calculator","See how many souls you need at the Statue of Power",glyphs[Souls]).Sp(0,0,0,19));
         void Mode(bool imported){useRoster=imported;ShowSouls();}
         manualMode=Btn("Manual",()=>Mode(false));saveMode=Btn("From save",()=>Mode(true));
         if(save!=null)left.Add(Cells(manualMode,saveMode));
-        else left.Add(T("Manual mode   ·   Open a world to use saved ranks.",13,Dim,false,true));
+        else left.Add(T("Open a world to use your Pals’ current ranks.",13,Dim,false,true));
         palAmount=Edit("1",9,"Number of Pals");palAmount.TextChanged+=(s,e)=>ShowSouls();
         void Increment(int delta){if(!SoulPlan.Number(palAmount.Text,9999,out int n))n=0;palAmount.Text=Math.Clamp(n+delta,1,9999).ToString();}
         var stepper=new DockPanel();
@@ -60,7 +60,7 @@ internal partial class Planner {
         manualFields=Col(Label("Number of Pals").Sp(0,14,0,6),stepper);
         left.Add(manualFields);
         selectedText=T("",14,Ink,true);
-        selectedFields=Col(selectedText.Sp(0,14,0,5),Btn("Choose Pals in Finder   →",()=>SelectPage(Finder)));
+        selectedFields=Col(selectedText.Sp(0,14,0,5),Btn("Choose Pals in Pal Finder   →",()=>SelectPage(Finder)));
         left.Add(selectedFields);
         var top=new DockPanel();
         top.Place(Link("Max all",()=>{suspendSoul=true;for(int i=0;i<4;i++){enabledStats[i].IsChecked=true;goalRank[i].SelectedIndex=20;}suspendSoul=false;ShowSouls();}),Dock.Right);
@@ -114,7 +114,7 @@ internal partial class Planner {
         quote=null;soulReport.Children.Clear();
         void Notice(string s){soulReport.Add(Box(T(s,15,Gold,true,true),Side,11,18,Line).Sp(0,15));}
         void StyleMode(Button b,bool selected){
-            b.Background=B(selected?"#1F3A32":Card);b.BorderBrush=B(selected?Mint:Line);
+            b.Background=B(selected?"Selected":Card);b.BorderBrush=B(selected?Mint:Line);
             ((TextBlock)b.Content).Foreground=B(selected?Mint:Ink);
         }
         StyleMode(manualMode,!useRoster);StyleMode(saveMode,useRoster);
@@ -149,27 +149,27 @@ internal partial class Planner {
         header.Add(T("Soul requirements",23,Ink,true));
         soulReport.Add(header.Sp(0,0,0,14));
         if(!enabledStats.Any(c=>c.IsChecked==true)){Notice("Select at least one stat to plan your upgrades.");return;}
-        if(useRoster&&selectedPals.Count==0){Notice("Select Pals in Finder to use their current enhancement ranks. You can also switch to Manual.");return;}
-        if(useRoster&&unknown){Notice("A selected Pal has missing or invalid ranks. Refresh the save or use Manual.");return;}
-        if(!useRoster&&!valid){Notice("Enter a whole number from 1 to 9,999 for your group.");return;}
-        if(!goodStock){Notice("Enter a whole number from 0 to 999,999 for each tier. Use 0 for an empty tier.");return;}
+        if(useRoster&&selectedPals.Count==0){Notice("Choose Pals in Pal Finder to use their current ranks, or switch to Manual to enter the ranks yourself.");return;}
+        if(useRoster&&unknown){Notice("Meadow couldn’t read the ranks for one of your Pals. Refresh your save or switch to Manual.");return;}
+        if(!useRoster&&!valid){Notice("Enter a whole number of Pals from 1 to 9,999.");return;}
+        if(!goodStock){Notice("Enter a whole number from 0 to 999,999 for each tier. Use 0 if you have none.");return;}
         if(useRoster)foreach(var pal in selectedPals)report.Add(pal.SoulRanks,end);else report.Add(start,end,count);
         report.Solve(inv,conversions.SelectedIndex==0);quote=report;
         var banner=new DockPanel();
         banner.Place(Col(T($"{report.Count:N0} "+(report.Count==1?"Pal":"Pals"),18,Ink,true),
             T($"{report.Upgrades:N0} rank increases",13,Dim).Sp(0,5)).At(HorizontalAlignment.Right),Dock.Right);
-        banner.Add(Col(Label("Additional Giant souls to collect"),T(report.Additional.ToString("N0"),33,Mint,true).Sp(0,4),
-            T(report.Upgrades==0?"No upgrades needed":report.Additional==0?"Your inventory covers this plan.":"After using the souls on hand",13,Ink,false,true)));
-        var hero=Box(banner,Card,15,19,"#2A594D");hero.Background=Grad("#182F40","#1B3E40",5);soulReport.Add(hero);
+        banner.Add(Col(Label("Giant Pal Souls still needed"),T(report.Additional.ToString("N0"),33,Mint,true).Sp(0,4),
+            T(report.Upgrades==0?"No upgrades needed":report.Additional==0?"You already have enough souls.":"After using the souls you have",13,Ink,false,true)));
+        var hero=Box(banner,Card,15,19,"SelectedEdge");hero.Background=Grad("Dusk","Header",5);soulReport.Add(hero);
         soulReport.Add(T("Soul balance",17,Ink,true).Sp(0,19,0,10));
-        var list=Col(Cells(Label("Tier"),Label("Direct"),Label("Stock"),Label("Crush"),Label("Left")).Sp(0,0,0,7));
+        var list=Col(Cells(Label("Tier"),Label("Needed"),Label("Owned"),Label("Crush"),Label("Left")).Sp(0,0,0,7));
         for(int i=0;i<4;i++){
             list.Add(new Border{Height=1,Background=B(Line)});
             list.Add(Cells(T(tiers[i],14,tint[i],true),T(report.Direct[i].ToString("N0"),14,Ink,true),
                 T(inv[i].ToString("N0"),14,Dim),T(report.Crush[i].ToString("N0"),14,Ink),T(report.Left[i].ToString("N0"),14,Mint)).Sp(0,9,0,9));
         }
         soulReport.Add(Box(list,Side,12,14,Line));
-        soulReport.Add(T("Crusher order",17,Ink,true).Sp(0,19,0,9));
+        soulReport.Add(T("What to convert first",17,Ink,true).Sp(0,19,0,9));
         var steps=Col();
         void Step(string action,int a,long first,int b,long second){
             int no=steps.Children.Count+1;
@@ -196,9 +196,9 @@ internal partial class Planner {
             row.Add(Cells(one.Direct.Select((n,j)=>T(n.ToString("N0"),13,tint[j],true).At(HorizontalAlignment.Right).Tip(tiers[j])).ToArray()));
             detail.Add(row.Sp(0,4,0,4));
         }
-        soulReport.Add(T("Direct cost per stat",17,Ink,true).Sp(0,18,0,8));
+        soulReport.Add(T("Souls needed per stat",17,Ink,true).Sp(0,18,0,8));
         soulReport.Add(Box(detail,Side,11,15,Line));
-        soulReport.Add(T("Direct is the total spent at the Statue. Left includes any new Giants and all conversions. Lower goals never refund ranks.",12.5,Dim,false,true).Sp(1,10));
+        soulReport.Add(T("Needed is what you’ll spend at the Statue. Left is what you’ll have after collecting the extra Giant Pal Souls and converting them. A lower goal won’t give you a refund.",12.5,Dim,false,true).Sp(1,10));
         if(useRoster){
             soulReport.Add(T("Current ranks   ·   HP / Attack / Defense / Work Speed",15,Ink,true,true).Sp(0,18,0,8));
             foreach(var p in selectedPals.Take(35).ToArray()){
@@ -208,7 +208,7 @@ internal partial class Planner {
                 d.Add(Pair(string.IsNullOrWhiteSpace(p.NickName)?p.Pal.Name:p.NickName,Levels(p),Mint,13));
                 soulReport.Add(Box(d,Card,9,8,Line).Sp(0,0,0,5));
             }
-            if(selectedPals.Count>35)soulReport.Add(T($"Showing 35 of {selectedPals.Count:N0}. All selected Pals are counted. Manage the rest in Finder.",13,Dim,false,true));
+            if(selectedPals.Count>35)soulReport.Add(T($"Showing 35 of {selectedPals.Count:N0} Pals. The total includes them all. Open Pal Finder to change your selection.",13,Dim,false,true));
         }
     }
 }

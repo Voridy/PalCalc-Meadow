@@ -32,6 +32,9 @@ namespace PalCalc.UI.View
 #endif
         }
 
+        private void Help_Click(object sender, RoutedEventArgs e) => global::Meadow.HelpCenter.ShowFor(this, DataContext);
+        private void Appearance_Click(object sender, RoutedEventArgs e) => global::Meadow.Appearance.Open(this);
+
         private void TranslationDebugger_Click(object sender, RoutedEventArgs e)
         {
             var debugWindow = new TranslationDebugWindow();

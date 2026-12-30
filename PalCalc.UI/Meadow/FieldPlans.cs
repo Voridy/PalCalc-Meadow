@@ -22,7 +22,7 @@ internal sealed class OrderSheet {
             return use;
         }
         void Visit(string key,long amount,int depth){
-            if(depth>100||q.Steps.Count>=20000)throw new InvalidOperationException("Plan too large. Split the order or mark an intermediate as raw.");
+            if(depth>100||q.Steps.Count>=20000)throw new InvalidOperationException("This order is too large. Split it up or choose to buy one of the ingredients instead of crafting it.");
             checked{
                 long need=amount-Take(q.Extra,key,amount);
                 long used=depth>0||deductProduct?Take(inventory,key,need):0;
@@ -69,83 +69,15 @@ internal sealed record Flight(double Vertical=0,double Endurance=0,double Rest=0
 internal sealed record Leg(Spot From,Spot To,double Meters,double Seconds,int Yield,Spot Via=null,Spot Landing=null,double Wait=0,double Recharge=0);
 internal sealed class Itinerary {
     internal List<Leg> Trips=new();
+    internal LapGuide Guide;
     internal int Yield=>Trips.Sum(t=>t.Yield);
     internal double Time=>Trips.Sum(t=>t.Seconds);
     internal double Meters=>Trips.Sum(t=>t.Meters);
     internal bool Short;
-    internal static Itinerary Build(Spot start,IEnumerable<Spot> source,int target,int limit,double speed,double fight,double load,int yield,bool tokens,int sort,Spot[] travel,Spot finish,CancellationToken cancel,Flight flight=null){
-        flight??=new();double elapsed=0;
-        if(speed<=0||target<1||limit<1||yield<=0)throw new ArgumentException("Check route inputs.");
-        var list=source.Where(p=>p.World==start.World&&(!tokens||p.Tokens>0)).DistinctBy(p=>p.Id).OrderBy(p=>p.Id,StringComparer.Ordinal).ToList();
-        var result=new Itinerary();
-        var closest=new Dictionary<Spot,(Spot point,double dist,double time,double rest)>();
-        (Spot point,double dist,double time,double rest) Nearest(Spot p){
-            if(!closest.TryGetValue(p,out var pair)){
-                pair=(null,0,double.PositiveInfinity,0);
-                foreach(var q in travel)if(q.World==p.World){
-                    var path=flight.Fly(p,q,speed);
-                    if(path.seconds<pair.time)pair=(q,path.distance,path.seconds,path.rest);
-                }
-                closest[p]=pair;
-            }
-            return pair;
-        }
-        Leg Cost(Spot a,Spot b,bool final=false){
-            var (dist,seconds,pause)=flight.Fly(a,b,speed);
-            int units=final?0:tokens?b.Tokens:yield;
-            Spot via=null,landing=null;
-            if(travel.Length>1&&sort!=1&&seconds>load){
-                var left=Nearest(a);var right=Nearest(b);
-                if(left.point!=right.point&&left.time+right.time+load<seconds){
-                    via=left.point;landing=right.point;
-                    dist=left.dist+right.dist;seconds=left.time+right.time+load;pause=left.rest+right.rest;
-                }
-            }
-            double wait=final?0:flight.Wait(b.Id,elapsed+seconds);
-            return new(a,b,dist,seconds+wait+(final?0:fight),units,via,landing,wait,pause);
-        }
-        double Weight(Leg e)=>sort==1?e.Meters:e.Seconds;
-        var chosen=new List<Spot>();
-        int need=target;
-        var here=start;
-        // Score by marginal cost, then shorten the chosen loop with segment reversals.
-        while(need>0&&list.Count>0&&chosen.Count<Math.Min(200,limit)){
-            cancel.ThrowIfCancellationRequested();
-            Spot best=null;double bestScore=double.PositiveInfinity;
-            foreach(var p in list){
-                var leg=Cost(here,p);
-                double score=Weight(leg);
-                if(sort==0)score/=Math.Min(leg.Yield,need);
-                if(score<bestScore){bestScore=score;best=p;}
-            }
-            if(best==null)break;
-            need-=tokens?best.Tokens:yield;
-            elapsed+=Cost(here,best).Seconds;
-            list.Remove(best);chosen.Add(best);here=best;
-        }
-        for(int round=0;round<(flight.Day>0&&flight.Schedule?.Count>0?0:6);round++){
-            bool changed=false;
-            for(int i=0;i<chosen.Count-1;i++){
-                cancel.ThrowIfCancellationRequested();
-                for(int j=i+1;j<chosen.Count;j++){
-                    var prev=i==0?start:chosen[i-1];var next=j+1==chosen.Count?finish:chosen[j+1];
-                    double Score(Spot f,Spot l)=>Weight(Cost(prev,f))+(next==null?0:Weight(Cost(l,next)));
-                    if(Score(chosen[j],chosen[i])+.001<Score(chosen[i],chosen[j])){
-                        chosen.Reverse(i,j-i+1);changed=true;
-                    }
-                }
-            }
-            if(!changed)break;
-        }
-        here=start;elapsed=0;
-        foreach(var p in chosen){
-            var leg=Cost(here,p);result.Trips.Add(leg);elapsed+=leg.Seconds;here=p;
-            if(result.Yield>=target)break;
-        }
-        if(finish!=null&&result.Trips.Count>0&&finish!=here)result.Trips.Add(Cost(here,finish,true));
-        result.Short=result.Yield<target;
-        return result;
-    }
+    internal bool Exact;
+    internal StartChoice[] Choices=[];
+    internal static Itinerary Build(Spot start,IEnumerable<Spot> source,int target,int limit,double speed,double fight,double load,int yield,bool tokens,int sort,Spot[] travel,Spot finish,CancellationToken cancel,Flight flight=null)=>
+        RunSearch.Plan(new([start],source.ToArray(),target,limit,speed,fight,load,yield,tokens,sort,travel,finish,flight??new()),cancel);
 }
 internal sealed class AtlasPrefs {
     public Dictionary<string,int> Windows{get;set;}=new();
@@ -164,7 +96,11 @@ internal sealed class AtlasPrefs {
     public string Craft{get;set;}="Cake";
     public string Order{get;set;}="100";
     public string Start{get;set;}="";
-    public string Preset{get;set;}="Bounties";
+    public string Preset{get;set;}="Farming runs";
+    public string Run{get;set;}="";
+    public HashSet<string> FavoriteRuns{get;set;}=new();
+    public HashSet<string> Merchants{get;set;}=new();
+    public Dictionary<string,TravelPrefs> Travel{get;set;}=new();
     public string[] Options{get;set;}=[];
     internal readonly ProfileGuard Guard=new();
     public static AtlasPrefs Read(string path)=>ProfileGuard.Load<AtlasPrefs>(path,4000000,ProfileGuard.ParseNotes,p=>p.Guard);

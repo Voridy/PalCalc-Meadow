@@ -75,7 +75,7 @@ internal partial class Planner {
     }
     FrameworkElement BuildFinder(){
         suspendFinder=true;
-        var left=Col(Brand("Pal Finder","Search the selected player’s storage and bases",glyphs[Finder]).Sp(0,0,0,14));
+        var left=Col(Brand("Pal Finder","Find Pals in your party, storage and bases",glyphs[Finder]).Sp(0,0,0,14));
         void Changed(){if(!suspendFinder){exactPal=null;missingExact=false;filterTimer.Stop();filterTimer.Start();}}
         filterTimer.Tick+=(s,e)=>{filterTimer.Stop();FilterRoster();};
         host.Unloaded+=(s,e)=>filterTimer.Stop();
@@ -83,8 +83,8 @@ internal partial class Planner {
             var box=Field(hint,_=>Changed(),out var frame);left.Add(frame.Sp(0,0,0,7));return box;
         }
         nameFilter=Search("Name, nickname, number or skill");
-        traitFilter=Search("Passives, separated by commas");
-        moveFilter=Search("Active skills, separated by commas");
+        traitFilter=Search("Separate passives with commas");
+        moveFilter=Search("Separate active skills with commas");
         ComboBox Choice(IEnumerable<string> names)=>Pick(names,0,_=>Changed());
         ComboBox Min(int max)=>Choice(Enumerable.Range(0,max+1).Select(i=>i==0?"Any":i+"+"));
         FrameworkElement Labeled(string s,ComboBox input)=>Col(T(s,12,Dim,true).Sp(0,0,0,5),input);
@@ -94,16 +94,23 @@ internal partial class Planner {
             Labeled("Stars",starsFilter=Choice(["Any","0 ★","1 ★","2 ★","3 ★","4 ★"])));
         Group(Labeled("Min level",levelMin=Min(100)),Labeled("Max level",levelMax=Choice(new[]{"Any"}.Concat(Enumerable.Range(1,100).Select(n=>n.ToString())))));
         Group(Enumerable.Range(0,3).Select(i=>Labeled(statNames[i]+" IV",ivFilters[i]=Min(100))).ToArray());
+        int detailStart=left.Children.Count;
         left.Add(Label("Minimum soul ranks").Sp(1,11,0,3));
         Group(Enumerable.Range(0,4).Select(i=>Labeled(i==3?"Work":statNames[i],rankFilters[i]=Min(20))).ToArray());
         Group(Labeled("Work suitability",workType=Choice(new[]{"Any"}.Concat(workNames))),Labeled("Min level",workMin=Min(10)));
         estimateStars=new CheckBox{Template=checkTemplate,Content=T("Include estimated star bonuses",13),IsChecked=true,VerticalContentAlignment=VerticalAlignment.Center};
         estimateStars.Click+=(s,e)=>Changed();left.Add(estimateStars.Sp(1,8,0,5));
-        left.Add(T("Includes handbooks and ranch passives. Stars 1–3 are estimated. Four stars use 1.1 reference levels. Clear to remove star bonuses. Temporary buffs are excluded.",11.8,Dim,false,true).Sp(2,3,0,7));
+        left.Add(T("Includes handbooks and ranch passives. Bonuses for 1–3 stars are estimates. At 4 stars, Meadow uses the levels listed for version 1.1. Turn this off to ignore star bonuses. Temporary buffs never count.",11.8,Dim,false,true).Sp(2,3,0,7));
+        FoldOptions(Finder,left,detailStart,"Work and soul filters");
         selectedOnly=new CheckBox{Template=checkTemplate,Content=T("Only selected Pals",13),VerticalContentAlignment=VerticalAlignment.Center};
         selectedOnly.Click+=(s,e)=>Changed();
         left.Add(selectedOnly.Sp(2,6,0,7));
-        left.Add(Btn("Clear filters",()=>ResetFilters()).Sp(0,3));
+        var presets=Small("Saved filters",null);presets.Click+=(s,e)=>FinderPreset(presets);
+        left.Add(Buttons(presets,Small("Clear filters",()=>ResetFilters())));
+        capturePage[Finder]=()=>{
+            var snap=CurrentFilter(true);var exact=KeyOf(exactPal);var detail=KeyOf(expanded);int page=matchPage;
+            return ()=>ApplyFilter(snap,exact,detail,page);
+        };
         var right=new DockPanel();
         var heading=right.Place(new DockPanel().Sp(0,0,0,12),Dock.Top);
         sortBy=Pick(new[]{"Name","Level ↓","IV total ↓","Stars ↓","Souls ↓","Location","Work level ↓"},0,i=>FilterRoster());
@@ -162,19 +169,19 @@ internal partial class Planner {
     }
     void SelectionCaption(){
         sendSelected.IsEnabled=selectedPals.Count>0;
-        sendSelected.Content=T($"Calculate Souls  ·  {selectedPals.Count:N0}",13,Bg,true);
+        sendSelected.Content=T($"Calculate Souls  ·  {selectedPals.Count:N0}",13,OnFill,true);
     }
     void PaintMatches(){
         int pages=Math.Max(1,(matches.Count+pageSize-1)/pageSize);matchPage=Math.Clamp(matchPage,0,pages-1);
         countLabel.Text=exactPal!=null?"Exact match":$"{matches.Count:N0} of {roster.Count:N0} Pals";
         prevMatches.IsEnabled=matchPage>0;nextMatches.IsEnabled=matchPage+1<pages;
-        pageLabel.Text=$"Page {matchPage+1} of {pages}    ·    Click a Pal for details, right-click for actions.";
+        pageLabel.Text=$"Page {matchPage+1} of {pages}    ·    Click a Pal for details or right-click for more options.";
         SelectionCaption();cards.Children.Clear();cardScroll.ScrollToTop();
         if(matches.Count==0){
-            cards.Add(Box(Col(T(missingExact?"This Pal is unavailable in the current selection.":"No matching Pals",18,Ink,true,true),
+            cards.Add(Box(Col(T(missingExact?"This Pal isn’t in the current list.":"No matching Pals",18,Ink,true,true),
                 T("Try a different name or clear the filters.",13,Dim,false,true).Sp(0,7,0,14),
                 Btn("Clear filters",()=>ResetFilters()).At()),Side,12,18,Line));
-        }else if(exactPal!=null)cards.Add(Link("←  Show all selected player Pals",()=>ResetFilters()).At().Sp(0,0,0,7));
+        }else if(exactPal!=null)cards.Add(Link("←  Show all Pals for these players",()=>ResetFilters()).At().Sp(0,0,0,7));
         foreach(var x in matches.Skip(matchPage*pageSize).Take(pageSize)){
             var p=x.Pal;bool detail=p.Equals(expanded);
             var d=new DockPanel();
@@ -188,14 +195,14 @@ internal partial class Planner {
             var top=new DockPanel();
             top.Place(T($"Lv. {p.Level}   ·   {Math.Max(0,p.Rank-1)} ★",12,Gold,true).Sp(9),Dock.Right);
             top.Place(T(Sex(p.Gender),15,SexColor(p.Gender),true).Sp(0,0,6),Dock.Left);
-            if(p.IsAlpha==true)top.Place(T("ALPHA",10,"#FF959D",true).Sp(0,0,7),Dock.Left);
+            if(p.IsAlpha==true)top.Place(T("ALPHA",10,"Danger",true).Sp(0,0,7),Dock.Left);
             top.Add(T(x.Name,15,Ink,true));info.Add(top);
             info.Add(T(x.Where,13,Mint,true,true).Sp(0,3,0,3));
             info.Add(T(x.Skills.Length==0?"No passives":x.Skills,12.6,Dim,false,detail));
             if(detail){
                 info.Add(T("Owner   "+x.Owner,13,Dim).Sp(0,7));
-                info.Add(T("HP / Attack / Defense    ·    Work Speed is last for souls",11.5,Dim,false,true).Sp(0,5));
-                info.Add(T($"IVs   {p.IV_HP} / {p.IV_Attack} / {p.IV_Defense}      ·      Souls   {Levels(p)}",13,Ink,true,true).Sp(0,4).Tip("HP / Attack / Defense. Souls include Work Speed last."));
+                info.Add(T("HP, Attack and Defense, plus Work Speed for souls",11.5,Dim,false,true).Sp(0,5));
+                info.Add(T($"IVs   {p.IV_HP} / {p.IV_Attack} / {p.IV_Defense}      ·      Souls   {Levels(p)}",13,Ink,true,true).Sp(0,4).Tip("IVs and souls show HP, Attack and Defense in that order. Souls also show Work Speed."));
                 info.Add(T("Moves   "+x.Attacks,13,Blue,false,true).Sp(0,6));
                 var work=estimateStars.IsChecked==true?x.Estimated:x.Work;
                 info.Add(T((estimateStars.IsChecked==true&&p.Rank>1?"Est. work   ":"Work   ")+string.Join("  ·  ",workNames.Select((s,i)=>work[i]>0?s+" "+work[i]:null).Where(s=>s!=null)),13,Lilac,false,true).Sp(0,6));
@@ -216,11 +223,12 @@ internal partial class Planner {
                 actions.Items.Add(send);
             }
             var upgrade=new MenuItem{Header="Plan upgrades"};upgrade.Click+=(s,e)=>GoUpgrade(p);actions.Items.Add(upgrade);
-            var compare=new MenuItem{Header="Review species in Palbox"};compare.Click+=(s,e)=>{warehouseFocus=Species(p);paint.Remove(BoxTab);SelectPage(BoxTab);};actions.Items.Add(compare);
+            var compare=new MenuItem{Header="View this species in the Palbox"};compare.Click+=(s,e)=>{warehouseFocus=Species(p);paint.Remove(BoxTab);SelectPage(BoxTab);};actions.Items.Add(compare);
             var wiki=new MenuItem{Header="View on Wiki"};wiki.Click+=(s,e)=>VisitWiki(SpeciesWiki(p.Pal));actions.Items.Add(wiki);
             var calc=new MenuItem{Header="Calculate Souls"};calc.Click+=(s,e)=>ForSouls(p);actions.Items.Add(calc);
-            var bulk=new MenuItem{Header="Calculate Souls for selection"};bulk.Click+=(s,e)=>ForSouls();actions.Items.Add(bulk);
+            var bulk=new MenuItem{Header="Calculate souls for these Pals"};bulk.Click+=(s,e)=>ForSouls();actions.Items.Add(bulk);
             actions.Opened+=(s,e)=>bulk.Visibility=selectedPals.Count>0?Visibility.Visible:Visibility.Collapsed;
+            Menu99(actions,"Add to comparison",()=>CompareOwned(p));
             panel.ContextMenu=actions;cards.Add(panel.Sp(0,0,0,7));
         }
     }

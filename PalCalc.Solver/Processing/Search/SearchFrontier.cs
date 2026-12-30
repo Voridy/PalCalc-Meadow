@@ -45,7 +45,7 @@ internal sealed class SearchFrontier : ICandidateFrontierView
         index = new FrontierIndex(selectionPolicy);
         index.AddRange(initialList);
 
-        resultAccumulator = new ResultAccumulator(target);
+        resultAccumulator = new ResultAccumulator(target, controller.Preview);
         resultAccumulator.Observe(index.All);
         pairSchedule = ParentPairSchedule.Initial(initialList);
 

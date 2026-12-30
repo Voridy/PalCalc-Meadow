@@ -15,14 +15,14 @@ internal partial class Planner {
         dest=Path.GetFullPath(args[1]);var app=Path.GetFullPath(args[2]);var data=Path.GetFullPath(args[3]);
         Directory.CreateDirectory(dest);
         var original=Environment.CurrentDirectory;
-        var temp=Directory.CreateTempSubdirectory("Meadow96-audit-");
+        var temp=Directory.CreateTempSubdirectory("Meadow102-audit-");
         try{
             Directory.SetCurrentDirectory(temp.FullName);
             File.Copy(Path.Combine(app,"Fieldbook.meadow"),"Fieldbook.meadow");
             foreach(var n in new[]{"sp","items","rec"})File.Copy(Path.Combine(data,n+".json"),n+".json");
             Souls();Ranks();Import().GetAwaiter().GetResult();
-            Profile();Work();RosterAndProfiles();CombatChecksExtra();Supply();PlayerDiscovery(app);CatalogAudit();Routes();Sweep();Shipped(app);
-            Say("PASS | Meadow 9.6 stability and accuracy regression run complete.");
+            Profile();Work();RosterAndProfiles();CombatChecksExtra();Supply();PlayerDiscovery(app);CatalogAudit();CheckThemes();CheckLoaders();CheckNavigation();CheckLibrary();Routes();Sweep();Shipped(app);
+            Say("PASS | Meadow 10.2 stability and accuracy regression run complete.");
         }finally{
             Directory.SetCurrentDirectory(original);
             temp.Delete(true);
@@ -248,7 +248,7 @@ internal partial class Planner {
         var asm=Assembly.LoadFrom(Path.Combine(app,"PalCalc.UI.dll"));
         Type T(string name)=>asm.GetType("Meadow."+name,true);
         MethodInfo F(string type,string method)=>T(type).GetMethod(method,BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public);
-        Expect(FileVersionInfo.GetVersionInfo(asm.Location).FileVersion=="9.6.0.0","release version");
+        Expect(FileVersionInfo.GetVersionInfo(asm.Location).FileVersion=="10.2.0.0","release version");
         int checks=0;
         for(int j=0;j<12;j++)for(int n=1;n<=10;n++){
             Expect((int)F("WorkEngine","Power").Invoke(null,[j,n])==WorkEngine.Power(j,n),"binary table");checks++;
@@ -276,7 +276,7 @@ internal partial class Planner {
         var qty=T("Balance").GetProperty("Future",BindingFlags.NonPublic|BindingFlags.Instance);
         var row=balances.Cast<object>().Single(x=>(string)T("Balance").GetProperty("Id").GetValue(x)=="B");
         Expect((double)qty.GetValue(row)==10,"binary supply redistribution");
-        Say($"PASS | Published 9.6 UI DLL. Profile recovery, supply redistribution, {checks} power and station comparisons.");
+        Say($"PASS | Published 10.2 UI DLL. Profile recovery, supply redistribution, {checks} power and station comparisons.");
     }
     void PlayerDiscovery(string app){
         try{
@@ -368,6 +368,8 @@ internal partial class Planner {
         }
     }
     void Routes(){
+        CheckRuns();
+        CheckBreedingHelp();
         var a=new Spot{Id="A",X=0,Y=0,Z=0};
         var b=new Spot{Id="B",X=3000,Y=4000,Z=0,Tokens=3};
         var excluded=new Spot{Id="E",World="worldtree",Tokens=7};

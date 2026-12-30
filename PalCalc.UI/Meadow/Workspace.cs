@@ -11,11 +11,12 @@ internal partial class Planner {
     Desk desk;
     string lastDeskPayload,lastDeskPath;
     string deskFile="";
+    partial void TrackPlanUndo();
     void PersistDesk(){
         if(desk.Guard.ReadOnly)return;
         var json=JsonSerializer.Serialize(desk);
         if(lastDeskPath==deskFile&&lastDeskPayload==json)return;
         
-        if(desk.Guard.Store(deskFile,json,12000000)){lastDeskPath=deskFile;lastDeskPayload=json;}
+        if(desk.Guard.Store(deskFile,json,12000000)){TrackPlanUndo();lastDeskPath=deskFile;lastDeskPayload=json;}
     }
 }

@@ -50,7 +50,7 @@ internal partial class Planner {
         }
         foreach(var pin in atlas.Points.Where(x=>x.Kind is "Note" or "Pal Effigy" or "Fast Travel" or "Dungeon" or "Syndicate Tower" or "Bounty Targets")){
             var label=pin.Kind switch{"Note"=>"Journals","Pal Effigy"=>"Effigies","Fast Travel"=>"Fast travel","Dungeon"=>"Dungeons","Syndicate Tower"=>"Tower sites",_=>"Bounties"};
-            yield return new("pin:"+pin.Id,label,pin.Name,pin.Coords+"    ·    "+pin.World+(pin.Tokens>0?$"   ·   {pin.Tokens} tokens":""),evidence.Any(x=>pin.Kind=="Fast Travel"?x.Travel.Contains(pin.Id):pin.Kind=="Pal Effigy"&&x.Relics.Contains(pin.Id)),null,pin);
+            yield return new("pin:"+pin.Id,label,pin.Name,pin.Coords+"    ·    "+pin.World+(pin.Tokens>0?$"   ·   {pin.Tokens} tokens":""),evidence.Any(x=>pin.Kind=="Fast Travel"?RunCatalog.Unlocked(pin,x.Travel):pin.Kind=="Pal Effigy"&&x.Relics.Contains(pin.Id)),null,pin);
         }
     }
     string milestoneGroup="",milestoneFilter="";
@@ -60,7 +60,7 @@ internal partial class Planner {
     bool Done(MilestoneRow x)=>x.Observed||desk.Marks.Contains(x.Key);
     Objective MarkTask(MilestoneRow x)=>new("Milestone",x.Key,1,x.Name);
     FrameworkElement ProgressPage(){
-        var left=TitleBar("Progress","Local checklist for this world and player selection.");
+        var left=TitleBar("Progress","Track progress for the players you’ve selected in this world.");
         var right=Col();var scroll=Scroll(right);
         var groups=Modes("Overview",Checklist().Select(x=>x.Group).Distinct());
         string section=groups.Contains(milestoneGroup)?milestoneGroup:groups[0],raw=milestoneFilter,filter=Fold(raw);
@@ -72,13 +72,13 @@ internal partial class Planner {
         left.Add(Form("Tracker",dropdown));
         left.Add(Form("Show",Pick(new[]{"Everything","Missing","Completed","Visible in save","Manually marked"},0,i=>{state=i;page=0;Draw();})));
         left.Add(frame.Sp(0,2,0,12));
-        left.Add(Note("Paldeck and schematic checks reflect the roster and storage you can see. Mark one to remember it if it disappears on a later scan."));
-        left.Add(Note("Matching selected player records can confirm captures, quests, technology and map flags. Achievement checks reflect recorded conditions. Other entries need manual marks."));
-        left.Add(Buttons(Small("Remember visible",()=>{
+        left.Add(Note("Meadow checks your Pals and storage for Paldeck entries and schematics. Choose Remember to keep an entry checked even if it disappears from a later save."));
+        left.Add(Note("Your save can also confirm catches, quests, technologies and map unlocks. Meadow checks achievements against what your save records. You can mark the rest yourself."));
+        left.Add(Buttons(Small("Remember matches",()=>{
             foreach(var x in Rows().Where(x=>x.Observed))desk.Marks.Add(x.Key);
             PersistDesk();Draw();
         }),Small("Copy list",()=>Clipboard.SetText("Section\tName\tDetail\tStatus\n"+string.Join("\n",Rows().Select(x=>$"{x.Group}\t{x.Name}\t{x.Hint}\t{(Done(x)?"Complete":"Missing")}"))))));
-        left.Add(Note("Remember visible saves all owned or stocked matches in the current filter across pages."));
+        left.Add(Note("Choose Remember matches to keep every match from your save checked, even on other pages."));
         if(raw!="")search.Text=raw;
         bool FilterRow(MilestoneRow x)=>(section==groups[0]||x.Group==section)
             &&(filter==""||Fold(x.Name+" "+x.Hint+" "+x.Group).Contains(filter))

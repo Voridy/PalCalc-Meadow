@@ -11,7 +11,7 @@ internal static class Launcher {
         try {
             var exe=Path.Combine(dir,"Meadow.exe");
             if(!File.Exists(exe)||!File.Exists(Path.Combine(dir,"PalCalc.UI.dll")))
-                throw new IOException("Extract the entire ZIP and keep App next to Meadow.exe.");
+                throw new IOException("Extract the entire ZIP to one folder. Make sure the App folder is next to Meadow.exe, then try again.");
             using(var child=Process.Start(new ProcessStartInfo(exe,test?"--smoke":""){WorkingDirectory=dir,UseShellExecute=false})){
                 if(!test)return 0;
                 child.WaitForExit();

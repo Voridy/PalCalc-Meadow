@@ -178,7 +178,7 @@ internal partial class Planner {
                     if(chosen!=null)Use(chosen,$"−{input.Diet:g}% hunger loss");
                 }
                 int books=Math.Min(additional,Math.Max(0,10-current-extra-(j==11?applied.Ranch:0)));
-                candidates.Add(new(j,c,pal,row?.Where??"Species model",raw,input,existing,build,estimate,helpers.Distinct().ToArray(),effects.ToArray(),books,alpha,own,!s.RequiresSix(j)||estimate.Level>=6));
+                candidates.Add(new(j,c,pal,row?.Where??"Typical for this species",raw,input,existing,build,estimate,helpers.Distinct().ToArray(),effects.ToArray(),books,alpha,own,!s.RequiresSix(j)||estimate.Level>=6));
             }
             if(only!=null)Add(only.Card,only.Pal==null?null:roster.First(r=>ReferenceEquals(r.Pal,only.Pal)),only.Alpha);
             else if(s.Scope==0){

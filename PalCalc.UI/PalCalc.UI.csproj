@@ -7,7 +7,7 @@
     <StartupObject>Meadow.Entry</StartupObject>
     <ApplicationIcon>Meadow/Meadow.ico</ApplicationIcon>
     <AssemblyTitle>PalCalc Meadow</AssemblyTitle>
-    <Version>9.6.0</Version>
+    <Version>10.2.0</Version>
 	<DisableFody Condition="'$(Configuration)' != 'Release'">true</DisableFody>
 	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	<CETCompat>false</CETCompat> <!-- https://github.com/tylercamp/palcalc/issues/85 -->
@@ -824,5 +824,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\Meadow.Portable\Data\Strategy.json" LogicalName="Meadow.Strategy.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Meadow/RouteGuide.json" LogicalName="Meadow.RouteGuide.json" />
   </ItemGroup>
 </Project>

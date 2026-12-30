@@ -21,6 +21,7 @@ internal partial class Planner {
     static Objective VisitTask(Spot spot)=>new("Visit",spot.Id,1,spot.Name+"   ·   "+spot.Coords);
     Mission CurrentMission()=>desk.Missions.FirstOrDefault(x=>x.Id==activeMission)??desk.Missions.FirstOrDefault(x=>x.Id==SavedOpt("lastMission",""))??desk.Missions.FirstOrDefault();
     void ShowMission(Mission m){
+        if(activeTab==GoalsTab&&activeMission!=m?.Id)RecordVisit();
         activeMission=m?.Id??"";desk.Options["lastMission"]=activeMission;PersistDesk();
         paint.Remove(GoalsTab);SelectPage(GoalsTab);
     }
@@ -50,14 +51,14 @@ internal partial class Planner {
     static void Spend8(FieldData atlas,Roadmap plan,Dictionary<string,long> stash,Dictionary<string,int> recipes){
         // All objectives reserve from the same stock. Prior batch leftovers become inventory for subsequent work.
         foreach(var goal in plan.Inputs){
-            if(!atlas.Goods.ContainsKey(goal.Key))throw new InvalidOperationException("Missing item in this data pack: "+goal.Key);
+            if(!atlas.Goods.ContainsKey(goal.Key))throw new InvalidOperationException("This pack is missing the following item. "+goal.Key);
             var sheet=OrderSheet.Plan(atlas,goal.Key,goal.Value,stash,recipes,true);
             foreach(var x in sheet.Spent){stash[x.Key]-=x.Value;plan.Used=checked(plan.Used+x.Value);}
             foreach(var x in sheet.Extra)Increase8(stash,x.Key,x.Value);
             foreach(var x in sheet.Missing)Increase8(plan.Missing,x.Key,x.Value);
             foreach(var x in sheet.Steps.AsEnumerable().Reverse()){
                 Increase8(plan.Orders,x.Item,x.Made);
-                if(x.Cycle)plan.Notes.Add("Gather "+atlas.Title(x.Item)+" to break the recipe loop.");
+                if(x.Cycle)plan.Notes.Add("Gather "+atlas.Title(x.Item)+" first. Otherwise the recipe calls for itself.");
             }
         }
     }
@@ -85,10 +86,10 @@ internal partial class Planner {
             foreach(var id in path.Implants??[]){
                 Increase8(plan.Inputs,id,count);
                 stock[id]=stock.GetValueOrDefault(id)-count;
-                if(stock[id]<0)plan.Notes.Add(item.Label+" needs additional disposable implants. Solve again to check current inventory.");
+                if(stock[id]<0)plan.Notes.Add(item.Label+" needs more single-use implants. Run the breeding search again to check your supplies.");
             }
-            if(path.StockChecked!=OptimizeCost)plan.Notes.Add(item.Label+" was solved with different cost settings. Solve again to update.");
-            if(path.Stamp!=0&&storeData?.Modified.Ticks!=path.Stamp)plan.Notes.Add(item.Label+" has a breeding estimate from an earlier scan. Solve again to update it.");
+            if(path.StockChecked!=OptimizeCost)plan.Notes.Add(item.Label+" used different cost settings. Run the breeding search again to update the estimate.");
+            if(path.Stamp!=0&&storeData?.Modified.Ticks!=path.Stamp)plan.Notes.Add(item.Label+" still uses an earlier scan. Run the breeding search again to update the estimate.");
         }
         plan.ImplantStock=stock;
         foreach(var (t,i) in tasks){
@@ -107,7 +108,7 @@ internal partial class Planner {
                     if(seats.TryGetValue(i,out var seat)){
                         int remaining=seat.Remaining(t);
                         var state=$"{seat.Kept.Count-seat.Changes} / {t.Count} match";
-                        if(seat.Changes>0)state+=$"   ·   {seat.Changes} surgery";
+                        if(seat.Changes>0)state+=$"   ·   {seat.Changes} need surgery";
                         if(remaining>0)state+=$"   ·   {remaining} to breed";
                         if(t.Path!=null&&remaining>0)state+="   ·   path budgeted";
                         AddQuote(t,remaining);plan.WorkerSteps[i]=seat.Operations;
@@ -138,11 +139,11 @@ internal partial class Planner {
                             foreach(string n in t.Traits??[]){
                                 if(!Traits.TryGetValue(Fold(n),out var trait)||PassiveCatalog.Carries(pal,trait))continue;
                                 if(!t.DirectOnly&&!fixedSource&&Donors.Get(t.Id,trait)!=null){
-                                    operations.Add(n+" · use a replacement hatchling. Breeding cannot change an existing individual.");
+                                    operations.Add(n+" · Breed a new Pal for this passive. Breeding won’t change the one you have.");
                                     continue;
                                 }
                                 if(!trait.SupportsSurgery){
-                                    if(pal!=null||n!="Homeostasis")operations.Add(n+" · another Pal is required. No surgery option.");
+                                    if(pal!=null||n!="Homeostasis")operations.Add(n+" · You’ll need another Pal. Surgery can’t add this passive.");
                                     continue;
                                 }
                                 Increase8(plan.Inputs,"Money",(long)trait.SurgeryCost*count);
@@ -150,7 +151,7 @@ internal partial class Planner {
                                 if(Consumable(trait)){
                                     Increase8(plan.Inputs,key,count);
                                     stock[key]=stock.GetValueOrDefault(key)-count;
-                                    if(stock[key]<0)plan.Notes.Add(t.Label+" · "+n+" requires additional disposable stock. Hover over the passive for its source.");
+                                    if(stock[key]<0)plan.Notes.Add(t.Label+" · "+n+" needs more single-use implants. Hover over the passive to see where to get them.");
                                 }else if(key!=null&&!ManualKey(trait)&&stock.GetValueOrDefault(key)<1&&neededKeys.Add(key)){
                                     Increase8(plan.Inputs,key,1);
                                 }
@@ -163,7 +164,7 @@ internal partial class Planner {
                         if(operations.Count>0)plan.WorkerSteps[i]=operations;
                     }
                     AddQuote(t,breed);
-                    if(t.Path!=null&&breed>0)note+=$"   ·   {breed:N0} paths budgeted";
+                    if(t.Path!=null&&breed>0)note+=$"   ·   {breed:N0} paths included in the cost";
                     foreach(var step in movePlan){
                         if(step.Native)continue;
                         int needed=owners.Count(o=>MissingMove(o.Pal,step))+missing;
@@ -173,7 +174,7 @@ internal partial class Planner {
                         string verb=step.Fruit!=null?"Teach":step.Inherit?"Inherit":"Check";
                         note+=$"   ·   {verb} {step.Name} ×{needed}";needsMoves+=needed;
                     }
-                    if(needTraits>0)note+=$"   ·   {needTraits} need traits";
+                    if(needTraits>0)note+=$"   ·   {needTraits} still need passives";
                     if(t.Train){
                         var soul=new SoulPlan();int copies=0;
                         void Budget(PalInstance p,int qty){
@@ -191,15 +192,15 @@ internal partial class Planner {
                         foreach(var o in owners)Budget(o.Pal,1);Budget(null,missing);
                         for(int k=0;k<4;k++)Increase8(plan.Inputs,soulIds[k],soul.Direct[k]);
                         plan.Copies=checked(plan.Copies+copies);plan.Training+=training;
-                        note+=$"   ·   {training:N0} to train   ·   {copies:N0} feeder copies";
+                        note+=$"   ·   {training:N0} to train   ·   {copies:N0} extra Pals to condense";
                     }
                     plan.Rows.Add(new(t,i,missing+needTraits+training+needsMoves==0,note,owners.FirstOrDefault(),ToBreed:breed));break;}
                 case "Item":{
                     long reserve=Math.Min(t.Count,pending.GetValueOrDefault(t.Id));
                     pending[t.Id]=pending.GetValueOrDefault(t.Id)-reserve;
                     Increase8(plan.Inputs,t.Id,t.Count);
-                    plan.Rows.Add(new(t,i,reserve==t.Count,$"{reserve:N0} / {t.Count:N0} held before crafting"));break;}
-                case "Visit":plan.Rows.Add(new(t,i,false,"Travel to the marked position",Place:atlas.Points.FirstOrDefault(p=>p.Id==t.Id)));break;
+                    plan.Rows.Add(new(t,i,reserve==t.Count,$"{reserve:N0} of {t.Count:N0} on hand before crafting"));break;}
+                case "Visit":plan.Rows.Add(new(t,i,false,"Go to the map marker",Place:atlas.Points.FirstOrDefault(p=>p.Id==t.Id)));break;
                 default:plan.Rows.Add(new(t,i,false,"Manual step"));break;
             }
         }
@@ -216,7 +217,7 @@ internal partial class Planner {
             foreach(var line in row.Task.Path.Steps)t.AppendLine("    "+line);
         }
         foreach(var obj in m.Tasks.Where(x=>x.Moves?.Length>0))t.AppendLine(obj.Label+"    "+string.Join(", ",obj.Moves));
-        foreach(var kv in p.Missing)t.AppendLine($"Source\t{data.Title(kv.Key)}\t{kv.Value}");
+        foreach(var kv in p.Missing)t.AppendLine($"Collect\t{data.Title(kv.Key)}\t{kv.Value}");
         foreach(var kv in p.Orders)t.AppendLine($"Make\t{data.Title(kv.Key)}\t{kv.Value}");
         foreach(var s in p.Notes)t.AppendLine(s);
         return t.ToString();

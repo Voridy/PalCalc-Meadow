@@ -30,19 +30,19 @@ internal partial class Planner {
     CheckBox CostToggle(Action redraw){
         var toggle=Tick("Optimize breeding cost",OptimizeCost,on=>{ToggleCost(on);redraw();});
         toggle.IsEnabled=!goalSolving&&!solverInUse;
-        return toggle.Tip("Use owned implants and allowed surgery. Prefer fewer breeding steps, then fewer eggs and lower surgery costs.");
+        return toggle.Tip("Use the implants you have and the surgery options you allow. Meadow looks for fewer breeding steps first, then fewer eggs and lower surgery costs.");
     }
     FrameworkElement CostSettings(Action redraw,bool showToggle=true){
         var cap=Edit(controls.MaxGoldCost.ToString(),10,"Maximum surgery cost in gold per path");
         var status=Note("");
-        var pane=Col(showToggle?CostToggle(redraw):null,Note("Use scanned or unlocked implants and Craft stock overrides. The surgery limit applies per Pal. Zero allows free operations only.",Dim,12),
+        var pane=Col(showToggle?CostToggle(redraw):null,Note("Meadow counts unlocked implants, those it finds in storage and amounts you enter in Craft. The gold limit applies to each Pal. Enter 0 to allow only free operations.",Dim,12),
             Form("Max gold per path",cap),Small("Apply limit",()=>{
                 if(!int.TryParse(cap.Text,out int limit)||limit<0){status.Text="Enter a whole number from 0 to 2,147,483,647.";return;}
                 controls.MaxGoldCost=limit;status.Text=$"Saved   ·   {limit:N0} gold";
                 if(results!=null)dirty=true;
                 if(activeTab!=Breeding)QueueUpdate();
                 redraw();
-            }),status,Note("This updates Max Gold Cost in solver settings. Excluded surgery traits stay excluded.",Dim,12));
+            }),status,Note("This also changes Max Gold Cost in the search settings. Passives you’ve excluded from surgery stay excluded.",Dim,12));
         pane.IsEnabled=!solverInUse&&!goalSolving;
         return pane;
     }
@@ -88,7 +88,7 @@ internal partial class Planner {
         return goals;
     }
     void QueueCrew(){
-        if(goalSolving||solverInUse){TargetNotice("Wait for the current search or breeding queue to finish.");return;}
+        if(goalSolving||solverInUse){TargetNotice("Finish the current search or breeding queue first.");return;}
         var goals=CrewTargets(crew,supportSeats);
         if(goals.Count==0)return;
         string name="Worker crew   ·   "+goals.Sum(t=>t.Count)+" Pals";

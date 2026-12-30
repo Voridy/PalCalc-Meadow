@@ -43,6 +43,7 @@ internal static partial class Entry {
         var app=new App();
         app.DispatcherUnhandledException+=(s,e)=>{Log(e.Exception.ToString()); if(testing){e.Handled=true; Environment.Exit(3);}};
         app.InitializeComponent();
+        Appearance.Install(app.Resources);
         EventManager.RegisterClassHandler(typeof(Window),FrameworkElement.LoadedEvent,new RoutedEventHandler(WindowReady));
         EventManager.RegisterClassHandler(typeof(UserControl),FrameworkElement.LoadedEvent,new RoutedEventHandler(PageReady));
         if(testing) {
@@ -54,7 +55,7 @@ internal static partial class Entry {
     }
     static void WindowReady(object sender,RoutedEventArgs e){
         if(sender is not AppWindow w) return;
-        w.Title="PalCalc   /   Meadow   ·   9.6";
+        w.Title="PalCalc   /   Meadow   ·   10.2";
         w.MinWidth=925;w.MinHeight=620;
         if(testing){w.WindowState=WindowState.Normal; w.ShowInTaskbar=false;w.Left=-12000;w.Top=-12000; w.Width=1320;w.Height=820;}
     }

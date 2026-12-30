@@ -32,6 +32,12 @@ internal partial class Planner {
     static string[] Skills(PalInstance p)=>(p?.PassiveSkills??[]).Select(x=>x.Name??x.InternalName).ToArray();
     static void Main(string[] args){
         System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+        if(args.FirstOrDefault()=="--library"){CheckLibrary();return;}
+        if(args.FirstOrDefault()=="--navigation"){CheckNavigation();return;}
+        if(args.FirstOrDefault()=="--loaders"){CheckLoaders();return;}
+        if(args.FirstOrDefault()=="--themes"){new Planner().CheckThemes();return;}
+        if(args.FirstOrDefault()=="--breeding-help"){new Planner().CheckBreedingHelp();return;}
+        if(args.FirstOrDefault()=="--routes"){new Planner().CheckRuns();return;}
         if(args.FirstOrDefault()=="--stability"){new Planner().Stability(args);return;}
         new Planner().Run(args);
     }

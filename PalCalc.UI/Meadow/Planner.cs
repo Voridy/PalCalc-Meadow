@@ -64,7 +64,7 @@ internal partial class Planner:Screen {
         var bar=new DockPanel{Height=52};bar.Place(controlsRow.Sp(8,0,13),Dock.Right);bar.Add(worldBlock.Sp(13));
         world.MaxWidth=165;world.Margin=new Thickness(8,0,2,0);
         Workspace(bar,BuildSaveBar(),PerformanceBar());
-        overlay.Background=B("#9906121A"); overlay.Visibility=Visibility.Collapsed;
+        overlay.Background=new SolidColorBrush(Color.FromArgb(150,2,5,8)); overlay.Visibility=Visibility.Collapsed;
         overlay.MouseLeftButtonDown+=(s,e)=>{if(e.OriginalSource==overlay)CloseDrop();};
         layer.Add(overlay);
         host.PreviewKeyDown+=(s,e)=>{if(host.Content!=root)return;
@@ -75,6 +75,7 @@ internal partial class Planner:Screen {
         ((INotifyPropertyChanged)vm).PropertyChanged+=(s,e)=>{if(e.PropertyName=="PalTarget"||e.PropertyName=="ShowNoResultsNotice")QueueUpdate();};
         src.PropertyChanged+=(s,e)=>{if(e.PropertyName=="AvailablePals"){donorIndex=null;owned=null;toolsDirty=true;dirty=results!=null;QueueUpdate();}};
         controls.PropertyChanged+=(s,e)=>{
+            if(e.PropertyName=="CurrentJob")WatchLoader();
             if(e.PropertyName is "MaxBreedingSteps" or "UseGenderReversers" or "BannedBredPals" or "BannedSurgeryPassives" or "MaxGoldCost" or "BannedWildPals"){
                 donorIndex=null;QueueUpdate();if(activeTab>=BoxTab)Later(Repaint);
             }
@@ -115,19 +116,19 @@ internal partial class Planner:Screen {
             observedSpec=spec;dirty=false;if(spec.TargetPal==null)completed=false;
             if(results!=null||busy){mode="Route";query="";}else{mode="Target";query="";}
         }
-        if(controls.CurrentJob!=watched){
-            if(watched!=null)watched.PropertyChanged-=JobChanged;
-            watched=controls.CurrentJob;
-            if(watched!=null)watched.PropertyChanged+=JobChanged;
-        }
+        WatchLoader();UpdateLoader();
         var active=players.Where(x=>x.IsChecked==true).ToList();
         var title=players.Count==0?"Players":active.Count==1?active[0].Label.Value:active.Count+" players";
         var who=T(title+"   ▾",13,Ink,true);who.MaxWidth=132;playersBtn.Content=who;
         playersBtn.IsEnabled=!busy;
-        tabs.ToolTip=activeTab!=Breeding&&busy?"Breeding search running in the background":null;
-        Sidebar();main.Children.Clear();
+        tabs.ToolTip=activeTab!=Breeding&&busy?"Meadow is still looking for a breeding path.":null;
+        Sidebar();
         if(busy){if(drop=="Settings"){drop="";overlay.Children.Clear();overlay.Visibility=Visibility.Collapsed;}Progress();return;}
-        if(spec.TargetPal!=null && (results!=null || completed))Route();else Empty();
+        activeLoader=null;main.Children.Clear();
+        if(GoldenTarget)main.Add(Scroll(HatchPanel(true).Sp(16,12,14,14)));
+        else if(spec.TargetPal!=null&&!CanRun&&!WaitingForStock)PathHelp(false);
+        else if(spec.TargetPal!=null && (results!=null || completed))Route();else Empty();
+        FinishLoader();
     }
     void JobChanged(object s,PropertyChangedEventArgs e){if(e.PropertyName=="CurrentState"||e.PropertyName=="IsActive")QueueUpdate();}
     bool CanRun=>controls.CanRunSolver&&(owned.Count>0||controls.MaxWildPals>0)&&spec.TargetPal is {} goal&&
@@ -139,13 +140,17 @@ internal partial class Planner:Screen {
         else if(!busy){spec.TargetPal=null;req.CopyFrom(new());spec.OptionalPassives.CopyFrom(new());spec.RequiredAttacks.CopyFrom(new());spec.RequiredGender=PalGenderViewModel.Wildcard;spec.MinIv_HP=spec.MinIv_Attack=spec.MinIv_Defense=0;}
         completed=false;dirty=false; Switch("Target");
     }
-    void Run(){if(!goalSolving&&!WaitingForStock)RunWith(null);}
+    void Run(){
+        if(goalSolving||busy||spec.TargetPal==null)return;
+        if(GoldenTarget||!CanRun){Refresh();return;}
+        if(!WaitingForStock)RunWith(null);
+    }
     void RunWith(PalCalc.Solver.MeadowRunPolicy policy){
         if(!CanRun || busy || spec.TargetPal==null)return;
         mode="Route"; completed=true;dirty=false;query="";
         var context=ActiveHandoff();
         policy??=SurgeryPolicy(StockForBreeding(),1,false);
-        void Start()=>Do(controls,"RunSolverCommand");
+        void Start(){Do(controls,"RunSolverCommand");WatchLoader();UpdateLoader();}
         if(policy!=null)policy.Capture(Start);else Start();
         RememberHandoff(context);
         QueueUpdate();
@@ -157,18 +162,6 @@ internal partial class Planner:Screen {
         dirty=results!=null;completed=false;Refresh();
     }
     void Pick(PalViewModel p){
-        handoff=null;completed=false;spec.TargetPal=p;dirty=results!=null;mode="Skills";query=""; Refresh();
-    }
-    void Progress(){
-        var job=controls.CurrentJob;
-        var stack=Col(Img(spec.TargetPal.Icon,91).At(HorizontalAlignment.Center),T("Planning for "+spec.TargetPal.Name.Value,22,Ink,true).At(HorizontalAlignment.Center).Sp(0,14,0,22));
-        foreach(string k in new[]{"Solver","Step"}){
-            stack.Add(T("",13,Dim,false,true).Bind(TextBlock.TextProperty,k+"StatusMessage.Value",job).Sp(0,7,0,7));
-            stack.Add(new ProgressBar{Height=6,Minimum=0,Maximum=100,Foreground=B(k=="Step"?Blue:Mint),Background=B(Line)}.Bind(ProgressBar.ValueProperty,k+"Progress",job));
-        }
-        compactStats=stack.Add(T("",12,Mint,false,true).Sp(0,12));
-        stack.MaxWidth=480;stack.VerticalAlignment=VerticalAlignment.Center;
-        main.Add(stack);
+        handoff=null;completed=false;spec.TargetPal=p;dirty=results!=null;mode=GoldenTarget?"Target":"Skills";query=""; Refresh();
     }
 }
-

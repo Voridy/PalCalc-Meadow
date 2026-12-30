@@ -57,7 +57,7 @@ internal partial class Planner {
     readonly Grid pages=new();
     readonly StackPanel tabs=Row();
     readonly StackPanel layoutBody=Col();
-    readonly FrameworkElement[] views=new FrameworkElement[LayoutPrefs.Count];
+    readonly FrameworkElement[] views=new FrameworkElement[SpacesTab+1];
     readonly ScrollViewer tabViewport=new(){HorizontalScrollBarVisibility=ScrollBarVisibility.Hidden,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled,Focusable=false};
     LayoutPrefs layout=LayoutPrefs.Load();
     int activeTab=-1;
@@ -92,14 +92,15 @@ internal partial class Planner {
     }
     void Workspace(FrameworkElement header,FrameworkElement refresh,FrameworkElement perfStrip){
         var shell=layer.Add(new DockPanel());
+        shell.Place(categories,Dock.Top);
         var strip=shell.Place(new DockPanel{Height=51,Background=B(Side)},Dock.Top);
-        strip.Place(IconBtn("\uE90F","Customize tabs",()=>SelectPage(Preferences)).Sp(8,0,15),Dock.Right);
         TabStrip(strip);
         var top=new DockPanel();
         top.Place(header,Dock.Right);
         top.Add(refresh.Sp(14,0,2));
         shell.Place(top,Dock.Top);
         shell.Place(new Border{Background=B(Line),Height=1},Dock.Top);
+        AttachLoaderStrip(shell);
         shell.Add(pages);
         var right=new DockPanel();
         right.Place(perfStrip.Sp(14,9,16,5),Dock.Top);
@@ -111,13 +112,13 @@ internal partial class Planner {
         PrepareFieldbook();
         foreach(var view in views)pages.Add(view);
         int id=layout.Startup==LayoutPrefs.Count?layout.Last:layout.Startup;
-        SelectPage(layout.Hidden[id]?layout.Order.First(n=>!layout.Hidden[n]):id);
+        SelectPage(nav.HomeFirst?HomeTab:layout.Hidden[id]?layout.Order.First(n=>!layout.Hidden[n]):id);
     }
-    readonly (Button Button,TextBlock Icon,TextBlock Label)[] tabControls=new (Button,TextBlock,TextBlock)[LayoutPrefs.Count];
+    readonly (Button Button,TextBlock Icon,TextBlock Label)[] tabControls=new (Button,TextBlock,TextBlock)[SpacesTab+1];
     void HighlightTab(int id,bool on){
         var (button,icon,label)=tabControls[id];
-        button.Background=B(on?"#193830":Side);
-        button.BorderBrush=B(on?"#2C7951":Side);
+        button.Background=B(on?"Selected":Side);
+        button.BorderBrush=B(on?"SelectedEdge":Side);
         icon.Foreground=B(on?Mint:Dim);
         label.Foreground=B(on?Ink:Dim);
         if(on)RevealTab(id,button);
@@ -126,41 +127,52 @@ internal partial class Planner {
         if(activeTab==id&&b.IsVisible)b.BringIntoView();
     });
     void SelectPage(int id,bool draw=true){
+        if(!Exists(id))return;
         var previous=activeTab;
+        VisitPage(id,draw);
         if(drop!="")CloseDrop();
         if(activeTab!=id){
             Keyboard.ClearFocus();
             activeTab=id;
-            for(int i=0;i<views.Length;i++)if(views[i]!=null)views[i].Visibility=id==i?Visibility.Visible:Visibility.Collapsed;
-            if(save!=null&&layout.Startup==LayoutPrefs.Count&&layout.Last!=id){layout.Last=id;layout.Store();}
+            for(int i=0;i<views.Length;i++)if(views[i]!=null&&!floating.ContainsKey(i))views[i].Visibility=id==i?Visibility.Visible:Visibility.Collapsed;
+            if(id<LayoutPrefs.Count&&save!=null&&layout.Startup==LayoutPrefs.Count&&layout.Last!=id){layout.Last=id;layout.Store();}
         }
-        // A hidden tab is temporarily present while selected. Only recompose the
-        // strip if the set of visible buttons changes or the user edits the layout.
-        if(previous<0||renderedLayout!=layout||tabControls[id].Button==null||previous!=id&&layout.Hidden[previous])RenderTabs();
+        if(renderedLayout!=layout||tabControls[id].Button==null||previous<0||
+           previous!=id&&(previous>=HomeTab||layout.Hidden[previous]||!nav.Classic&&
+           (NavigationOptions.Group(previous)<0||NavigationOptions.Group(previous)!=NavigationOptions.Group(id))))RenderTabs();
         else if(previous!=id){
-            HighlightTab(previous,false);
-            HighlightTab(id,true);
+            HighlightTab(previous,false);HighlightTab(id,true);BuildGroups();
         }else RevealTab(id,tabControls[id].Button);
         UpdateTools();
+        UpdateLoader();
         if(id==Preferences)EditTabs();
         if(id==Souls)ShowSouls();
         if(id>=Discover)ShowFieldPage(id,draw);
+        else FitDivider(id);
     }
     void RenderTabs(){
         renderedLayout=layout;
         tabs.Children.Clear();Array.Clear(tabControls);
-        foreach(int id in layout.Order){
-            if(views[id]==null)continue;
-            if(layout.Hidden[id]&&activeTab!=id)continue;
+        BuildGroups();
+        if(activeTab<0)return;
+        var visible=nav.Visible(activeTab,layout.Order,layout.Hidden,Exists);
+        if(nav.Classic&&activeTab>=HomeTab)visible=visible.Append(activeTab);
+        foreach(int id in visible){
             bool on=id==activeTab;
-            var icon=I(TabIcon(id),16,on?Mint:Dim);
-            var label=T(layout.Names[id],14,on?Ink:Dim,true);
-            label.MaxWidth=Math.Clamp((host.ActualWidth-304)/4,134,160);
-            var b=Btn(Row(layout.Style==1?null:icon,layout.Style==2?null:label.Sp(layout.Style==0?8:0)),()=>{if(activeTab!=id)SelectPage(id);},on?"#193830":Side,on?"#2C7951":Side,13,38).Sp(0,6,5).Tip(layout.Names[id]+"  ·  Drag to reorder");
-            System.Windows.Automation.AutomationProperties.SetName(b,layout.Names[id]);
+            bool pinned=!nav.Classic&&nav.Pins.Contains(id);
+            string name=PageTitle(id);
+            var icon=I(PageIcon(id),15,on?Mint:Dim);
+            var label=T(name,13,on?Mint:Ink,true);
+            label.MaxWidth=Math.Clamp((host.ActualWidth-304)/4,120,160);
+            var b=Btn(Row(pinned?I("\uE718",11,Mint).Sp(0,0,5):null,layout.Style==1?null:icon,
+                layout.Style==2?null:label.Sp(layout.Style==0?7:0)),()=>{if(activeTab!=id)SelectPage(id);},
+                on?"Selected":Side,on?"SelectedEdge":Side,11,36).Sp(0,5,4);
+            b.ContextMenu=ToolMenu(id);
+            b.Tip(name+"   ·   Right-click for options"+(id<LayoutPrefs.Count&&save!=null?"   ·   Drag to reorder":""));
+            System.Windows.Automation.AutomationProperties.SetName(b,name);
             tabControls[id]=(b,icon,label);
             tabs.Add(b);if(on)RevealTab(id,b);
-            if(save==null)continue;
+            if(save==null||id>=LayoutPrefs.Count)continue;
             b.AllowDrop=true;Point start=new();
             b.PreviewMouseLeftButtonDown+=(s,e)=>start=e.GetPosition(tabs);
             b.PreviewMouseMove+=(s,e)=>{
@@ -170,7 +182,12 @@ internal partial class Planner {
             };
             b.Drop+=(s,e)=>{
                 if(e.Data.GetData("Meadow.Tab") is int from&&from>=0&&from<views.Length&&from!=id)
-                    MoveTab(from,Array.IndexOf(layout.Order,id));
+                {
+                    if(!nav.Classic&&nav.Pins.Contains(from)&&nav.Pins.Contains(id)){
+                        var a=nav.Pins.ToList();int k=a.IndexOf(id);a.Remove(from);a.Insert(k,from);
+                        nav.Pins=nav.Custom=a.ToArray();nav.Preset=5;nav.Store();RenderTabs();
+                    }else MoveTab(from,Array.IndexOf(layout.Order,id));
+                }
             };
         }
     }
@@ -179,30 +196,36 @@ internal partial class Planner {
         var order=layout.Order.ToList();order.Remove(id);order.Insert(index,id);layout.Order=order.ToArray();
         layout.Store();RenderTabs();EditTabs();
     }
-    static TextBox Edit(string value,int length,string description,double width=double.NaN){
+    internal static TextBox Edit(string value,int length,string description,double width=double.NaN){
         var e=new TextBox{Template=editTemplate,Text=value,MaxLength=length,FontSize=14,Width=width,Foreground=B(Ink),CaretBrush=B(Mint),
             Background=B(Bg),BorderBrush=B(Line),BorderThickness=new Thickness(1),Padding=new Thickness(8,4,8,4),Height=34,VerticalContentAlignment=VerticalAlignment.Center};
         e.GotKeyboardFocus+=(s,a)=>{e.BorderBrush=B(Mint);e.SelectAll();};e.LostKeyboardFocus+=(s,a)=>e.BorderBrush=B(Line);
         System.Windows.Automation.AutomationProperties.SetName(e,description);return e;
     }
-    static ComboBox Pick(IEnumerable<string> choices,int index,Action<int> change=null){
+    internal static ComboBox Pick(IEnumerable<string> choices,int index,Action<int> change=null){
         var c=new ComboBox{Template=choiceTemplate,ItemContainerStyle=choiceItem,Cursor=Cursors.Hand,ItemsSource=choices.ToArray(),SelectedIndex=index,Height=34,MinWidth=55,VerticalContentAlignment=VerticalAlignment.Center};
         c.SelectionChanged+=(s,e)=>{if(c.SelectedIndex>=0)change?.Invoke(c.SelectedIndex);};return c;
     }
     static FrameworkElement WorkPanel(FrameworkElement left,FrameworkElement right,double width=320)=>
         Split(width,Box(Scroll(left.Sp(17,16,17,18)),Side,0),right.Sp(20,15,20,15));
     FrameworkElement BuildPreferences(){
-        var links=Col(Brand("Settings","Preferences and workspace layout",glyphs[Preferences]).Sp(0,0,0,21));
+        var links=Col(Brand("Settings","Customize Meadow and arrange your tabs",glyphs[Preferences]).Sp(0,0,0,21));
         void LinkTo(string text,string section){
             var button=Btn(text+"    ›",()=>Dropdown(section),Card,Line,12,43);
             button.HorizontalContentAlignment=HorizontalAlignment.Left;
             links.Add(button.Sp(0,0,0,7));
         }
+        var theme=links.Add(Btn("Appearance    ›",()=>Appearance.Open(host),Card,Line,12,43).Sp(0,0,0,6));
+        theme.HorizontalContentAlignment=HorizontalAlignment.Left;
+        links.Add(Appearance.VisibilityOption().Sp(3,3,0,15));
+        links.Add(Btn("Layout and shortcuts    ›",Configure99,Card,Line,12,43).Sp(0,0,0,7));
+        links.Add(Btn("Data Center    ›",()=>SelectPage(DataTab),Card,Line,12,43).Sp(0,0,0,7));
         LinkTo("Players & storage","Players");
         if(live!=null)LinkTo("Save refresh","Save refresh");
+        LinkTo(LoaderMenu,LoaderMenu);
         LinkTo("Breeding & game settings","Settings");
         LinkTo("CPU, GPU & memory","Performance");LinkTo("More tools","Tools");
-        links.Add(T("Select a tab to return to your work. Background searches keep running when you switch tools.",13,Dim,false,true).Sp(1,15));
+        links.Add(T("You can switch tabs while Meadow looks for a breeding path.",13,Dim,false,true).Sp(1,15));
         return WorkPanel(links,Scroll(layoutBody));
     }
     void EditTabs(){
@@ -211,7 +234,9 @@ internal partial class Planner {
         heading.Place(Btn("Restore defaults",()=>{layout=new();layout.Store();RenderTabs();EditTabs();}),Dock.Right);
         heading.Add(T("Tab bar",24,Ink,true));
         layoutBody.Add(heading);
-        layoutBody.Add(T("Drag tabs or use the arrows. Click an icon to change it. The wrench always opens settings.",13,Dim,false,true).Sp(0,6,0,18));
+        layoutBody.Add(Buttons(Small("Layout and shortcuts",Configure99,true),Small("Home",()=>SelectPage(HomeTab)),Small("Workspaces",()=>SelectPage(SpacesTab))));
+        layoutBody.Add(Note("Right-click a tab to pin it. Layout and shortcuts includes navigation presets, scaling and Home settings."));
+        layoutBody.Add(T("Drag tabs or use the arrows to move them. Click an icon to change it. The gear opens Settings even if you hide this tab.",13,Dim,false,true).Sp(0,6,0,18));
         var stack=Col();
         foreach(int id in layout.Order){
             int pos=Array.IndexOf(layout.Order,id);
@@ -249,8 +274,8 @@ internal partial class Planner {
         layoutBody.Add(Label("Show in tab bar").Sp(0,15,0,8));
         layoutBody.Add(Pick(new[]{"Icons and text","Text only","Icons only"},layout.Style,i=>{layout.Style=i;layout.Store();RenderTabs();}));
         layoutBody.Add(Label("Start on").Sp(0,18,0,8));
-        layoutBody.Add(Pick(layout.Names.Append("Last open tab"),layout.Startup,i=>{layout.Startup=i;layout.Last=activeTab;layout.Store();}));
+        layoutBody.Add(Pick(layout.Names.Append("Last open tab"),layout.Startup,i=>{nav.HomeFirst=false;nav.Store();layout.Startup=i;layout.Last=activeTab;layout.Store();}));
         layoutBody.Add(Small("Credits and licenses",ShowCredits));
-        layoutBody.Add(T("Meadow 9.6    /    Offline planning and save tools",12,Dim).Sp(0,20));
+        layoutBody.Add(T("Meadow 10.2",12,Dim).Sp(0,20));
     }
 }

@@ -16,24 +16,24 @@ internal static partial class UI {
                       Content="{TemplateBinding Header}" AutomationProperties.Name="{Binding Header,RelativeSource={RelativeSource TemplatedParent}}">
           <ToggleButton.Template>
             <ControlTemplate TargetType="ToggleButton">
-              <Border x:Name="Panel" Background="#10181F" CornerRadius="9" BorderBrush="#314652"
+              <Border x:Name="Panel" Background="{DynamicResource Meadow.Side}" CornerRadius="9" BorderBrush="{DynamicResource Meadow.Line}"
                       BorderThickness="1" MinHeight="38" Padding="11,8">
                 <DockPanel VerticalAlignment="Center">
-                  <Path x:Name="Arrow" Data="M0,0 L5,5 10,0" Stroke="#97ADBF" StrokeThickness="1.6"
+                  <Path x:Name="Arrow" Data="M0,0 L5,5 10,0" Stroke="{DynamicResource Meadow.Dim}" StrokeThickness="1.6"
                         DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,2,0" />
                   <TextBlock Text="{TemplateBinding Content}" TextWrapping="Wrap"
-                             Foreground="#F2F7FB" FontSize="14" FontWeight="SemiBold" />
+                             Foreground="{DynamicResource Meadow.Ink}" FontSize="14" FontWeight="SemiBold" />
                 </DockPanel>
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsChecked" Value="True">
                   <Setter TargetName="Arrow" Property="Data" Value="M0,5 L5,0 10,5"/>
-                  <Setter TargetName="Arrow" Property="Stroke" Value="#47F887"/>
-                  <Setter TargetName="Panel" Property="Background" Value="#153830"/>
-                  <Setter TargetName="Panel" Property="BorderBrush" Value="#337952"/>
+                  <Setter TargetName="Arrow" Property="Stroke" Value="{DynamicResource Meadow.Mint}"/>
+                  <Setter TargetName="Panel" Property="Background" Value="{DynamicResource Meadow.Selected}"/>
+                  <Setter TargetName="Panel" Property="BorderBrush" Value="{DynamicResource Meadow.SelectedEdge}"/>
                 </Trigger>
-                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="#47F887"/></Trigger>
-                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="#92BBFF"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="{DynamicResource Meadow.Mint}"/></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="{DynamicResource Meadow.Blue}"/></Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
           </ToggleButton.Template>

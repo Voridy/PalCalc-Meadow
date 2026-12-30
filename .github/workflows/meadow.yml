@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   portable:
-    name: Build and test Meadow 9.6
+    name: Build and test Meadow 10.2
     runs-on: windows-2025
     timeout-minutes: 45
     env:
@@ -31,11 +31,13 @@ jobs:
           python-version: '3.12'
       - name: Build, test and launch the extracted Windows package
         run: python Meadow.Portable/package.py --windows-checks
+      - name: Include the illustrated guide for offline reading
+        run: python Meadow.Portable/offline_guide.py output/Meadow-10.2-Guide.html
       - name: Check the release checksum and report the source commit
         shell: python
         run: |
           import hashlib, os, pathlib, zipfile
-          path = pathlib.Path('output/PalCalc-Meadow-9.6.zip')
+          path = pathlib.Path('output/PalCalc-Meadow-10.2.zip')
           with path.open('rb') as f:
               digest = hashlib.file_digest(f, 'sha256').hexdigest()
           expected = path.with_suffix('.zip.sha256').read_text().split()[0]
@@ -46,7 +48,7 @@ jobs:
           if digest != expected or 'GitHub commit    ' + sha not in details:
               raise SystemExit('Archive or source revision mismatch')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-              print('## Meadow 9.6 for Windows x64', file=f)
+              print('## Meadow 10.2 for Windows x64', file=f)
               print('Based on [PalCalc by Tyler Camp and contributors](https://github.com/tylercamp/palcalc).', file=f)
               print('AI wrote every Meadow-specific code change. Voridy directed the work through prompts.\n', file=f)
               print(f'[Browse the source at {sha}](https://github.com/{repo}/tree/{sha})\n', file=f)
@@ -54,7 +56,7 @@ jobs:
               print('~~~text\n' + details + '\n~~~', file=f)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: Meadow-9.6-${{ github.sha }}
+          name: Meadow-10.2-${{ github.sha }}
           path: output/*
           if-no-files-found: error
           compression-level: 0

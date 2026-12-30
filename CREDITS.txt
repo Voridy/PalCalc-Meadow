@@ -1,5 +1,5 @@
-MEADOW 9.6
-Credits and acknowledgments  /  27 December 2026
+MEADOW 10.2
+Credits and acknowledgments  /  29 December 2026
 
 Original application
 
@@ -27,8 +27,7 @@ Japanese              yknn-888
 Meadow and AI authorship
 
 OpenAI ChatGPT and Codex wrote all Meadow-specific code and changes.
-No human wrote or edited that code by hand. Voridy directed the work
-through prompts, tested early builds and reported problems. AI also
+No human wrote or edited that code by hand. AI also
 wrote Meadow's tests, documentation and build workflow.
 
 This disclosure applies to Meadow's additions. It makes no claim about
@@ -115,3 +114,9 @@ earlier research records. The forecasts are independent estimates.
 
 For permissions, start with LICENSE.txt and the original notices. When
 sharing material, keep the notices relevant to every component included.
+
+Route references and community observations
+
+Statue label checks credit palmap. The field routes also draw on PalDB,
+Gamereen, the Palworld Wiki contributors and the individual guide authors
+and community reporters linked in REFERENCES.txt.

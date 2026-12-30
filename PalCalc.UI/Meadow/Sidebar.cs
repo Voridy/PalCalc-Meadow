@@ -27,7 +27,7 @@ internal partial class Planner {
         pair.IsEnabled=!busy;
         rail.Place(pair.Sp(0,0,0,12),Dock.Top);
         var bottom=rail.Place(Col(),Dock.Bottom);
-        if(pal!=null){
+        if(pal!=null&&!GoldenTarget){
             var traits=new WrapPanel();
             foreach(var skill in chosen){
                 var d=new DockPanel();
@@ -38,7 +38,7 @@ internal partial class Planner {
                 traits.Add(b.Sp(0,0,3,4)).Tip("Remove "+skill.Name.Value+"\n\n"+Source(pal.ModelObject.InternalName,skill.ModelObject.Name).Tip);
             }
             if(chosen.Length<4){
-                var add=Btn("+  Passive",()=>Switch("Skills"),"#16332D","#266049",7,29);
+                var add=Btn("+  Passive",()=>Switch("Skills"),"Selected","SelectedEdge",7,29);
                 add.Width=161;add.Content=T("+  Passive",12,Mint,true);traits.Add(add.Sp(0,0,3,4));
             }else{
                 traits.Add(Link("Edit passives",()=>Switch("Skills")));
@@ -46,32 +46,34 @@ internal partial class Planner {
             traits.IsEnabled=!busy;
             rail.Place(traits.Sp(0,0,0,6),Dock.Top);
         }
-        if(desk!=null&&pal!=null&&!busy)bottom.Add(CostToggle(Refresh));
+        if(desk!=null&&pal!=null&&!busy&&!GoldenTarget)bottom.Add(CostToggle(Refresh));
         bottom.Add(new Border{Background=B(Line),Height=1}.Sp(0,7,0,6));
         var extra=new DockPanel();
         extra.Place(Link("Target options  \u25BE",()=>Dropdown("Target options")),Dock.Right).IsEnabled=!busy;
-        extra.Add(T(controls.MaxWildPals==0?"Owned Pals only":"Wild Pals allowed",12,Dim).Tip(controls.AllowSpecialCakesForPassives?"Special Cake allowed":"Normal cake for passives"));
-        bottom.Add(extra);
+        extra.Add(T(controls.MaxWildPals==0?"Owned Pals only":"Wild Pals allowed",12,Dim).Tip(controls.AllowSpecialCakesForPassives?"Special Cake allowed":"Use regular Cake for passives"));
+        if(!GoldenTarget)bottom.Add(extra);
         if(busy){
             var pause=controls.CurrentJob.CurrentState==SolverState.Paused;
-            var action=Btn(pause?"Resume":"Pause",()=>Do(controls,pause?"ResumeSolverCommand":"PauseSolverCommand"),Mint,null,10,39);
-            bottom.Add(Split(164,action,Btn("Cancel",()=>Do(controls,"CancelSolverCommand"),Card,Line,10,39).Sp(7)));
+            var action=Btn(pause?"Resume":"Pause",()=>ChangeSearch(false),Mint,null,10,39);
+            bottom.Add(Split(164,action,Btn("Cancel",()=>ChangeSearch(true),Card,Line,10,39).Sp(7))).IsEnabled=!controls.CurrentJob.Cancelling;
         }else{
-            var run=Btn("Find path",Run,Mint,null,10,39).Tip("Calculate and save this plan in PalCalc  ·  Ctrl + Enter");
-            run.IsEnabled=CanRun && pal!=null&&!WaitingForStock&&!goalSolving;
-            bottom.Add(Split(160,run,Btn("Saved paths",()=>Dropdown("Plans"),"#163348","#2E5970",10,39).Sp(8)));
+            if(originalRequest!=null)bottom.Add(Link("Restore original   ·   "+PassiveCatalog.Label(PassiveCatalog.Species[originalRequest.Species]),RestoreRequest)).IsEnabled=!goalSolving;
+            string label=GoldenTarget?"Hatchery guide":pal!=null&&!CanRun?"Check target":"Find path";
+            var run=Btn(label,Run,Mint,null,10,39).Tip(label+"  ·  Ctrl + Enter");
+            run.IsEnabled=pal!=null&&(GoldenTarget||!WaitingForStock)&&!goalSolving;
+            bottom.Add(Split(160,run,Btn("Saved paths",()=>Dropdown("Plans"),"Cool","SelectedEdge",10,39).Sp(8)));
         }
         rail.Add(picker);picker.IsEnabled=!busy;
-        if(mode=="Roster")Roster();else Picker(mode=="Skills"||mode=="Route"&&pal!=null);
+        if(mode=="Roster")Roster();else Picker(!GoldenTarget&&(mode=="Skills"||mode=="Route"&&pal!=null));
     }
     void Empty(){
         var pal=spec.TargetPal;
         var sample=pal??PalViewModel.All.FirstOrDefault(p=>p.Name.Value=="Chillet")??PalViewModel.All.First();
         var portrait=Img(sample.Icon,96);portrait.Clip=new EllipseGeometry(new Point(48,48),48,48);
-        var disk=Box(portrait,"#F9CD40",48,0).At(HorizontalAlignment.Center);
+        var disk=Box(portrait,"Warm",48,0).At(HorizontalAlignment.Center);
         var title=pal==null?"Choose a target Pal":pal.Name.Value;
-        var msg=pal==null?"The breeding path will appear here.":owned.Count==0 && controls.MaxWildPals==0?"Choose a player with Pals to get started.":
-            req.AsEnumerable().Count()==4?"Four passives selected. Review your build or find a path.":"Select up to four passives, then find your path.";
+        var msg=pal==null?"Pick the Pal you want to breed from the list on the left.":owned.Count==0 && controls.MaxWildPals==0?"Open Players and choose someone who owns Pals.":
+            req.AsEnumerable().Count()==4?"You’ve picked all four passives. Ready to find a path?":"Pick up to four passives, or leave them blank to see any breeding path.";
         var text=T(msg,14,Dim,false,true).Sp(0,7);text.TextAlignment=TextAlignment.Center;
         var empty=Col(disk,T(title,21,Ink,true).At(HorizontalAlignment.Center).Sp(0,20),text).At(HorizontalAlignment.Center).Sp(14,0,14);
         if(pal!=null){
@@ -83,10 +85,10 @@ internal partial class Planner {
             }
             var instructions=BuildInstructions(true);
             if(instructions.Children.Count>0)empty.Add(Block(instructions).Sp(0,12,0,0));
-            if(WaitingForStock)empty.Add(Note("Checking inventory for implants…",Blue));
+            if(WaitingForStock)empty.Add(Note("Looking for implants in storage…",Blue));
             else if(OptimizeCost){
-                empty.Add(Note($"Available implants   ·   up to {controls.MaxGoldCost:N0} gold per path. Adjust in Settings.",Mint));
-                if(storeData==null)empty.Add(Note("Storage unavailable. Only manual stock and unlocked implants are included.",Gold));
+                empty.Add(Note($"You can spend up to {controls.MaxGoldCost:N0} gold on surgery per path. Change this in Settings.",Mint));
+                if(storeData==null)empty.Add(Note("Meadow couldn’t read your storage. Only unlocked implants and amounts you entered count toward this plan.",Gold));
             }
             var find=Btn("Find breeding path",Run,Mint,null,18,39).At(HorizontalAlignment.Center).Sp(0,21);find.IsEnabled=CanRun&&!WaitingForStock&&!goalSolving;empty.Add(find);
             empty.Add(WikiButton(SpeciesWiki(pal.ModelObject)).At(HorizontalAlignment.Center).Sp(0,10));

@@ -27,7 +27,7 @@ internal partial class Planner {
         if(total>=special&&special>=0&&total<=999999999){
             if(total>special)plan.Add(ItemTask(atlas.Goods["Cake"],(int)(total-special)));
             if(special>0)plan.Add(ItemTask(atlas.Goods["Cake05"],(int)special));
-        }else plan.Add(new("Task","",1,"Review cake quantities for this very long path"));
+        }else plan.Add(new("Task","",1,"Double-check how much Cake you’ll need for this long path."));
         var refs=result.AllReferences().ToArray();
         foreach(var wild in refs.OfType<WildPalReference>())
             plan.Add(new("Pal",wild.Pal.InternalName,1,wild.Pal.Name));
@@ -46,9 +46,10 @@ internal partial class Planner {
     }
     void Route(){
         if(results?.Results?.Any(x=>x.HasValue)!=true){
+            if(results!=null){PathHelp(!dirty);return;}
             var empty=Col(Img(spec.TargetPal?.Icon,91).At(HorizontalAlignment.Center),
-                T(results==null?"Search stopped":"No path found",23,Ink,true).At(HorizontalAlignment.Center).Sp(0,14,0,8),
-                T("Check your player selection and passives, or increase the breeding step limit in Settings.",14,Dim,false,true),
+                T("Search stopped",23,Ink,true).At(HorizontalAlignment.Center).Sp(0,14,0,8),
+                T("Check whose Pals you’re using, try fewer required passives or raise the breeding step limit in Settings.",14,Dim,false,true),
                 Btn("Review passives",()=>Switch("Skills"),Mint,null,16,42).At(HorizontalAlignment.Center).Sp(0,20));
             empty.MaxWidth=390;empty.VerticalAlignment=VerticalAlignment.Center;main.Add(empty);return;
         }
@@ -69,10 +70,10 @@ internal partial class Planner {
             head.Place(Row(IconBtn("\uE76B","Previous path",()=>Move(-1)),Btn($"Path {index+1} / {paths.Count}   ▾",()=>ChoosePath(paths),Card,Line,10,35).Sp(5,0,5),IconBtn("\uE76C","Next path",()=>Move(1))),Dock.Right);
         }
         head.Add(T("Breeding path",23,Ink,true));
-        if(dirty)page.Place(Box(T("Showing your last result. Run again to apply your changes.",13,Gold,true,true),"#372E27",8,10).Sp(0,0,0,10),Dock.Top);
+        if(dirty)page.Place(Box(T("This is your last result. Run the search again to include your changes.",13,Gold,true,true),"Warm",8,10).Sp(0,0,0,10),Dock.Top);
         var sub=page.Place(new DockPanel().Sp(0,0,0,12),Dock.Top);
         if(OptimizeCost)sub.Place(T("Cost optimized",13,Mint,true).Sp(8,5,4),Dock.Right);
-        else sub.Place(Btn(byTime?"Fastest first":"Fewest steps first",Order,Side,Line,10,32).Tip("Switch between fewest steps and fastest estimated time"),Dock.Right);
+        else sub.Place(Btn(byTime?"Fastest first":"Fewest steps first",Order,Side,Line,10,32).Tip("Sort by the fewest steps or the shortest estimated time."),Dock.Right);
         var stats=new WrapPanel();
         void Metric(string label,string value){stats.Add(Row(T(value,16,Ink,true),T(" "+label,12.5,Dim).Sp(1,2)).Sp(0,4,16,3));}
         Metric(r.NumBreedingSteps==1?"step":"steps",r.NumBreedingSteps.ToString());Metric(r.NumEggs==1?"est. egg":"est. eggs",r.NumEggs.ToString("N0"));Metric(r.NumSpecialCakes==1?"special cake":"special cakes",r.NumSpecialCakes.ToString("N0"));Metric("est.",r.TimeEstimateLabel);sub.Add(stats);
@@ -81,7 +82,7 @@ internal partial class Planner {
         var surface=new DockPanel();
         var bar=surface.Place(new DockPanel().Sp(11,10,11,9),Dock.Top);
         if(atlas!=null&&!dirty&&r.DisplayedResult!=null&&atlas.Goods.ContainsKey("Cake05")){
-            bar.Place(IconBtn("\uE8FD","Save this breeding path and cake budget as a goal",()=>
+            bar.Place(IconBtn("\uE8FD","Save this path and the Cake you’ll need as a goal",()=>
                 NewMission("Breed "+r.DisplayedResult.Pal.Name,RouteTasks(r))).Sp(0,0,6),Dock.Right);
         }
         bar.Place(Btn(details?"Simple tree":"Detailed tree",()=>{details=!details;Refresh();},Card,Line,11,34),Dock.Right);
@@ -90,8 +91,8 @@ internal partial class Planner {
             var full=new BreedingResultView{DisplayedResult=r};
             DetailActions(full);surface.Add(full);return;
         }
-        if(r.Graph==null){surface.Add(T("This saved route could not be loaded. Run the search again.",14,Gold,false,true).Sp(18));return;}
-        var region=surface.Add(new Grid{ClipToBounds=true,Background=B("#101B29")});
+        if(r.Graph==null){surface.Add(T("Meadow couldn’t open this saved path. Run the search again to rebuild it.",14,Gold,false,true).Sp(18));return;}
+        var region=surface.Add(new Grid{ClipToBounds=true,Background=B("Side")});
         var plot=region.Add(new Canvas());
         var g=r.Graph;
         double next=0,maxX=0;
@@ -106,7 +107,7 @@ internal partial class Planner {
                 var end=new Point(x,y+tileHeight/2);
                 var path=new PathGeometry();var fig=new PathFigure{StartPoint=start};
                 fig.Segments.Add(new BezierSegment(new Point(start.X+29,start.Y),new Point(end.X-29,end.Y),end,true));path.Figures.Add(fig);
-                plot.Add(new System.Windows.Shapes.Path{Data=path,Stroke=B("#51758B"),StrokeThickness=2,IsHitTestVisible=false});
+                plot.Add(new System.Windows.Shapes.Path{Data=path,Stroke=B("Link"),StrokeThickness=2,IsHitTestVisible=false});
                 var dot=plot.Add(new Ellipse{Fill=B(Mint),Width=7,Height=7});Canvas.SetLeft(dot,end.X-4);Canvas.SetTop(dot,end.Y-3.5);
             }
             var item=Node(g.NodeFor(value),value==g.Tree.Root);
@@ -177,9 +178,9 @@ internal partial class Planner {
         foreach(var skill in n.PassiveSkills.Take(4))
             info.Add(T(skill.Name.Value,12.5,Rank(skill.Rank),true).Sp(1,2).Tip(skill.Description?.Value));
         if(n.PassiveSkills.Count==0)info.Add(T("No required passives",12,Dim).Sp(0,6));
-        var card=Box(info,Card,12,11,color);card.Background=Grad(final?"#332B4B":bred?"#362F29":"#173638",Card,72);
+        var card=Box(info,Card,12,11,color);card.Background=Grad(final?"Violet":bred?"Warm":"Selected",Card,72);
         card.ContextMenu=TreeActions(n.Value.PalRef);
-        return card.Tip(n.Pal.Name.Value+"   "+n.Gender.Label.Value+"\n"+hint+"\n"+string.Join("\n",n.PassiveSkills.Select(x=>x.Name.Value))+"\nRight-click to find this Pal or view it on the wiki. Use Detailed tree for all skills and IVs.");
+        return card.Tip(n.Pal.Name.Value+"   "+n.Gender.Label.Value+"\n"+hint+"\n"+string.Join("\n",n.PassiveSkills.Select(x=>x.Name.Value))+"\nRight-click to find this Pal or open its wiki page. Turn on Detailed tree to see all skills and IVs.");
     }
 }
 

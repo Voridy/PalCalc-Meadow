@@ -82,8 +82,8 @@ internal class Worlds:Screen {
             images.Add(icon);idx++;
         }
         hero.Place(images.Sp(0,0,15),Dock.Right);
-        hero.Add(Col(T("Choose a world",29,Ink,true),T("Open a local save to breed, find Pals and plan soul upgrades.",14,Dim).Sp(0,5)).At().Sp(23));
-        var banner=Box(hero,Card,15,0,Line);banner.Background=Grad("#182F40","#1B3E40",8);full.Place(banner.Sp(0,0,0,16),Dock.Top);
+        hero.Add(Col(T("Choose a world",29,Ink,true),T("Open a save to plan breeding paths, find your Pals and see how many souls you need.",14,Dim).Sp(0,5)).At().Sp(23));
+        var banner=Box(hero,Card,15,0,Line);banner.Background=Grad("Dusk","Header",8);full.Place(banner.Sp(0,0,0,16),Dock.Top);
         var src=new DockPanel();src.Place(Label("Sources").Sp(8,0,0,17),Dock.Top);src.Add(Scroll(sources));
         var two=Split(228,Box(src,Side,12,14,Line).Sp(0,0,12),Box(middle,Side,12,16,Line));
         var grid=new Grid();grid.ColumnDefinitions.Add(new(){Width=new GridLength(1,GridUnitType.Star)});grid.ColumnDefinitions.Add(new(){Width=new GridLength(312)});grid.Add(two);var info=grid.Add(Box(Scroll(details),Side,12,17,Line).Sp(12));Grid.SetColumn(info,1);
@@ -96,6 +96,7 @@ internal class Worlds:Screen {
         Refresh();
         if(Entry.testing)After(650,async ()=>{
             #if MEADOW_QA
+            await Appearance.CheckWindow(Window.GetWindow(host));
             ManualCalculator();
             if(standalone.ManualQuote!=143L)throw new InvalidOperationException("Standalone quote failed.");
             Browse();
@@ -124,7 +125,7 @@ internal class Worlds:Screen {
             bool sel=g==group;
             var line=new DockPanel();line.Place(T(g.AvailableSaves.Count.ToString(),13,sel?Mint:Dim,true),Dock.Right);
             line.Add(T(g.TypeLabel.Value,14,sel?Mint:Ink,true));
-            var btn=Btn(line,()=>{if(group==g)return;Set(vm,"SelectedCollection",g);Set(vm,"SelectedSave",g.AvailableSaves.FirstOrDefault());},sel?"#193C3C":Side,sel?"#327963":Side,12,45);
+            var btn=Btn(line,()=>{if(group==g)return;Set(vm,"SelectedCollection",g);Set(vm,"SelectedSave",g.AvailableSaves.FirstOrDefault());},sel?"Selected":Side,sel?"SelectedEdge":Side,12,45);
             btn.HorizontalContentAlignment=HorizontalAlignment.Stretch;sources.Add(btn.Sp(0,0,0,5)).Tip(g.Title?.Value);
         }
         var header=middle.Place(new DockPanel().Sp(0,0,0,16),Dock.Top);
@@ -133,19 +134,19 @@ internal class Worlds:Screen {
         header.Add(T(group.TypeLabel.Value,17,Ink,true));
         if(group.AvailableSaves.Count==0){
             worlds.Add(T("No worlds here yet",16,Ink,true).Sp(0,15));
-            worlds.Add(T(group.SaveType.ToString()=="LocalFile"?"Select Add Level.sav to load a downloaded server world. Keep its Players and storage folders beside it.":"Choose another source or add a world where available.",13,Dim,false,true).Sp(0,8));
+            worlds.Add(T(group.SaveType.ToString()=="LocalFile"?"Downloaded a server save? Choose Add Level.sav. Keep the Players and storage folders next to Level.sav.":"Try another source on the left.",13,Dim,false,true).Sp(0,8));
         }
         foreach(var item in group.AvailableSaves){
             bool sel=item==save;
             var head=new DockPanel();
             head.Place(I(sel?"\uE73E":"\uE76C",15,sel?Mint:Dim),Dock.Right);
             head.Add(Col(T(item.CombinedLabel?.Value??item.WorldName??"World",15,Ink,true),T(item.LastModified.ToString("MMM d, yyyy   ·   h:mm tt"),12,Dim).Sp(0,5)));
-            var line=Btn(head,()=>Set(vm,"SelectedSave",item),sel?"#19383B":Card,sel?"#56C8AB":Line,14,68);
+            var line=Btn(head,()=>Set(vm,"SelectedSave",item),sel?"Selected":Card,sel?"SelectedEdge":Line,14,68);
             line.HorizontalContentAlignment=HorizontalAlignment.Stretch;worlds.Add(line.Sp(0,0,0,7)).Tip(item.Value.BasePath);
         }
         middle.Add(Scroll(worlds));
         details.Add(Label("Selected world").Sp(0,0,0,14));
-        if(save==null){details.Add(T("Choose a save to see players and storage.",14,Dim,false,true));return;}
+        if(save==null){details.Add(T("Choose a world to see its players and storage.",14,Dim,false,true));return;}
         var selected=save;
         details.Add(T(save.WorldName??save.CombinedLabel.Value,19,Ink,true,true));
         details.Add(T(save.DayNumber.HasValue?"Day "+save.DayNumber:save.LastModified.ToShortDateString(),13,Dim).Sp(0,3,0,14));
@@ -161,10 +162,10 @@ internal class Worlds:Screen {
         void Players(){
             rows.Children.Clear();
             if(selected.IsLoadingPlayerDetails)rows.Add(T("Reading players…",13,Dim));
-            else if(selected.PlayerDetails.Count==0)rows.Add(T("Player details unavailable. Check the source after opening.",13,Dim,false,true));
+            else if(selected.PlayerDetails.Count==0)rows.Add(T("Meadow couldn’t read the player list. Open the world to check which Pals are available.",13,Dim,false,true));
             else foreach(var p in selected.PlayerDetails){
                 var d=new DockPanel();
-                if(p.HasDpsFile)d.Place(T("Storage",11,Mint,true).Tip("Dimensional Pal Storage detected"),Dock.Right);
+                if(p.HasDpsFile)d.Place(T("Storage",11,Mint,true).Tip("This player has Dimensional Pal Storage."),Dock.Right);
                 d.Add(T(p.Name,13,Ink).Tip(p.Name));rows.Add(Box(d,Card,7,10).Sp(0,0,0,5));
             }
         }
@@ -174,7 +175,7 @@ internal class Worlds:Screen {
             done=(s,e)=>{ if(!selected.IsLoadingPlayerDetails){selected.PropertyChanged-=done;Later(Players);}};
             selected.PropertyChanged+=done;
         }
-        details.Add(T("Choose whose Pals to use inside the planner.",12,Dim,false,true).Sp(0,7));
+        details.Add(T("Once you open the world, you can choose whose Pals to use.",12,Dim,false,true).Sp(0,7));
     }
 }
 

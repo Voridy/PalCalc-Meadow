@@ -23,6 +23,15 @@ internal partial class Planner {
         string[] Required()=>req.AsModelEnumerable().Select(t=>t.Name).ToArray();
         try{
             desk=new Desk();deskFile="data/transfer-test.json";activeMission="";chosenJob=6;
+            New();Pick(portraits[HatchGuide.Golden]);SelectPage(Breeding);host.UpdateLayout();
+            check(!CanRun&&WikiControls(main).OfType<TextBlock>().Any(t=>t.Text==HatchGuide.Egg),"Golden Chikipi opens a hatch guide");
+            New();Pick(portraits["JetDragon"]);
+            req.CopyFrom(new(new[]{Traits[Fold("Artisan")]}));
+            spec.RequiredAttacks.CopyFrom(new(PalDB.LoadEmbedded().ActiveSkills.Where(x=>x.CanInherit).Take(1)));
+            main.Children.Clear();PathHelp(true);host.UpdateLayout();
+            check(WikiControls(main).OfType<TextBlock>().Any(t=>t.Text=="Required active skills")&&
+                WikiControls(main).OfType<TextBlock>().Any(t=>t.Text.StartsWith("Artisan implant")),"No-path view shows both skill types and a usable implant");
+            New();
             var cfg=desk.Work;
             var leader=Workers(6,cfg,Engine(cfg),AvailablePartners(cfg),true)[0];
             OpenPage(WorkerTab);shot("lumber");

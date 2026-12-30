@@ -12,7 +12,7 @@ internal partial class Planner {
         var engine=Engine(cfg);
         var partners=AvailablePartners(cfg);
         var report=new List<string>{
-            "Worker ranking sample   /   9.6",
+            "Worker ranking sample   /   10.2",
             "All species, Min/Max, default meal and timing, Base Pal Bonuses enabled.",
             "Automatic facility, 4-star extensions enabled, additive station skills.",
             "Indexes are modeled within each role. Ties use movement then natural tier.",

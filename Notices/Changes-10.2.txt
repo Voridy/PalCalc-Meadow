@@ -1,0 +1,86 @@
+MEADOW 10.2    /    Breeding and navigation
+Windows x64    ·    Palworld 1.1    ·    December 29, 2026
+
+Golden Chikipi
+
+Choose Golden Chikipi in Breeding or open its offline encyclopedia entry.
+Choose one of the three same-species pairs. Hover over a row to see both
+parents. Counts follow your selected sources and leave out Pals reported
+on expedition. Find Pals opens the species in Pal Finder so you can check
+which individuals to move. Offline, the guide works without counts.
+
+Use an Ancient Hatchery and look for a Large Radiant Mutated Egg.
+The three pairings have been reported by players. The list may grow with
+more evidence. Even an eligible egg can hatch a different Pal.
+
+Compare Cake, Extravagant Vegetable Cake and solo Victor with the two
+switches. These are what-if settings. They don’t change your save or
+detect who is working at the base. The guide uses the mutation calculator’s
+community estimates. It assumes all mutations qualify, a 60% Radiant roll
+for eligible mutations and a 5/265 share for Golden Chikipi. Rates may
+differ by version, pair and world. Use the mutation calculator to compare
+your own batches.
+
+Victor’s quest guide opens Subject Under Observation. Follow the links to
+Interspecies Experiments or The road to Victor for earlier story objectives.
+Coordinate buttons open map markers. Use your mission log for the exact
+position and current objective. Giving Victor a Shadowbeak is permanent.
+
+When no path turns up
+
+The planner checks your current players and required skills, including
+passives, active skills known from leveling and potential future learners.
+It distinguishes missing carriers, expeditions, breeding distance and
+extra passive filters. A carrier can still lack a compatible partner.
+Optional skills don’t count as missing requirements. Canceled searches
+do not establish a result.
+
+Where the Surgery Table lists a real implant, check its source, availability
+and gold cost. Counts can include manual entries. Unconfirmed storage
+doesn’t prove that you have no implants. Fruit links open the matching
+item entry and tree map. Tree drops are random. Leveling a Pal or using
+fruit after hatching doesn’t meet a requirement to inherit a move.
+
+The closest owned match favors required skills, then the requested gender
+and IVs. A separate reduced search keeps your gender, IV and other skill
+requirements. Use Restore original in the same session to bring back
+your full selection. Results apply to the chosen settings.
+
+Navigation and motion
+
+Press F1 or choose Help to open Meadow Help. The diagrams show where
+to look, with numbered steps and highlighted controls. Open Support and
+legacy help for the original PalCalc information and troubleshooting.
+
+Hover over the artist’s palette to reveal your swatches. In Appearance,
+choose Customize palette to show, hide or move colors and pin the bar.
+Restore colors returns the full selection. Built-in themes stay available.
+Turn off Show quick palette to hide the icon as well.
+
+Use Animation beside Auto refresh or Settings > Breeding loader to change
+styles. The artwork uses reusable layers and stops when hidden. Solver
+progress updates share one pending display update. Choose Minimalist
+or disable motion if you prefer a quiet display.
+
+References
+
+Palpedia, Golden Chikipi guide and reported breeding rates
+https://palpedia.io/en/guides/golden-chikipi/
+PalDB, game version and mission references
+https://paldb.cc/v1.1.0
+https://paldb.cc/Interspecies_Experiments
+Palworld Legends and Palpedia, recruitment and companion abilities
+https://palworldlegends.com/victor-recruitment/
+https://palpedia.io/en/guides/boss-recruit/victor/
+Palworld-Wiki, mission order and quest objectives
+https://palworld-wiki.com/missions/
+https://palworld-wiki.com/missions/interspecies-experiments/
+Palworld community wiki and Palpedia, skill items and merchants
+https://palworld.wiki.gg/wiki/Fruit
+https://palworld.wiki.gg/wiki/Arena_Shop
+https://palworld.wiki.gg/wiki/Vigilante_Bounty_Officer
+https://palpedia.io/en/guides/merchants/
+
+The shipped PalCalc species, attack, breeding and surgery tables determine
+the entries and paths Meadow can check. For the earlier data sources and
+component licenses, see REFERENCES.txt, CREDITS.txt and LICENSE.txt.

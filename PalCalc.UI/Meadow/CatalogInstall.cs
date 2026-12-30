@@ -11,11 +11,11 @@ internal partial class Planner {
         var prev=FieldData.SmallFile(rollback?FieldData.BuiltIn:FieldData.Current);
         var merged=FieldData.Merge(prev,next);var data=FieldData.Load(merged);
         if(!rollback&&Version.TryParse(data.Info.Release,out var v)&&Version.TryParse(FieldData.Load(prev).Info.Release,out var current)&&v<=current)
-            return "Already up to date. Use Roll back for a previous release.";
+            return "You’re up to date. Choose Roll back to return to an earlier version.";
         cancel.ThrowIfCancellationRequested();
         if(!rollback)DiskBudget.WriteBytes(FieldData.Rollback,prev);
         DiskBudget.WriteBytes(FieldData.Installed,merged);
-        return $"Validated and installed {data.Info.Release}. Restart Meadow to switch the open workspace.";
+        return $"Meadow checked and installed {data.Info.Release}. Restart Meadow to use the new data.";
     }
     // Keep curated station names, solver data, exceptional species and pinned internal IDs intact.
     static byte[] ReferencePatch(FieldData current,string revision,JsonElement items,JsonElement species,JsonElement recipes){

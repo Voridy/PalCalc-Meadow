@@ -4,7 +4,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = 'PalCalc-Meadow-9.6'
+NAME = 'PalCalc-Meadow-10.2'
 parser = argparse.ArgumentParser()
 parser.add_argument('--out',type=Path,default=ROOT/'output')
 parser.add_argument('--windows-checks',action='store_true',help='Run WPF tests and packaged smoke checks on Windows')
@@ -13,7 +13,7 @@ out = opts.out.resolve()
 out.mkdir(exist_ok=True,parents=True)
 if opts.windows_checks and os.name != 'nt':
     raise SystemExit('The WPF and launcher checks require Windows.')
-if any((out/f).exists() for f in [NAME+'.zip',NAME+'.zip.sha256','Meadow-9.6-Source.zip']):
+if any((out/f).exists() for f in [NAME+'.zip',NAME+'.zip.sha256','Meadow-10.2-Source.zip']):
     raise SystemExit('Select a new output directory to preserve the previous build.')
 
 def expect(ok,label):
@@ -142,7 +142,7 @@ def stage_app(location,qa=False):
 
 env=dict(os.environ,DOTNET_NOLOGO='1',DOTNET_CLI_TELEMETRY_OPTOUT='1',UseSharedCompilation='false',MSBUILDDISABLENODEREUSE='1')
 env.pop('MEADOW_FIXTURE',None)
-with tempfile.TemporaryDirectory(prefix='m96-') as folder:
+with tempfile.TemporaryDirectory(prefix='m102-') as folder:
     tmp=Path(folder)
     src=tmp/'Meadow-src'
     portable=src/'Meadow.Portable'
@@ -150,7 +150,7 @@ with tempfile.TemporaryDirectory(prefix='m96-') as folder:
     app=dist/'App'
     reports=dist/'Reports'
     reports.mkdir(parents=True)
-    checks=['Meadow 9.6    /    Build verification','']
+    checks=['Meadow 10.2    /    Build verification','']
     revision=env.get('GITHUB_SHA')
     if revision and re.fullmatch('[a-f0-9]{40}',revision):
         checks.append('GitHub commit    '+revision)
@@ -182,8 +182,18 @@ with tempfile.TemporaryDirectory(prefix='m96-') as folder:
     audit=src/'Meadow.Audit/bin/Release/net10.0/Meadow.Audit.dll'
     stability=run('dotnet',str(audit),'--stability',str(reports),str(app),str(portable/'Data'))
     expect('regression run complete' in stability,'Incomplete stability tests')
+    expect('PASS | Breeding help.' in stability,'Incomplete breeding guidance checks')
+    checks.append('Breeding guidance checks passed    pairs, boosts, quests, carriers, active skills, implants and swatches')
+    expect('PASS | Walkthroughs for 130 guided runs, 635 target stops' in stability,'Incomplete route walkthrough checks')
+    checks.append('Route checks passed    130 guides, 635 target stops, 7 planners, 21 aura areas and saved run redirects')
+    expect('PASS | Encyclopedia migration' in stability,'Incomplete encyclopedia checks')
+    checks.append('Encyclopedia checks passed    SQLite search, revision history, rollback, article formatting and semantic colors')
+    expect('PASS | Six navigation groups' in stability,'Incomplete navigation tests')
+    checks.append('Navigation checks passed    grouped and Classic tabs, presets, search, history, checkpoints and workspace storage')
+    expect('PASS | Six breeding loaders' in stability,'Incomplete loading screen tests')
+    checks.append('Breeding loader checks passed    6 styles, 72 preferences, pass and session states')
     (reports/'Stability.txt').write_text(stability,encoding='utf-8')
-    full=run('dotnet',str(audit),str(reports))
+    full=run('dotnet',str(audit),str(reports),timeout=3600)
     expect('109,865 builds' in full and '39 encounter profiles' in full,'Incomplete full benchmark')
     (reports/'Full-audit.txt').write_text(full.replace(str(tmp),'<build>'),encoding='utf-8')
     verify_reports()
@@ -219,7 +229,7 @@ with tempfile.TemporaryDirectory(prefix='m96-') as folder:
     else:
         sdk('build','PalCalc.UI.Tests/PalCalc.UI.Tests.csproj','Release_NoBundle','-p:Platform=x64')
     shutil.copyfile(archive,out/archive.name)
-    shutil.copyfile(dist/'Source.zip',out/'Meadow-9.6-Source.zip')
+    shutil.copyfile(dist/'Source.zip',out/'Meadow-10.2-Source.zip')
     (out/(archive.name+'.sha256')).write_text(digest(archive)+'  '+archive.name+'\n',encoding='utf-8')
     print('\n'.join(checks))
     print('Verified',archive.name,digest(archive))

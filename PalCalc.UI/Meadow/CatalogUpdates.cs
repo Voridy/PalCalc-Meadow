@@ -16,7 +16,7 @@ internal partial class Planner {
 
     async System.Threading.Tasks.Task<string> SyncCatalog(System.Threading.CancellationToken cancel){
         const string host="https://palsphere.app/data/v1/";
-        async System.Threading.Tasks.Task<JsonDocument> Get(string part)=>JsonDocument.Parse(await Download(host+part+".json","Meadow/9.6",12000000,cancel));
+        async System.Threading.Tasks.Task<JsonDocument> Get(string part)=>JsonDocument.Parse(await Download(host+part+".json","Meadow/10.2",12000000,cancel));
         using var index=await Get("manifest");
         var h=index.RootElement;
         string revision=h.GetProperty("extractedAt").GetString();
@@ -24,13 +24,13 @@ internal partial class Planner {
             throw new InvalidDataException("This catalog version requires a new compatibility check.");
         var current=await System.Threading.Tasks.Task.Run(()=>FieldData.Load(FieldData.SmallFile(FieldData.Current)),cancel);
         if(DateTimeOffset.Parse(revision,CultureInfo.InvariantCulture)<=DateTimeOffset.Parse(current.Info.ReferenceDate??"2026-12-15T12:11:55.171Z",CultureInfo.InvariantCulture))
-            return "The local PalSphere records are up to date.";
+            return "Your PalSphere data is up to date.";
         using var items=await Get("items");
         using var species=await Get("species");
         using var recipes=await Get("recipes");
         return await System.Threading.Tasks.Task.Run(()=>{
             var patch=ReferencePatch(current,revision,items.RootElement,species.RootElement,recipes.RootElement);
-            if(current.Info.Release!=FieldData.Load(FieldData.SmallFile(FieldData.Current)).Info.Release)throw new IOException("The active edition changed. Retry.");
+            if(current.Info.Release!=FieldData.Load(FieldData.SmallFile(FieldData.Current)).Info.Release)throw new IOException("Your data changed during the update. Please try again.");
             return Install(patch,cancel);
         },cancel);
     }

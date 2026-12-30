@@ -86,6 +86,7 @@ internal partial class Planner {
         Check(q.Count==2&&q.Upgrades==160-record.SoulRanks.Sum()-next.SoulRanks.Sum(),"Multi-Pal quote skips enhanced ranks");
         Render("fromsave");
         SelectPage(Preferences);Render("settings");
+        nav.Classic=true;
         layout.Icons[1]=7;layout.Style=2;layout.Hidden[0]=true;layout.Names[2]="Custom";layout.Startup=2;
         layout.Store();RenderTabs();var saved=LayoutPrefs.Load();
         Check(saved.Names[2]=="Custom"&&saved.Icons[1]==7&&saved.Startup==2&&saved.Style==2&&tabs.Children.Count==LayoutPrefs.Count-1,"Icons, names, startup and visibility saved");
@@ -112,12 +113,16 @@ internal partial class Planner {
                 &&!male.Contains(r.Child)&&!female.Contains(r.Child));
             spec.TargetPal=PalViewModel.Make(cross.Child);
             Refresh();Check(CanRun,"Live solver accepts target");Run();
+            Refresh();
+            Check(activeLoader!=null && activeLoader.Job==controls.CurrentJob && loaderStrip.Visibility==Visibility.Collapsed,"Foreground breeding loader");
             SelectPage(Souls);
+            Check(loaderStrip.IsVisible,"Background search controls appear immediately");
             async void Solved(){
                 if(busy||solverInUse){After(150,Solved);return;}
                 Refresh();
                 Check(activeTab==Souls&&quote?.Count==2,"Background search leaves current tab and inputs in place");
                 SelectPage(Breeding);
+                Check(!loaderStrip.IsVisible && !loaderTimer.IsEnabled,"Completion stops polling and opening Breeding dismisses the strip");
                 var path=results?.SelectedResult;
                 Check(path?.NumBreedingSteps==1,"Found a real one-step breeding path");
                 var parent=path.DisplayedResult.AllReferences().OfType<OwnedPalReference>().First();

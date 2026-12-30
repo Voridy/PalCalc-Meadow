@@ -43,6 +43,13 @@ namespace PalCalc.UI
         {
             DataContext = new AppWindowViewModel(Dispatcher);
             InitializeComponent();
+            PaletteHost.Children.Add(global::Meadow.Appearance.Toolbar());
+            PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key != Key.F1 || Keyboard.Modifiers != ModifierKeys.None) return;
+                e.Handled = true;
+                if (!e.IsRepeat) global::Meadow.HelpCenter.ShowFor(this, ((AppWindowViewModel)DataContext).ToolbarVM);
+            };
         }
     }
 }

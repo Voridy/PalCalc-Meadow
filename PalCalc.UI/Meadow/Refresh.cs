@@ -21,7 +21,7 @@ internal static class ImportView
     internal static CheckBox Remember(string path)
     {
         var prefs=ImportOptions.Current;
-        var check=new CheckBox{Content=T("Reopen last import on startup",13),IsChecked=prefs.Remember,VerticalContentAlignment=VerticalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
+        var check=new CheckBox{Content=T("Reopen my last save on startup",13),IsChecked=prefs.Remember,VerticalContentAlignment=VerticalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
         check.Click+=(s,e)=>{prefs.Remember=check.IsChecked==true;prefs.Store(path);};
         return check;
     }
@@ -36,7 +36,7 @@ internal partial class Planner
     Button autoButton,manualButton;
     CachedSaveGame live;
     IncrementalSaveParts parts;
-    string readDetails="F5 reads the entire save again.";
+    string readDetails="Press F5 to read the entire save again.";
     DateTime nextRead;
     string lastStamp,lastMessage="Imported";
     bool reading,waiting,forceRead;
@@ -47,14 +47,16 @@ internal partial class Planner
         var bar=new DockPanel();
         if(save.Value is not StandardSaveGame)
         {
-            bar.Add(Btn("Reload world",Reload));
+            bar.Place(Btn("Reload world",Reload).Sp(0,0,8),Dock.Left);
+            bar.Place(AnimationButton(),Dock.Left);
             return bar;
         }
         live=save.CachedValue;
-        if(live==null)return bar;
+        if(live==null){bar.Place(AnimationButton(),Dock.Left);return bar;}
         prefs.Store(folder);
-        manualButton=bar.Place(Btn("Refresh Level.sav",()=>RequestRead(true),Mint,null,12,33).Tip("F5   ·   Read this import again"),Dock.Left);
+        manualButton=bar.Place(Btn("Refresh Level.sav",()=>RequestRead(true),Mint,null,12,33).Tip("Press F5 to refresh your save."),Dock.Left);
         autoButton=bar.Place(Btn("",()=>Dropdown("Save refresh"),Card,Line,10,33).Sp(7,0,10),Dock.Left);
+        bar.Place(AnimationButton().Sp(0,0,9),Dock.Left);
         saveStatus=bar.Add(T("",12,Dim));
         ScheduleRead();
         saveTimer.Tick+=(s,e)=>TickSave();
@@ -116,7 +118,7 @@ internal partial class Planner
             {
                 if(data.OwnedPals==null || data.Bases==null || data.PalContainers==null || data.Guilds==null || data.Players==null ||
                     (live.OwnedPals.Count>0 && data.OwnedPals.Count==0) || (live.Players.Count>0 && data.Players.Count==0))
-                    throw new InvalidDataException("The new roster looks incomplete.");
+                    throw new InvalidDataException("Some Pals appear to be missing from the new save.");
                 int reused=manual?0:RosterDelta.Reuse(live.OwnedPals,data.OwnedPals);
                 _=data.PlayersById;
                 _=data.GuildsByContainerId;
@@ -125,7 +127,8 @@ internal partial class Planner
                 live.CopyFrom(data);
                 if(manual)PalCalc.UI.ViewModel.Solver.SolverJobViewModel.Session.Clear();
                 pending.Commit();parts=pending;
-                readDetails=$"Last read · {parts.Parsed} save components parsed · {parts.Reused} reused · {reused:N0} unchanged Pals reused";
+                readDetails=$"Last refresh   ·   {parts.Parsed} parts read, {parts.Reused} unchanged   ·   {reused:N0} Pals unchanged";
+                journal.LastRefresh=DateTime.Now;
                 apply();
                 selectedScope=null;
                 toolsDirty=true;
@@ -136,7 +139,7 @@ internal partial class Planner
                 lastMessage=$"{DateTime.Now:HH:mm:ss}  ·  {live.OwnedPals.Count:N0} Pals ({live.OwnedPals.Count-before:+#;-#;0})";
                 QueueUpdate();
             }
-            else lastMessage=$"Unchanged  ·  {DateTime.Now:HH:mm:ss}";
+            else {lastMessage=$"No changes  ·  {DateTime.Now:HH:mm:ss}";journal.LastRefresh=DateTime.Now;SaveJournal();if(activeTab==HomeTab)Repaint();}
             lastStamp=stamp;
         }
         catch(OperationCanceledException) when(closing.IsCancellationRequested){}
@@ -155,7 +158,7 @@ internal partial class Planner
         pane.Add(ImportView.Remember(folder).Sp(0,0,0,15));
         var auto=pane.Add(new CheckBox{Content=T("Check for changes automatically",13),IsChecked=prefs.Auto,VerticalContentAlignment=VerticalAlignment.Center});
         auto.Click+=(s,e)=>{prefs.Auto=auto.IsChecked==true;if(!prefs.Auto&&!forceRead)waiting=false;prefs.Store(folder);ScheduleRead();};
-        pane.Add(T("Interval in seconds   ·   5 to 86,400",13,Dim).Sp(0,17,0,6));
+        pane.Add(T("Check every 5 to 86,400 seconds",13,Dim).Sp(0,17,0,6));
         var field=new TextBox{Text=prefs.Seconds.ToString(),Width=94,Height=34,VerticalContentAlignment=VerticalAlignment.Center,Padding=new Thickness(9,0,3,0),Background=B(Bg),Foreground=B(Ink),BorderBrush=B(Line)};
         void Apply(){
             if(int.TryParse(field.Text,out int seconds)&&seconds!=prefs.Seconds){prefs.Seconds=seconds;prefs.Store(folder);ScheduleRead();}
@@ -164,7 +167,7 @@ internal partial class Planner
         field.LostKeyboardFocus+=(s,e)=>Apply();
         field.KeyDown+=(s,e)=>{if(e.Key==Key.Enter){Apply();e.Handled=true;}};
         pane.Add(Row(field,Btn("Apply",Apply,Card,Line,13,34).Sp(7),Btn("1 min",()=>{field.Text="60";Apply();},Card,Line,11,34).Sp(7),Btn("5 min",()=>{field.Text="300";Apply();},Card,Line,11,34).Sp(7)));
-        pane.Add(T("F5 rereads all files. After the first read, automatic checks verify file contents and reuse unchanged files and Pal records. Hover over the save status for details. Refresh waits for searches and open menus. Rerun a plan to use its updated roster.",13,Dim,false,true).Sp(0,14));
+        pane.Add(T("Meadow checks which files have changed since the last refresh. Press F5 to read everything again. If a search is running or a menu is open, the refresh will wait. Run your plan again to include any new Pals.",13,Dim,false,true).Sp(0,14));
         return pane;
     }
 }
