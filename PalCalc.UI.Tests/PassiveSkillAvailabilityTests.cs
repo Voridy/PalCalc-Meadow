@@ -1,5 +1,6 @@
 using PalCalc.Model;
 using PalCalc.Solver;
+using PalCalc.UI.Localization;
 using PalCalc.UI.ViewModel.Mapped;
 using PalCalc.UI.ViewModel.Solver;
 
@@ -61,7 +62,7 @@ public class PassiveSkillAvailabilityTests
         );
 
         Assert.IsFalse(entry.IsAvailable);
-        StringAssert.Contains(entry.WarningText.Value, "only use other Pals of the same type");
+        StringAssert.Contains(entry.WarningText.Value, LocalizationCodes.LC_PASSIVE_SKILL_REQUIRES_SAME_TYPE.Bind().Value);
     }
 
     [TestMethod]
@@ -82,7 +83,7 @@ public class PassiveSkillAvailabilityTests
         );
 
         Assert.IsFalse(entry.IsAvailable);
-        StringAssert.Contains(entry.WarningText.Value, "only use other Pals of the same type");
+        StringAssert.Contains(entry.WarningText.Value, LocalizationCodes.LC_PASSIVE_SKILL_REQUIRES_SAME_TYPE.Bind().Value);
     }
 
     [TestMethod]
@@ -140,7 +141,7 @@ public class PassiveSkillAvailabilityTests
             passive
         );
         Assert.IsFalse(bannedEntry.IsAvailable);
-        StringAssert.Contains(bannedEntry.WarningText.Value, "Surgery is not allowed");
+        StringAssert.Contains(bannedEntry.WarningText.Value, LocalizationCodes.LC_PASSIVE_SKILL_SURGERY_DISABLED.Bind().Value);
 
         controls.BannedSurgeryPassives = [];
         controls.MaxGoldCost = passive.SurgeryCost - 1;
@@ -149,7 +150,7 @@ public class PassiveSkillAvailabilityTests
             passive
         );
         Assert.IsFalse(expensiveEntry.IsAvailable);
-        StringAssert.Contains(expensiveEntry.WarningText.Value, "Surgery for this passive exceeds the max gold cost");
+        StringAssert.Contains(expensiveEntry.WarningText.Value, LocalizationCodes.LC_PASSIVE_SKILL_SURGERY_UNAFFORDABLE.Bind().Value);
     }
 
     [TestMethod]
@@ -171,7 +172,7 @@ public class PassiveSkillAvailabilityTests
 
         var bannedEntry = EntryFor(source.Passives, passive);
         Assert.IsFalse(bannedEntry.IsAvailable);
-        StringAssert.Contains(bannedEntry.WarningText.Value, "Surgery is not allowed");
+        StringAssert.Contains(bannedEntry.WarningText.Value, LocalizationCodes.LC_PASSIVE_SKILL_SURGERY_DISABLED.Bind().Value);
     }
 
     [TestMethod]

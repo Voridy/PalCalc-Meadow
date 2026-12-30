@@ -1,5 +1,6 @@
 using PalCalc.Model;
 using PalCalc.Solver;
+using PalCalc.UI.Localization;
 using PalCalc.UI.ViewModel.Inspector.Search;
 using PalCalc.UI.ViewModel.Mapped;
 using PalCalc.UI.ViewModel.Solver;
@@ -31,7 +32,7 @@ public class AttackSkillAvailabilityTests
         Assert.IsTrue(entry.Availability.Owned.HasCarrier);
         Assert.IsFalse(entry.Availability.Owned.IsWithinBreedingLimit);
         Assert.IsFalse(entry.IsAvailable);
-        StringAssert.Contains(entry.WarningText.Value, "max breeding steps");
+        StringAssert.Contains(entry.WarningText.Value, LocalizationCodes.LC_ATTACK_SKILL_NOT_REACHABLE.Bind().Value);
     }
 
     [TestMethod]
@@ -50,7 +51,7 @@ public class AttackSkillAvailabilityTests
 
         Assert.IsTrue(entry.Availability.Owned.TargetRequiresSameType);
         Assert.IsFalse(entry.IsAvailable);
-        StringAssert.Contains(entry.WarningText.Value, "only use other Pals of the same type");
+        StringAssert.Contains(entry.WarningText.Value, LocalizationCodes.LC_ATTACK_SKILL_REQUIRES_SAME_TYPE.Bind().Value);
 
         var matchingCarrier = new PalInstance { Pal = target, ActiveSkills = [attack] };
         Assert.IsTrue(EntryFor(
@@ -87,8 +88,8 @@ public class AttackSkillAvailabilityTests
             route.Attack
         );
         Assert.IsFalse(disabledEntry.IsAvailable);
-        StringAssert.Contains(disabledEntry.WarningText.Value, "No Pals know this attack");
-        StringAssert.Contains(disabledEntry.WarningText.Value, "Wild Pals are disabled");
+        StringAssert.Contains(disabledEntry.WarningText.Value, LocalizationCodes.LC_ATTACK_SKILL_NOT_KNOWN.Bind().Value);
+        StringAssert.Contains(disabledEntry.WarningText.Value, LocalizationCodes.LC_ATTACK_SKILL_WILD_DISABLED.Bind().Value);
 
         controls.MaxWildPals = 1;
         controls.BannedWildPals = Db.Pals
@@ -99,7 +100,7 @@ public class AttackSkillAvailabilityTests
             route.Attack
         );
         Assert.IsFalse(bannedEntry.IsAvailable);
-        StringAssert.Contains(bannedEntry.WarningText.Value, "No available wild Pal");
+        StringAssert.Contains(bannedEntry.WarningText.Value, LocalizationCodes.LC_ATTACK_SKILL_WILD_NOT_KNOWN.Bind().Value);
     }
 
     [TestMethod]
@@ -113,7 +114,7 @@ public class AttackSkillAvailabilityTests
 
         Assert.IsFalse(entry.CanInherit);
         Assert.IsFalse(entry.IsAvailable);
-        StringAssert.Contains(entry.WarningText.Value, "Cannot be inherited");
+        StringAssert.Contains(entry.WarningText.Value, LocalizationCodes.LC_ATTACK_SKILL_NOT_INHERITABLE.Bind().Value);
     }
 
     private static SolverControlsViewModel MakeControls(int maxBreedingSteps = 1) => new(
