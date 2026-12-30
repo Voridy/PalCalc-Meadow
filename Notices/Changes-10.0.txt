@@ -82,4 +82,3 @@ in-game route conditions require separate verification.
 
 Based on PalCalc by Tyler Camp and contributors. See CREDITS.txt,
 LICENSE.txt and REFERENCES.txt for attribution, sources and licensing.
-OpenAI ChatGPT and Codex wrote Meadow's changes, tests and documentation.

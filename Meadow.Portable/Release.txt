@@ -5,12 +5,7 @@ Based on PalCalc by Tyler Camp and contributors
 https://github.com/tylercamp/palcalc/tree/04cd12622d9150ab80f1556cafcfdef898ddec17
 Meadow source and builds    https://github.com/Voridy/PalCalc-Meadow
 
-AI authorship
-
-OpenAI ChatGPT and Codex wrote every Meadow-specific code change.
-No human wrote or edited those changes by hand. AI wrote Meadow's tests,
-documentation and build workflow too. Original PalCalc and third-party
-work are credited in CREDITS.txt.
+See CREDITS.txt for contributors and LICENSE.txt for license terms.
 
 For GitHub builds, compare the commit and run in Test-results.txt with
 the Actions run that supplied your ZIP. The exact inputs are in Source.zip.

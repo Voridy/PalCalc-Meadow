@@ -12,7 +12,7 @@ Before you spend another evening hatching eggs, check your Palbox. You might alr
 
 *One spot left at the base. Do you add another worker or give Jellroy a partner? Here, Jelliette takes Jellroy from tenth to first. [See how the numbers work](#for-the-technically-minded).*
 
-**How Meadow was made** · Under human direction, OpenAI’s ChatGPT and Codex wrote all of Meadow’s additions, including the code, tests, documentation and build workflow. No one wrote or edited the new code by hand. [Full credits](CREDITS.txt) · [Component licenses](LICENSE.txt)
+[Full credits](CREDITS.txt) · [Component licenses](LICENSE.txt)
 
 ## Get Meadow for Windows
 
